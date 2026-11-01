@@ -55,7 +55,8 @@ const lst = ((280.46061837 + 360.98564736629 * (date.getTime() / 86400000 + 2440
 const catalog = [
   // These are above the horizon but outside the initial viewport.
   ...Array.from({ length: 1000 }, (_, i) => [i + 1, lst + 100, 20, 4, "", "", "UMa"]),
-  ...Array.from({ length: 10 }, (_, i) => [i + 1001, lst + i / 10, 50, 4, "", "", "UMa"]),
+  ...Array.from({ length: 10 }, (_, i) => [i + 1001, lst + i / 10, 50, 4, i === 0 ? "Vega" : "", "", "UMa"]),
+  [2001, lst + 180, -50, 2, "Hidden Star", "", ""],
   [0, lst, 50, -26.7, "Sol", null, null]
 ];
 const previousFetch = global.fetch;
@@ -64,6 +65,43 @@ beforeEach(() => {
   global.fetch = jest.fn(async url => ({ ok: true, json: async () => url.includes("real_stars") ? catalog : { items: [] } }));
 });
 afterAll(() => { global.fetch = previousFetch; });
+
+test("fullscreen search selects stars in either language and finds targets below the horizon", async () => {
+  render(<ConstellationMapFullscreenPixi onClose={jest.fn()} activeConst="UMa" setActiveConst={jest.fn()}
+    currentTime={date} latLon={{ lat: 50.45, lon: 30.52 }} seasonFilter={null}
+    constellationData={{ constellations: [], stars: [{ name: "Вега", name_en: "Vega" }] }} />);
+  await waitFor(() => expect(mockSprites.filter(s => !s.destroyed)).toHaveLength(10));
+  const texts = mockTexts.length;
+  const search = screen.getByRole("combobox");
+  fireEvent.change(search, { target: { value: "Вега" } });
+  fireEvent.keyDown(search, { key: "Enter" });
+  expect(screen.getByRole("region", { name: "Object details" })).toHaveTextContent("HYG 1001");
+  expect(screen.getByRole("region", { name: "Object details" })).toHaveTextContent("Above the horizon");
+  expect(mockTexts).toHaveLength(texts);
+  expect(mockApps).toHaveLength(1);
+  const world = mockApps[0].stage.children[0];
+  const position = { ...world.position };
+  fireEvent.change(search, { target: { value: "Hidden" } });
+  fireEvent.click(screen.getByRole("option"));
+  expect(screen.getByRole("region", { name: "Object details" })).toHaveTextContent("Below the horizon for the selected time and location");
+  expect(world.position).toEqual(position);
+  expect(world.children[world.children.length - 1].circles).toEqual([]);
+});
+
+test("a selected star's visibility updates when the observer changes hemisphere", async () => {
+  const props = {
+    onClose: jest.fn(), activeConst: "UMa", setActiveConst: jest.fn(), currentTime: date,
+    latLon: { lat: 50.45, lon: 30.52 }, constellationData: { constellations: [] },
+    initialStar: { id: 1001, catalog: "HYG", name: "Vega", ra: lst, dec: 50, mag: 4 }
+  };
+  const view = render(<ConstellationMapFullscreenPixi {...props} />);
+  await waitFor(() => expect(mockSprites.filter(s => !s.destroyed)).toHaveLength(10));
+  expect(screen.getByRole("region", { name: "Object details" })).toHaveTextContent("Above the horizon");
+  await act(async () => { view.rerender(<ConstellationMapFullscreenPixi {...props} latLon={{ lat: -50, lon: 30.52 }} />); });
+  expect(screen.getByRole("region", { name: "Object details" })).toHaveTextContent("Below the horizon for the selected time and location");
+  const world = mockApps[0].stage.children[0];
+  expect(world.children[world.children.length - 1].circles).toEqual([]);
+});
 
 test("fullscreen only materializes visible stars and selection preserves the scene", async () => {
   const props = {

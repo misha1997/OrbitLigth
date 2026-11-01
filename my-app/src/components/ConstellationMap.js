@@ -8,6 +8,8 @@ import { useLoc } from "../context/LocationContext";
 import { useLang } from "../context/LanguageContext";
 import { getConstellationDetails } from "../lib/constellation_details";
 import { loadSkyCatalog } from "../lib/skyMapData";
+import { buildStarSearchIndex, starName } from "../lib/starSearch";
+import StarSearch from "./StarSearch";
 import "../styles/constellations.css";
 const ConstellationMapFullscreenPixi = lazy(() => import("./ConstellationMapFullscreenPixi"));
 
@@ -139,6 +141,7 @@ export default function ConstellationMap({ focusConst = null, initialSeason = nu
   const [activeConst, setActiveConst] = useState(focusConst || "UMa");
   const [currentTime, setCurrentTime] = useState(() => new Date());
   const [hoveredObj, setHoveredObj] = useState(null);
+  const [searchTarget, setSearchTarget] = useState(null);
   const [statusMsg, setStatusMsg] = useState("");
   // Fullscreen immersive overlay (mirrors the Jupiter moon-system ⛶ button:
   // the open button lives in the top-left corner of the inline map widget, and
@@ -321,6 +324,23 @@ export default function ConstellationMap({ focusConst = null, initialSeason = nu
     return { stars, constellations };
   }, [data, latLon, currentTime, seasonFilter, lang]);
 
+  const starSearchIndex = useMemo(() => buildStarSearchIndex(data?.stars), [data]);
+  const searchedStar = useMemo(() => {
+    if (!searchTarget) return null;
+    const position = raDecToAltAz(searchTarget.ra, searchTarget.dec, latLon.lat, latLon.lon, currentTime);
+    return { ...searchTarget, ...position, ...altAzToXY(position.alt, position.az) };
+  }, [searchTarget, latLon, currentTime]);
+  const selectSearchStar = star => {
+    setSearchTarget(star);
+    setHoveredObj(null);
+    if (star.const) setActiveConst(star.const);
+    const position = raDecToAltAz(star.ra, star.dec, latLon.lat, latLon.lon, currentTime);
+    if (position.alt < 0) return;
+    const xy = altAzToXY(position.alt, position.az);
+    const nextZoom = star.mag > 5.7 ? 12 : 6;
+    updateView(nextZoom, { x: (CX - xy.x) * nextZoom, y: (CY - xy.y) * nextZoom });
+  };
+
   useEffect(() => {
     if (!focusConst || focusedRef.current === focusConst) return;
     const target = projectedSky.constellations.find(c => c.id === focusConst);
@@ -454,14 +474,14 @@ export default function ConstellationMap({ focusConst = null, initialSeason = nu
   // Tooltip translations HUD labels
   const hudLabels = useMemo(() => {
     return lang === "en" ? {
-      bayer: "Bayer designation",
+      bayer: "Star designation",
       catalog: "Catalog number",
       mag: "Apparent Magnitude",
       constellation: "Constellation",
       radec: "RA / Dec (J2000)",
       altaz: "Alt / Az (apparent)"
     } : {
-      bayer: "Позначення Байєра",
+      bayer: "Позначення зірки",
       catalog: "Номер каталогу",
       mag: "Видима зоряна величина",
       constellation: "Сузір'я",
@@ -476,7 +496,7 @@ export default function ConstellationMap({ focusConst = null, initialSeason = nu
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (e) => {
-      if (e.key === "Escape") setShowFs(false);
+      if (e.key === "Escape" && !e.defaultPrevented) setShowFs(false);
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -692,9 +712,13 @@ export default function ConstellationMap({ focusConst = null, initialSeason = nu
             </g>
           );
         })}
+        {searchedStar?.alt >= 0 && <g className="star-search-marker" pointerEvents="none">
+          <circle cx={searchedStar.x} cy={searchedStar.y} r={15 / zoom} fill="none" stroke="#4fd1c5" strokeWidth={2 / zoom} />
+          <circle cx={searchedStar.x} cy={searchedStar.y} r={25.5 / zoom} fill="none" stroke="#4fd1c5" strokeOpacity={0.4} strokeWidth={1.5 / zoom} />
+        </g>}
       </g>
     </svg>
-  ), [loading, t, panOffset, zoom, lang, visibleStars, visibleConstellations, starsByConstellation, activeConst, handlePointerDown, handlePointerMoveMap, handlePointerUp, handleMouseMoveTooltip, handleMouseLeaveTooltip]);
+  ), [loading, t, panOffset, zoom, lang, visibleStars, visibleConstellations, starsByConstellation, activeConst, searchedStar, handlePointerDown, handlePointerMoveMap, handlePointerUp, handleMouseMoveTooltip, handleMouseLeaveTooltip]);
 
   const captionNode = (
     <p className="const-map-caption">
@@ -785,6 +809,7 @@ export default function ConstellationMap({ focusConst = null, initialSeason = nu
         statusMsg={statusMsg}
         geoControlsCompact={geoControlsCompact}
         pillsInner={pillsInner}
+        initialStar={searchTarget}
       />
       </Suspense>
     );
@@ -795,6 +820,16 @@ export default function ConstellationMap({ focusConst = null, initialSeason = nu
     <>
       {tooltipNode}
       {geoPanelNode}
+      <StarSearch index={starSearchIndex} lang={lang} onSelect={selectSearchStar} loading={loading} />
+      {searchedStar && <div className="star-search-selection" role="status">
+        <div><strong>{starName(searchedStar, lang)}</strong> · {searchedStar.const} · {searchedStar.mag.toFixed(2)}m
+          <span>{searchedStar.alt < 0
+            ? (lang === "en" ? "Below the horizon for the selected time and location." : "Під горизонтом для вибраного часу й місця.")
+            : (lang === "en" ? "Above the horizon" : "Над горизонтом")} · {formatAlt(searchedStar.alt)} / {formatAz(searchedStar.az)}</span>
+        </div>
+        <button type="button" className="btn ghost" onClick={() => setSearchTarget(null)}
+          aria-label={lang === "en" ? "Clear star selection" : "Скасувати виділення зірки"}>×</button>
+      </div>}
       <div className="card constellation-map-wrap">
         {openFsButton}
         {zoomButtons}

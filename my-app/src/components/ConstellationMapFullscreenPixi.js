@@ -5,6 +5,8 @@ import { useLang } from "../context/LanguageContext";
 import { getConstellationDetails } from "../lib/constellation_details";
 import "../styles/constellations.css";
 import { loadSkyCatalog, indexSkyStars, querySkyStars } from "../lib/skyMapData";
+import { buildStarSearchIndex, starName } from "../lib/starSearch";
+import StarSearch from "./StarSearch";
 
 // Astronomical formulas (RA/Dec to Alt/Az)
 function getJulianDate(date) {
@@ -207,7 +209,8 @@ export default function ConstellationMapFullscreenPixi({
   geoInfo,
   statusMsg,
   geoControlsCompact,
-  pillsInner
+  pillsInner,
+  initialStar = null
 }) {
   const { lang } = useLang();
 
@@ -250,9 +253,11 @@ export default function ConstellationMapFullscreenPixi({
 
   // States for detailed view and tooltip
   const [selectedObj, setSelectedObj] = useState(null);
+  const [pendingStar, setPendingStar] = useState(initialStar);
   const [hoveredObj, setHoveredObj] = useState(null);
   const [hideBottomBar, setHideBottomBar] = useState(false);
   const [celestialData, setCelestialData] = useState(null);
+  const starSearchIndex = useMemo(() => buildStarSearchIndex(celestialData || [], constellationData?.stars), [celestialData, constellationData]);
   const [planetsData, setPlanetsData] = useState([]);
   const [galaxiesData, setGalaxiesData] = useState([]);
   const [detailedGalaxy, setDetailedGalaxy] = useState(null);
@@ -281,7 +286,7 @@ export default function ConstellationMapFullscreenPixi({
   const hudLabels = // eslint-disable-next-line react-hooks/exhaustive-deps
   useMemo(() => {
     return lang === "en" ? {
-      bayer: "Bayer designation",
+      bayer: "Star designation",
       catalog: "Catalog number",
       mag: "Apparent Magnitude",
       constellation: "Constellation",
@@ -294,7 +299,7 @@ export default function ConstellationMapFullscreenPixi({
       season: "Observation Season",
       stars: "Brightest Star"
     } : {
-      bayer: "Позначення Байєра",
+      bayer: "Позначення зірки",
       catalog: "Номер каталогу",
       mag: "Видима зоряна величина",
       constellation: "Сузір'я",
@@ -397,7 +402,7 @@ export default function ConstellationMapFullscreenPixi({
     ring.clear();
 
     const pos = selectedWorldPosRef.current; // {alt, az}
-    if (!pos) return;
+    if (!pos || pos.alt < 0) return;
 
     const { cx, cy, rHor } = getViewportParams();
     const xy = projectWithBoresight(pos.alt, pos.az, boresight, cx, cy, rHor);
@@ -1390,6 +1395,15 @@ export default function ConstellationMapFullscreenPixi({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeConst, seasonFilter, lang]);
 
+  // Keep a searched/tapped star's horizon position valid after changing season
+  // or observer coordinates, without moving the user's camera again.
+  useEffect(() => {
+    setSelectedObj(previous => previous?.type === "star" ? {
+      ...previous,
+      ...raDecToAltAz(previous.ra, previous.dec, latLon.lat, latLon.lon, currentTime)
+    } : previous);
+  }, [currentTime, latLon.lat, latLon.lon]);
+
   // Highlight the tapped star/planet/galaxy with a ring on the sky itself (not
   // just the detail card). Constellations already get their own highlight via
   // tinted stars/lines, so they're excluded here.
@@ -1543,11 +1557,55 @@ export default function ConstellationMapFullscreenPixi({
     setGyroActive(true);
   };
 
+  // Search only changes the camera/selection, never the catalog or its Pixi tree.
+  useEffect(() => {
+    const world = worldRef.current;
+    const app = appRef.current;
+    if (!pendingStar || !world || !app) return;
+    const position = raDecToAltAz(pendingStar.ra, pendingStar.dec, latLon.lat, latLon.lon, currentTime);
+    setSelectedObj({ ...pendingStar, ...position, type: "star", name: starName(pendingStar, lang) });
+    setHoveredObj(null);
+    if (pendingStar.const) setActiveConst(pendingStar.const);
+    setPendingStar(null);
+    if (position.alt < 0) return;
+
+    // A manual target takes over from the orientation sensor until re-enabled.
+    if (orientationHandlerRef.current) {
+      window.removeEventListener("deviceorientationabsolute", orientationHandlerRef.current);
+      window.removeEventListener("deviceorientation", orientationHandlerRef.current);
+      orientationHandlerRef.current = null;
+    }
+    const wasGyro = gyroActiveRef.current;
+    gyroActiveRef.current = false;
+    boresightRef.current = { alt: 90, az: 0 };
+    savedViewRef.current = null;
+    setGyroActive(false);
+    setGyroHeading(null);
+    if (wasGyro) reprojectAllRef.current?.(null);
+
+    const { cx, cy, rHor } = getViewportParams();
+    const xy = altAzToXY(position.alt, position.az, cx, cy, rHor);
+    const zoom = Math.max(zoomRef.current, pendingStar.mag > 7.5 ? 18 : 6);
+    const mobile = app.screen.width <= 720;
+    // Keep the target in the map area beside/above its information card.
+    const targetX = mobile ? cx : (app.screen.width - 380) / 2;
+    const targetY = mobile ? Math.max(190, app.screen.height * 0.3) : cy + 35;
+    panOffsetRef.current = { x: targetX - cx - (xy.x - cx) * zoom, y: targetY - cy - (xy.y - cy) * zoom };
+    zoomRef.current = zoom;
+    world.scale.set(zoom);
+    world.position.set(cx + panOffsetRef.current.x, cy + panOffsetRef.current.y);
+    redrawDomeRef.current?.(zoom);
+    updateElementsScaleRef.current?.(zoom);
+    refreshViewRef.current?.();
+    // Helpers use live refs and are deliberately not effect dependencies.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pendingStar, currentTime, latLon.lat, latLon.lon, lang, setActiveConst]);
+
   // Keyboard navigation Escape to close
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && !e.defaultPrevented) onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -1599,8 +1657,11 @@ export default function ConstellationMapFullscreenPixi({
         {selectedObj.type === "star" && (
           <div className="cfm-card-rows">
             <div className="cfm-card-row"><span>{hudLabels.bayer}</span><b>{selectedObj.bayer || "—"}</b></div>
-            <div className="cfm-card-row"><span>{hudLabels.catalog}</span><b>HYG {selectedObj.id}</b></div>
+            <div className="cfm-card-row"><span>{hudLabels.catalog}</span><b>{selectedObj.catalog || "HYG"} {selectedObj.id}</b></div>
             <div className="cfm-card-row"><span>{hudLabels.mag}</span><b>{selectedObj.mag.toFixed(2)}m</b></div>
+            <div className="cfm-card-row"><span>{hudLabels.visibility}</span><b>{selectedObj.alt >= 0
+              ? (lang === "en" ? "Above the horizon" : "Над горизонтом")
+              : (lang === "en" ? "Below the horizon for the selected time and location" : "Під горизонтом для вибраного часу й місця")}</b></div>
             <div className="cfm-card-row"><span>{hudLabels.radec}</span><b><span className="cfm-coordinate">{formatRA(selectedObj.ra)}</span><span className="cfm-coordinate">{formatDec(selectedObj.dec)}</span></b></div>
             <div className="cfm-card-row"><span>{hudLabels.altaz}</span><b>{selectedObj.alt.toFixed(1)}° / {selectedObj.az.toFixed(1)}°</b></div>
             {selectedObj.const && (
@@ -1671,6 +1732,7 @@ export default function ConstellationMapFullscreenPixi({
               : "Повноекранна WebGL-карта — наближуй, щоб вивчати 60 000+ реальних зірок, планет та галактик."}
           </div>
         </div>
+        <StarSearch index={starSearchIndex} lang={lang} onSelect={setPendingStar} loading={!celestialData} />
         <div className="cfm-top-actions">
           <div className="cfm-map-zoom" role="group" aria-label={lang === "en" ? "Map zoom" : "Масштаб карти"}>
             <button className="btn ghost const-zoom-btn" onClick={() => handleUiZoom(true)} title={lang === "en" ? "Zoom In" : "Збільшити"} aria-label={lang === "en" ? "Zoom In" : "Збільшити"}>+</button>

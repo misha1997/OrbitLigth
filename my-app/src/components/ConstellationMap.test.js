@@ -14,7 +14,10 @@ jest.mock("./ConstellationMapFullscreenPixi", () => ({ __esModule: true, default
 
 const catalog = {
   constellations: [{ id: "UMa", name: "Ursa Major", uk: "Велика Ведмедиця", la: "UMa", ra: 0, dec: 89, lines: [[[0, 88], [10, 89]]] }],
-  stars: [{ id: 1, ra: 0, dec: 89, mag: 4.5, name: "Test star", const: "UMa" }]
+  stars: [
+    { id: 1, ra: 0, dec: 89, mag: 4.5, name: "Test star", const: "UMa" },
+    { id: 2, ra: 0, dec: -89, mag: 4, name: "Hidden star", const: "" }
+  ]
 };
 const previousFetch = global.fetch;
 beforeEach(() => { global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => catalog }); });
@@ -62,4 +65,27 @@ test("a field-guide link centres the chosen constellation without manual pan", a
   await waitFor(() => expect(container.querySelectorAll(".const-star")).toHaveLength(1));
   expect(container.querySelector(".const-group.active")).not.toBeNull();
   expect(container.querySelector('svg > g').getAttribute("transform")).not.toContain("translate(0, 0)");
+});
+
+test("name search centres and highlights a star, preserves its HIP identity in fullscreen and explains hidden targets", async () => {
+  const { container } = render(<ConstellationMap />);
+  const search = screen.getByRole("combobox", { name: "Find a star by name" });
+  await waitFor(() => expect(container.querySelector("svg")).not.toBeNull());
+  fireEvent.change(search, { target: { value: "Test" } });
+  fireEvent.keyDown(search, { key: "Enter" });
+  expect(screen.getByRole("status")).toHaveTextContent("Above the horizon");
+  expect(container.querySelector(".star-search-marker")).not.toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Open fullscreen" }));
+  await screen.findByTestId("fullscreen");
+  expect(mockFullscreenProps.initialStar).toMatchObject({ id: 1, catalog: "HIP" });
+});
+
+test("a star below the horizon remains searchable without a misleading marker", async () => {
+  const { container } = render(<ConstellationMap />);
+  await waitFor(() => expect(container.querySelector("svg")).not.toBeNull());
+  const search = screen.getByRole("combobox");
+  fireEvent.change(search, { target: { value: "Hidden" } });
+  fireEvent.click(screen.getByRole("option"));
+  expect(screen.getByRole("status")).toHaveTextContent("Below the horizon for the selected time and location");
+  expect(container.querySelector(".star-search-marker")).toBeNull();
 });
