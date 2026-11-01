@@ -8,7 +8,7 @@ import NewsSkeleton from "../NewsSkeleton";
 import SectionHead from "../primitives/SectionHead";
 import "../../styles/news.css";
 
-const QUERIES = { newhorizons: "New Horizons", juno: "Juno", chandra: "Chandra", tess: "TESS", europaclipper: "Europa Clipper" };
+const QUERIES = { parker: "Parker Solar Probe", newhorizons: "New Horizons", juno: "Juno", chandra: "Chandra", tess: "TESS", europaclipper: "Europa Clipper" };
 export default function MissionNews({ mission }) {
   const { t } = useTranslation();
   const { lang } = useLang();

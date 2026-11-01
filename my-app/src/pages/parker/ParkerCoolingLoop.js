@@ -1,5 +1,67 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+
+const CUTAWAY_IMAGE_HD =
+  "https://lh3.googleusercontent.com/aida-public/AB6AXuAiHaUs3ESIT7f8CRJ9wAjBPTXK8X6kMS5KiOPrrd05F4cnImSPUgcgb1HGhf55jJtd3ByB8c1gN9lsE7qDrRk3XHIhqY9WQW2oq2TMAI3C3h1KQDRq5K5Md_vANTYPaG2HwKbUIVxikPUEH6plPxEJJZs6A7TcNhDGhhkj7UKVPPNMRtShrpqlKqwBZvd6rYLQsvI0EOknCIvdJvnR1ZPsuNyWa454aDU8SdZLWyyu=s0";
+
+const CAD_COMPONENTS = [
+  {
+    num: "1",
+    pin: { x: 18, y: 40 },
+    titleUk: "1. Фотоелементи GaAs (Triple-Junction)",
+    titleEn: "1. Triple-Junction GaAs Solar Cells",
+    tag: "АРСЕНІД ГАЛІЮ",
+    descUk:
+      "Високоефективні трикаскадні сонячні елементи арсеніду галію із сапфіровим оптичним склом, стійким до сонячного ультрафіолету.",
+    descEn:
+      "High-efficiency triple-junction gallium arsenide cells topped with sapphire optical glass resistant to intense solar UV.",
+    color: "var(--psp-cyan)",
+    metricUk: "КПД > 31% @ +80°C • Сапфір 0.5 мм",
+    metricEn: "Eff > 31% @ +80°C • Sapphire 0.5 mm",
+  },
+  {
+    num: "2",
+    pin: { x: 16, y: 72 },
+    titleUk: "2. Мідно-графітовий термоінтерфейс (TIM)",
+    titleEn: "2. Copper-Graphite TIM Thermal Interface",
+    tag: "CU-GRAPHITE",
+    descUk:
+      "Забезпечує надвисоку поперечну теплопровідність для миттєвого відведення пікового теплового потоку від кремнієвої підкладки до трубок.",
+    descEn:
+      "Provides ultra-high transverse thermal conductivity to rapidly transfer concentrated heat flux into cooling channels.",
+    color: "var(--gold)",
+    metricUk: "λ = 650 Вт/(м·К) • Товщина 120 мкм",
+    metricEn: "λ = 650 W/(m·K) • 120 µm thickness",
+  },
+  {
+    num: "3",
+    pin: { x: 35, y: 56 },
+    titleUk: "3. Титановий змійовик охолодження (Ø 4.5 мм)",
+    titleEn: "3. Grade-5 Titanium Serpent Tube (Ø 4.5 mm)",
+    tag: "Ti GRADE 5",
+    descUk:
+      "Змійовикові суцільнотягнені трубки витримують робочий тиск до 15 bar; циркуляція деіонізованої води відбувається під тиском 3.8 bar без закипання.",
+    descEn:
+      "Seamless drawn serpentine tubing rated to 15 bar burst pressure; circulates water at 3.8 bar avoiding vapor cavitation.",
+    color: "var(--psp-cyan)",
+    metricUk: "Ti-6Al-4V • Pном 3.8 bar • Ткип +161°C",
+    metricEn: "Ti-6Al-4V • Pnom 3.8 bar • Tboil +161°C",
+  },
+  {
+    num: "4",
+    pin: { x: 42, y: 78 },
+    titleUk: "4. Гнучкі плетені аерокосмічні муфти",
+    titleEn: "4. Flexible Braided Aerospace Couplers",
+    tag: "BRAIDED COUPLERS",
+    descUk:
+      "Компенсують термічне розширення та вібраційне навантаження при колосальних температурних градієнтах до 1000°C на поворотному шарнірі крила.",
+    descEn:
+      "Accommodate thermal expansion and hinge flexing under extreme gradients up to 1000°C across the wing articulation joint.",
+    color: "#10b981",
+    metricUk: "Плетений Inconel 718 • ΔL ±8.2 мм",
+    metricEn: "Inconel 718 Braid • ΔL ±8.2 mm",
+  },
+];
 
 const COOLING_MODES = {
   perihelion: {
@@ -49,6 +111,144 @@ export default function ParkerCoolingLoop() {
 
   const [activeMode, setActiveMode] = useState("perihelion");
   const data = COOLING_MODES[activeMode];
+
+  // In-Card CAD Zoom & Pan State
+  const [cardZoom, setCardZoom] = useState(1);
+  const [cardPan, setCardPan] = useState({ x: 0, y: 0 });
+  const [isCardDragging, setIsCardDragging] = useState(false);
+  const cardDragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
+  const [activeComponent, setActiveComponent] = useState(null);
+
+  // Fullscreen CAD Inspector Modal State
+  const [isCadModalOpen, setIsCadModalOpen] = useState(false);
+  const [modalZoom, setModalZoom] = useState(1.25);
+  const [modalPan, setModalPan] = useState({ x: 0, y: 0 });
+  const [isModalDragging, setIsModalDragging] = useState(false);
+  const modalDragStart = useRef({ x: 0, y: 0, panX: 0, panY: 0 });
+  const [showPins, setShowPins] = useState(true);
+
+  const clamp = (val, min, max) => Math.max(min, Math.min(max, val));
+
+  // In-Card Zoom handlers
+  const handleCardZoomChange = (delta) => {
+    setCardZoom((prev) => {
+      const next = clamp(Number((prev + delta).toFixed(1)), 1, 2.5);
+      if (next === 1) setCardPan({ x: 0, y: 0 });
+      return next;
+    });
+  };
+
+  const resetCardZoom = () => {
+    setCardZoom(1);
+    setCardPan({ x: 0, y: 0 });
+  };
+
+  const handleCardWheel = (e) => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.2 : -0.2;
+    handleCardZoomChange(delta);
+  };
+
+  const handleCardMouseDown = (e) => {
+    if (cardZoom <= 1) return;
+    setIsCardDragging(true);
+    cardDragStart.current = {
+      x: e.clientX,
+      y: e.clientY,
+      panX: cardPan.x,
+      panY: cardPan.y,
+    };
+  };
+
+  const handleCardMouseMove = (e) => {
+    if (!isCardDragging || cardZoom <= 1) return;
+    const dx = e.clientX - cardDragStart.current.x;
+    const dy = e.clientY - cardDragStart.current.y;
+    const maxBound = (cardZoom - 1) * 260;
+    setCardPan({
+      x: clamp(cardDragStart.current.panX + dx, -maxBound, maxBound),
+      y: clamp(cardDragStart.current.panY + dy, -maxBound * 0.6, maxBound * 0.6),
+    });
+  };
+
+  const handleCardMouseUp = () => {
+    setIsCardDragging(false);
+  };
+
+  // Focus component
+  const focusComponent = (comp) => {
+    setActiveComponent(comp.num);
+    const targetZoom = Math.max(cardZoom, 1.7);
+    setCardZoom(targetZoom);
+    const panFactor = (targetZoom - 1) * 220;
+    const targetX = clamp((50 - comp.pin.x) * 0.02 * panFactor, -panFactor, panFactor);
+    const targetY = clamp((50 - comp.pin.y) * 0.02 * panFactor, -panFactor * 0.6, panFactor * 0.6);
+    setCardPan({ x: targetX, y: targetY });
+
+    if (isCadModalOpen) {
+      const mZoom = Math.max(modalZoom, 1.8);
+      setModalZoom(mZoom);
+      const mFactor = (mZoom - 1) * 360;
+      setModalPan({
+        x: clamp((50 - comp.pin.x) * 0.02 * mFactor, -mFactor, mFactor),
+        y: clamp((50 - comp.pin.y) * 0.02 * mFactor, -mFactor * 0.6, mFactor * 0.6),
+      });
+    }
+  };
+
+  // Fullscreen Modal Zoom & Pan handlers
+  const handleModalWheel = (e) => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.25 : -0.25;
+    setModalZoom((prev) => {
+      const next = clamp(Number((prev + delta).toFixed(2)), 1, 3.5);
+      if (next === 1) setModalPan({ x: 0, y: 0 });
+      return next;
+    });
+  };
+
+  const handleModalMouseDown = (e) => {
+    setIsModalDragging(true);
+    modalDragStart.current = {
+      x: e.clientX,
+      y: e.clientY,
+      panX: modalPan.x,
+      panY: modalPan.y,
+    };
+  };
+
+  const handleModalMouseMove = (e) => {
+    if (!isModalDragging) return;
+    const dx = e.clientX - modalDragStart.current.x;
+    const dy = e.clientY - modalDragStart.current.y;
+    const maxBound = (modalZoom - 1) * 500;
+    setModalPan({
+      x: clamp(modalDragStart.current.panX + dx, -maxBound, maxBound),
+      y: clamp(modalDragStart.current.panY + dy, -maxBound * 0.65, maxBound * 0.65),
+    });
+  };
+
+  const handleModalMouseUp = () => {
+    setIsModalDragging(false);
+  };
+
+  const resetModalZoom = () => {
+    setModalZoom(1);
+    setModalPan({ x: 0, y: 0 });
+  };
+
+  // Keydown listener for modal
+  useEffect(() => {
+    if (!isCadModalOpen) return;
+    const onKey = (e) => {
+      if (e.key === "Escape") setIsCadModalOpen(false);
+      if (e.key === "+" || e.key === "=") setModalZoom((z) => clamp(Number((z + 0.25).toFixed(2)), 1, 3.5));
+      if (e.key === "-" || e.key === "_") setModalZoom((z) => clamp(Number((z - 0.25).toFixed(2)), 1, 3.5));
+      if (e.key === "0") resetModalZoom();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isCadModalOpen]);
 
   return (
     <div className="psp-wrap" id="cooling-loop">
@@ -110,7 +310,7 @@ export default function ParkerCoolingLoop() {
         </div>
       </div>
 
-      {/* 3D Technical Cutaway: Photovoltaic Winglet Array */}
+      {/* 3D Technical Cutaway: Photovoltaic Winglet Array with HD Zoom & CAD Inspection */}
       <div className="psp-glass-panel" style={{ padding: 24, marginBottom: 32, border: "1px solid rgba(0, 240, 255, 0.3)" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 16, borderBottom: "1px solid var(--border)", marginBottom: 20, flexWrap: "wrap", gap: 12 }}>
           <div>
@@ -128,9 +328,9 @@ export default function ParkerCoolingLoop() {
                 : "3D Technical Cutaway: Solar Array Wing with Titanium Cooling Coils"}
             </h3>
           </div>
-          <div style={{ display: "flex", gap: 8, fontSize: 11, fontFamily: "var(--font-mono)" }}>
+          <div style={{ display: "flex", gap: 8, fontSize: 11, fontFamily: "var(--font-mono)", flexWrap: "wrap", alignItems: "center" }}>
             <span style={{ padding: "4px 10px", borderRadius: 8, background: "rgba(0, 240, 255, 0.1)", border: "1px solid rgba(0, 240, 255, 0.4)", color: "var(--psp-cyan)" }}>
-              8K OCTANE RENDER
+              1376×768 OCTANE MASTER (HD)
             </span>
             <span style={{ padding: "4px 10px", borderRadius: 8, background: "rgba(255, 255, 255, 0.05)", border: "1px solid var(--border)", color: "var(--text-dim)" }}>
               {isUk ? "МАСШТАБ: 1:1 МАКРО" : "SCALE 1:1 MACRO"}
@@ -138,100 +338,445 @@ export default function ParkerCoolingLoop() {
             <span style={{ padding: "4px 10px", borderRadius: 8, background: "rgba(255, 119, 0, 0.1)", border: "1px solid rgba(255, 119, 0, 0.3)", color: "var(--psp-accent)" }}>
               ΔT КОНТУРУ: +54°C
             </span>
+            <button
+              type="button"
+              className="cad-ctrl-btn active"
+              onClick={() => setIsCadModalOpen(true)}
+              style={{ padding: "6px 12px", gap: 6 }}
+            >
+              <span>⛶</span>
+              <span>{isUk ? "CAD-інспектор" : "CAD Inspector"}</span>
+            </button>
           </div>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: 24, alignItems: "center" }}>
-          {/* Left: Render Image with Technical Overlays */}
-          <div style={{ position: "relative", borderRadius: 16, overflow: "hidden", border: "1px solid rgba(0, 240, 255, 0.3)", background: "#000" }}>
-            <img
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiHaUs3ESIT7f8CRJ9wAjBPTXK8X6kMS5KiOPrrd05F4cnImSPUgcgb1HGhf55jJtd3ByB8c1gN9lsE7qDrRk3XHIhqY9WQW2oq2TMAI3C3h1KQDRq5K5Md_vANTYPaG2HwKbUIVxikPUEH6plPxEJJZs6A7TcNhDGhhkj7UKVPPNMRtShrpqlKqwBZvd6rYLQsvI0EOknCIvdJvnR1ZPsuNyWa454aDU8SdZLWyyu"
-              alt="Detailed 3D technical cutaway of Parker Solar Probe photovoltaic winglet with titanium cooling coil"
-              style={{ width: "100%", height: "auto", display: "block" }}
-            />
-            <div style={{ position: "absolute", top: 12, left: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
-              <span style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(6px)", padding: "4px 8px", borderRadius: 6, fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--psp-cyan)", border: "1px solid rgba(0,240,255,0.4)" }}>
+          {/* Left: Interactive Render Image with Zoom, Pan & Hotspot Pins */}
+          <div className="cad-viewer-container">
+            {/* Top-Left Telemetry Badges */}
+            <div style={{ position: "absolute", top: 12, left: 12, display: "flex", gap: 8, flexWrap: "wrap", zIndex: 10 }}>
+              <span style={{ background: "rgba(0,0,0,0.8)", backdropFilter: "blur(6px)", padding: "4px 8px", borderRadius: 6, fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--psp-cyan)", border: "1px solid rgba(0,240,255,0.4)" }}>
                 H₂O FLOW: {data.flow} Л/ХВ @ {data.press.toFixed(2)} BAR
               </span>
-              <span style={{ background: "rgba(0,0,0,0.75)", backdropFilter: "blur(6px)", padding: "4px 8px", borderRadius: 6, fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--gold)", border: "1px solid rgba(255,183,3,0.4)" }}>
+              <span style={{ background: "rgba(0,0,0,0.8)", backdropFilter: "blur(6px)", padding: "4px 8px", borderRadius: 6, fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--gold)", border: "1px solid rgba(255,183,3,0.4)" }}>
                 {isUk ? "ТИСК РОЗРИВУ: >15 BAR" : "BURST PRESSURE: >15 BAR"}
               </span>
             </div>
-            <div style={{ position: "absolute", bottom: 12, left: 12, right: 12, display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(0,0,0,0.8)", backdropFilter: "blur(8px)", padding: "8px 12px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.1)", fontSize: 10, fontFamily: "var(--font-mono)" }}>
+
+            {/* Top-Right In-Card Zoom & Inspection Toolbar */}
+            <div className="cad-zoom-controls-bar">
+              <button
+                type="button"
+                className="cad-ctrl-btn"
+                onClick={() => handleCardZoomChange(-0.25)}
+                disabled={cardZoom <= 1}
+                aria-label={isUk ? "Зменшити" : "Zoom out"}
+                title={isUk ? "Зменшити" : "Zoom out"}
+              >
+                −
+              </button>
+              <span className="cad-scale-pill">
+                {Math.round(cardZoom * 100)}%
+              </span>
+              <button
+                type="button"
+                className="cad-ctrl-btn"
+                onClick={() => handleCardZoomChange(0.25)}
+                disabled={cardZoom >= 2.5}
+                aria-label={isUk ? "Збільшити" : "Zoom in"}
+                title={isUk ? "Збільшити" : "Zoom in"}
+              >
+                +
+              </button>
+              {cardZoom > 1 && (
+                <button
+                  type="button"
+                  className="cad-ctrl-btn"
+                  onClick={resetCardZoom}
+                  title={isUk ? "Скинути зум" : "Reset zoom"}
+                >
+                  ↺
+                </button>
+              )}
+              <button
+                type="button"
+                className="cad-ctrl-btn"
+                onClick={() => setIsCadModalOpen(true)}
+                title={isUk ? "Відкрити на весь екран" : "Fullscreen inspector"}
+                style={{ marginLeft: 4, color: "var(--psp-cyan)" }}
+              >
+                ⛶
+              </button>
+            </div>
+
+            {/* Interactive Zoomable Viewport Stage */}
+            <div
+              className="cad-viewer-stage"
+              onWheel={handleCardWheel}
+              onMouseDown={handleCardMouseDown}
+              onMouseMove={handleCardMouseMove}
+              onMouseUp={handleCardMouseUp}
+              onMouseLeave={handleCardMouseUp}
+              onDoubleClick={() => (cardZoom > 1 ? resetCardZoom() : setCardZoom(1.8))}
+              style={{
+                cursor: cardZoom > 1 ? (isCardDragging ? "grabbing" : "grab") : "zoom-in",
+              }}
+              title={
+                cardZoom > 1
+                  ? isUk
+                    ? "Перетягуйте для панорамування • Подвійний клік щоб скинути"
+                    : "Drag to pan • Double click to reset"
+                  : isUk
+                    ? "Подвійний клік або коліщатко для зуму"
+                    : "Double click or scroll to zoom"
+              }
+            >
+              <div
+                style={{
+                  position: "relative",
+                  width: "100%",
+                  height: "100%",
+                  transform: `translate(${cardPan.x}px, ${cardPan.y}px) scale(${cardZoom})`,
+                  transformOrigin: "center center",
+                  transition: isCardDragging ? "none" : "transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)",
+                }}
+              >
+                <img
+                  src={CUTAWAY_IMAGE_HD}
+                  alt="Detailed 3D technical cutaway of Parker Solar Probe photovoltaic winglet with titanium cooling coil"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    pointerEvents: "none",
+                  }}
+                />
+
+                {/* Hotspot Pins in Card */}
+                {CAD_COMPONENTS.map((comp) => {
+                  const isActive = activeComponent === comp.num;
+                  return (
+                    <button
+                      key={comp.num}
+                      type="button"
+                      className={`cad-hotspot-pin ${isActive ? "active" : ""}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        focusComponent(comp);
+                      }}
+                      style={{
+                        left: `${comp.pin.x}%`,
+                        top: `${comp.pin.y}%`,
+                        backgroundColor: comp.color,
+                        color: comp.color === "var(--gold)" ? "#000000" : "#ffffff",
+                      }}
+                      title={`${comp.titleUk} (${comp.specUk})`}
+                    >
+                      {comp.num}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Bottom HUD Bar */}
+            <div style={{ position: "absolute", bottom: 12, left: 12, right: 12, display: "flex", justifyContent: "space-between", alignItems: "center", background: "rgba(0,0,0,0.85)", backdropFilter: "blur(8px)", padding: "8px 12px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.1)", fontSize: 10, fontFamily: "var(--font-mono)", zIndex: 10, flexWrap: "wrap", gap: 8 }}>
               <span style={{ color: "#10b981", display: "flex", alignItems: "center", gap: 6 }}>
                 <span className="psp-dot pulse" style={{ background: "#10b981" }} />
-                <span>{isUk ? `АКТИВНА ТЕПЛОВА ЕМІСІЯ: ${(data.heat / 1000).toFixed(1)} кВт при зануренні в перигелій` : `HEAT EMISSION: ${(data.heat / 1000).toFixed(1)} kW at perihelion`}</span>
+                <span>{isUk ? `АКТИВНА ТЕПЛОВА ЕМІСІЯ: ${(data.heat / 1000).toFixed(1)} кВт` : `HEAT EMISSION: ${(data.heat / 1000).toFixed(1)} kW`}</span>
               </span>
-              <span style={{ color: "var(--psp-cyan)" }}>APL / NASA GSFC ENGINEERING SUITE</span>
+              <span style={{ color: "var(--psp-cyan)", cursor: "pointer" }} onClick={() => setIsCadModalOpen(true)}>
+                {isUk ? "⛶ Клікніть для CAD-інспектора" : "⛶ Click for CAD Inspector"}
+              </span>
             </div>
           </div>
 
-          {/* Right: 4 Engineering Component Cards */}
+          {/* Right: 4 Engineering Component Cards with Interactive Focus */}
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {[
-              {
-                num: "1",
-                titleUk: "1. Фотоелементи GaAs (Triple-Junction)",
-                titleEn: "1. Triple-Junction GaAs Solar Cells",
-                tag: "АРСЕНІД ГАЛІЮ",
-                descUk: "Високоефективні трикаскадні сонячні елементи арсеніду галію із сапфіровим оптичним склом, стійким до сонячного ультрафіолету.",
-                descEn: "High-efficiency triple-junction gallium arsenide cells topped with sapphire optical glass resistant to intense solar UV.",
-                color: "var(--psp-cyan)",
-              },
-              {
-                num: "2",
-                titleUk: "2. Мідно-графітовий термоінтерфейс (TIM)",
-                titleEn: "2. Copper-Graphite TIM Thermal Interface",
-                tag: "CU-GRAPHITE",
-                descUk: "Забезпечує надвисоку поперечну теплопровідність для миттєвого відведення пікового теплового потоку від кремнієвої підкладки до трубок.",
-                descEn: "Provides ultra-high transverse thermal conductivity to rapidly transfer concentrated heat flux into cooling channels.",
-                color: "var(--gold)",
-              },
-              {
-                num: "3",
-                titleUk: "3. Титановий змійовик охолодження (Ø 4.5 мм)",
-                titleEn: "3. Grade-5 Titanium Serpent Tube (Ø 4.5 mm)",
-                tag: "Ti GRADE 5",
-                descUk: "Змійовикові суцільнотягнені трубки витримують робочий тиск до 15 bar; циркуляція деіонізованої води відбувається під тиском 3.8 bar без закипання.",
-                descEn: "Seamless drawn serpentine tubing rated to 15 bar burst pressure; circulates water at 3.8 bar avoiding vapor cavitation.",
-                color: "var(--psp-cyan)",
-              },
-              {
-                num: "4",
-                titleUk: "4. Гнучкі плетені аерокосмічні муфти",
-                titleEn: "4. Flexible Braided Aerospace Couplers",
-                tag: "BRAIDED COUPLERS",
-                descUk: "Компенсують термічне розширення та вібраційне навантаження при колосальних температурних градієнтах до 1000°C на поворотному шарнірі крила.",
-                descEn: "Accommodate thermal expansion and hinge flexing under extreme gradients up to 1000°C across the wing articulation joint.",
-                color: "#10b981",
-              },
-            ].map((card) => (
-              <div
-                key={card.num}
-                style={{
-                  background: "rgba(10, 8, 18, 0.6)",
-                  padding: 12,
-                  borderRadius: 12,
-                  border: `1px solid rgba(255,255,255,0.08)`,
-                }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: card.color }}>
-                    <span className="psp-dot" style={{ background: card.color }} />
-                    <span>{isUk ? card.titleUk : card.titleEn}</span>
+            {CAD_COMPONENTS.map((card) => {
+              const isSelected = activeComponent === card.num;
+              return (
+                <div
+                  key={card.num}
+                  onClick={() => focusComponent(card)}
+                  style={{
+                    background: isSelected ? "rgba(0, 240, 255, 0.12)" : "rgba(10, 8, 18, 0.6)",
+                    padding: 12,
+                    borderRadius: 12,
+                    border: `1px solid ${isSelected ? card.color : "rgba(255,255,255,0.08)"}`,
+                    cursor: "pointer",
+                    transition: "all 0.2s ease",
+                    boxShadow: isSelected ? `0 0 16px ${card.color}33` : "none",
+                  }}
+                  title={isUk ? "Клікніть щоб сфокусувати на схемі" : "Click to focus in viewer"}
+                >
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 700, color: card.color }}>
+                      <span className="psp-dot" style={{ background: card.color }} />
+                      <span>{isUk ? card.titleUk : card.titleEn}</span>
+                    </div>
+                    <span style={{ fontSize: 9, fontFamily: "var(--font-mono)", color: "var(--text-dim)", background: "rgba(255,255,255,0.05)", padding: "2px 6px", borderRadius: 4 }}>
+                      {card.tag}
+                    </span>
                   </div>
-                  <span style={{ fontSize: 9, fontFamily: "var(--font-mono)", color: "var(--text-dim)", background: "rgba(255,255,255,0.05)", padding: "2px 6px", borderRadius: 4 }}>
-                    {card.tag}
-                  </span>
+                  <p style={{ fontSize: 11, color: "var(--text-dim)", margin: "0 0 6px", lineHeight: 1.4 }}>
+                    {isUk ? card.descUk : card.descEn}
+                  </p>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 9.5, fontFamily: "var(--font-mono)", color: card.color }}>
+                    <span>{isUk ? card.metricUk : card.metricEn}</span>
+                    <span style={{ opacity: 0.8 }}>{isSelected ? "● ФОКУС" : "🔍 ФОКУС"}</span>
+                  </div>
                 </div>
-                <p style={{ fontSize: 11, color: "var(--text-dim)", margin: 0, lineHeight: 1.4 }}>
-                  {isUk ? card.descUk : card.descEn}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
+
+      {/* Fullscreen CAD Inspection Modal */}
+      {isCadModalOpen && (
+        <div
+          className="cad-modal-overlay"
+          onClick={() => setIsCadModalOpen(false)}
+          role="dialog"
+          aria-modal="true"
+        >
+          {/* Modal Header */}
+          <div className="cad-modal-header" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span className="psp-dot pulse cyan" />
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 700, color: "var(--psp-cyan)", letterSpacing: "0.08em" }}>
+                  CAD 3D INSPECTOR // PHOTOVOLTAIC WINGLET ARRAY
+                </span>
+              </div>
+              <span className="cad-hud-badge">
+                1376×768 OCTANE MASTER (HD)
+              </span>
+              <span className="cad-hud-badge" style={{ color: "var(--gold)", borderColor: "rgba(255,183,3,0.3)" }}>
+                H₂O: {data.flow} Л/ХВ @ {data.press.toFixed(2)} BAR
+              </span>
+            </div>
+
+            {/* Modal Controls */}
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+              <div className="cad-zoom-controls-bar" style={{ position: "static" }}>
+                <button
+                  type="button"
+                  className="cad-ctrl-btn"
+                  onClick={() => setModalZoom((z) => clamp(Number((z - 0.25).toFixed(2)), 1, 3.5))}
+                  title={isUk ? "Зменшити (-)" : "Zoom out"}
+                >
+                  −
+                </button>
+                <span className="cad-scale-pill">
+                  {Math.round(modalZoom * 100)}%
+                </span>
+                <button
+                  type="button"
+                  className="cad-ctrl-btn"
+                  onClick={() => setModalZoom((z) => clamp(Number((z + 0.25).toFixed(2)), 1, 3.5))}
+                  title={isUk ? "Збільшити (+)" : "Zoom in"}
+                >
+                  +
+                </button>
+                {[1, 1.5, 2, 2.5].map((preset) => (
+                  <button
+                    key={preset}
+                    type="button"
+                    className={`cad-ctrl-btn ${modalZoom === preset ? "active" : ""}`}
+                    onClick={() => {
+                      setModalZoom(preset);
+                      if (preset === 1) setModalPan({ x: 0, y: 0 });
+                    }}
+                    style={{ fontSize: 10, padding: "3px 6px" }}
+                  >
+                    {Math.round(preset * 100)}%
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className="cad-ctrl-btn"
+                  onClick={resetModalZoom}
+                  title={isUk ? "Скинути (0)" : "Reset"}
+                >
+                  ↺
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className={`cad-ctrl-btn ${showPins ? "active" : ""}`}
+                onClick={() => setShowPins((prev) => !prev)}
+                style={{ padding: "6px 10px" }}
+                title={isUk ? "Перемкнути мітки компонентів" : "Toggle pins"}
+              >
+                {showPins ? (isUk ? "Мітки: ВКЛ" : "Pins: ON") : (isUk ? "Мітки: ВИКЛ" : "Pins: OFF")}
+              </button>
+
+              <button
+                type="button"
+                className="cad-ctrl-btn"
+                onClick={() => setIsCadModalOpen(false)}
+                style={{ fontSize: 14, padding: "6px 12px", background: "rgba(255,255,255,0.08)", color: "#ffffff" }}
+                aria-label={isUk ? "Закрити (Esc)" : "Close (Esc)"}
+                title={isUk ? "Закрити (Esc)" : "Close (Esc)"}
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          {/* Modal Main Body */}
+          <div className="cad-modal-body" onClick={(e) => e.stopPropagation()}>
+            {/* Left: Infinite Interactive Canvas */}
+            <div
+              className={`cad-modal-canvas ${isModalDragging ? "dragging" : ""}`}
+              onWheel={handleModalWheel}
+              onMouseDown={handleModalMouseDown}
+              onMouseMove={handleModalMouseMove}
+              onMouseUp={handleModalMouseUp}
+              onMouseLeave={handleModalMouseUp}
+              onDoubleClick={() => (modalZoom > 1 ? resetModalZoom() : setModalZoom(2))}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  width: "90%",
+                  maxWidth: 1376,
+                  aspectRatio: "1376 / 768",
+                  transform: `translate(${modalPan.x}px, ${modalPan.y}px) scale(${modalZoom})`,
+                  transformOrigin: "center center",
+                  transition: isModalDragging ? "none" : "transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)",
+                  boxShadow: "0 20px 60px rgba(0,0,0,0.8), 0 0 40px rgba(0, 240, 255, 0.15)",
+                  borderRadius: 16,
+                  overflow: "hidden",
+                }}
+              >
+                <img
+                  src={CUTAWAY_IMAGE_HD}
+                  alt="High resolution 3D CAD cutaway of Parker Solar Probe photovoltaic winglet"
+                  style={{
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    pointerEvents: "none",
+                  }}
+                />
+
+                {/* Hotspot Pins in Modal */}
+                {showPins &&
+                  CAD_COMPONENTS.map((comp) => {
+                    const isActive = activeComponent === comp.num;
+                    return (
+                      <button
+                        key={comp.num}
+                        type="button"
+                        className={`cad-hotspot-pin ${isActive ? "active" : ""}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          focusComponent(comp);
+                        }}
+                        style={{
+                          left: `${comp.pin.x}%`,
+                          top: `${comp.pin.y}%`,
+                          backgroundColor: comp.color,
+                          color: comp.color === "var(--gold)" ? "#000000" : "#ffffff",
+                        }}
+                        title={`${comp.titleUk} (${comp.specUk})`}
+                      >
+                        {comp.num}
+                      </button>
+                    );
+                  })}
+              </div>
+
+              {/* Instruction Hint */}
+              <div className="cad-instruction-hint">
+                {isUk
+                  ? "Коліщатко миші: зум (100%–350%) • Перетягування: огляд • Подвійний клік: перемикання зуму • Esc: закрити"
+                  : "Mouse wheel: zoom (100%–350%) • Drag: pan • Double click: toggle zoom • Esc: close"}
+              </div>
+            </div>
+
+            {/* Right: Technical Inspector Drawer */}
+            <div className="cad-modal-drawer">
+              <div style={{ borderBottom: "1px solid rgba(255,255,255,0.08)", paddingBottom: 14 }}>
+                <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--psp-cyan)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700 }}>
+                  {isUk ? "СПЕЦИФІКАЦІЯ ВУЗЛІВ WINGLET" : "WINGLET ASSEMBLY SPEC"}
+                </span>
+                <p style={{ fontSize: 12, color: "var(--text-dim)", margin: "4px 0 0" }}>
+                  {isUk
+                    ? "Клікніть на будь-який компонент нижче, щоб автоматично сфокусувати та збільшити його на CAD-схемі."
+                    : "Click any component below to smoothly focus and zoom to its CAD location."}
+                </p>
+              </div>
+
+              {CAD_COMPONENTS.map((card) => {
+                const isSelected = activeComponent === card.num;
+                return (
+                  <div
+                    key={card.num}
+                    onClick={() => focusComponent(card)}
+                    style={{
+                      background: isSelected ? "rgba(0, 240, 255, 0.15)" : "rgba(255,255,255,0.03)",
+                      padding: 14,
+                      borderRadius: 12,
+                      border: `1px solid ${isSelected ? card.color : "rgba(255,255,255,0.08)"}`,
+                      cursor: "pointer",
+                      transition: "all 0.2s ease",
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12, fontWeight: 700, color: card.color }}>
+                        <span className="psp-dot" style={{ background: card.color }} />
+                        <span>{isUk ? card.titleUk : card.titleEn}</span>
+                      </div>
+                      <span style={{ fontSize: 9, fontFamily: "var(--font-mono)", color: "var(--text-dim)", background: "rgba(255,255,255,0.06)", padding: "2px 6px", borderRadius: 4 }}>
+                        {card.tag}
+                      </span>
+                    </div>
+                    <p style={{ fontSize: 11.5, color: "var(--text-dim)", margin: "0 0 8px", lineHeight: 1.5 }}>
+                      {isUk ? card.descUk : card.descEn}
+                    </p>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 10, fontFamily: "var(--font-mono)", color: card.color }}>
+                      <span>{isUk ? card.metricUk : card.metricEn}</span>
+                      <span style={{ fontWeight: 700 }}>{isSelected ? "● АКТИВНО" : "🔍 ФОКУС"}</span>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Telemetry Summary Card in Drawer */}
+              <div style={{ marginTop: "auto", background: "rgba(0,0,0,0.5)", padding: 14, borderRadius: 12, border: "1px solid rgba(0, 240, 255, 0.2)" }}>
+                <div style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--text-dim)", marginBottom: 6, textTransform: "uppercase" }}>
+                  {isUk ? "Гідравлічний режим:" : "Hydraulic Regime:"}
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, fontSize: 11, fontFamily: "var(--font-mono)" }}>
+                  <div>
+                    <span style={{ color: "var(--text-dim)", display: "block", fontSize: 9 }}>{isUk ? "ПОТІК" : "FLOW"}</span>
+                    <span style={{ color: "var(--psp-cyan)", fontWeight: 700 }}>{data.flow} л/хв</span>
+                  </div>
+                  <div>
+                    <span style={{ color: "var(--text-dim)", display: "block", fontSize: 9 }}>{isUk ? "ТИСК" : "PRESS"}</span>
+                    <span style={{ color: "var(--teal)", fontWeight: 700 }}>{data.press.toFixed(2)} bar</span>
+                  </div>
+                  <div>
+                    <span style={{ color: "var(--text-dim)", display: "block", fontSize: 9 }}>{isUk ? "ТЕПЛО" : "HEAT"}</span>
+                    <span style={{ color: "var(--gold)", fontWeight: 700 }}>{(data.heat / 1000).toFixed(1)} кВт</span>
+                  </div>
+                  <div>
+                    <span style={{ color: "var(--text-dim)", display: "block", fontSize: 9 }}>{isUk ? "Т ВИХОДУ" : "T OUT"}</span>
+                    <span style={{ color: "var(--coral)", fontWeight: 700 }}>+{data.outT}°C</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Main Hydraulic Circuit View & Specs */}
       <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: 32, alignItems: "start", marginBottom: 32 }}>
@@ -278,142 +823,162 @@ export default function ParkerCoolingLoop() {
               <rect x="12" y="12" width="856" height="476" rx="16" fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
 
               {/* CONTINUOUS CLOSED-LOOP HYDRAULIC PATHS */}
-              {/* 1. COLD LINE: Reservoir (x=220, y=250) -> Pumps (y=380) -> Solar Arrays bottom (x=640, y=330) */}
+              {/* 1. COLD LINE: Reservoir (x=205, y=287) -> Pumps (y=385) -> Solar Arrays bottom (x=688, y=320) */}
               <path
                 className="flow-cold"
-                d="M 220 250 L 220 380 L 640 380 L 640 330"
+                d="M 205 287 L 205 385 L 688 385 L 688 320"
                 fill="none"
                 stroke="var(--psp-cyan)"
                 strokeWidth="4"
               />
 
-              {/* 2. HOT LINE: Solar Arrays top (x=640, y=170) -> Radiators right (x=440, y=120) */}
+              {/* 2. HOT LINE: Solar Arrays top (x=688, y=175) -> Radiators right (x=480, y=115) */}
               <path
                 className="flow-hot"
-                d="M 640 170 L 640 120 L 440 120"
+                d="M 688 175 L 688 115 L 480 115"
                 fill="none"
                 stroke="var(--gold)"
                 strokeWidth="4"
               />
 
-              {/* 3. COLD RETURN: Radiators (x=440, y=120) -> Reservoir top (x=220, y=210) */}
+              {/* 3. COLD RETURN: Radiators left (x=290, y=115) -> Reservoir top-right inlet (x=205, y=195) */}
               <path
                 className="flow-cold"
-                d="M 440 120 L 220 120 L 220 210"
+                d="M 290 115 L 205 115 L 205 195"
                 fill="none"
                 stroke="var(--teal)"
                 strokeWidth="4"
               />
 
-              {/* RESERVOIR H₂O (80, 205) */}
-              <g transform="translate(80, 205)">
-                <rect x="0" y="0" width="140" height="90" rx="16" fill="url(#coreReservoirGrad)" stroke="var(--psp-cyan)" strokeWidth="2" />
-                <text x="15" y="28" fill="var(--psp-cyan)" fontFamily="var(--font-mono)" fontSize="11" fontWeight="bold">
+              {/* Flow Direction Chevrons */}
+              {/* Cold feed down */}
+              <polygon points="205,335 200,327 210,327" fill="var(--psp-cyan)" />
+              {/* Cold feed right into pumps */}
+              <polygon points="245,385 237,380 237,390" fill="var(--psp-cyan)" />
+              {/* Cold feed up into solar array */}
+              <polygon points="688,348 683,356 693,356" fill="var(--psp-cyan)" />
+              {/* Hot return up out of solar array */}
+              <polygon points="688,148 683,156 693,156" fill="var(--gold)" />
+              {/* Hot return left into radiators */}
+              <polygon points="502,115 510,110 510,120" fill="var(--gold)" />
+              {/* Cold return left out of radiators */}
+              <polygon points="248,115 256,110 256,120" fill="var(--teal)" />
+              {/* Cold return down into reservoir */}
+              <polygon points="205,160 200,152 210,152" fill="var(--teal)" />
+
+              {/* RESERVOIR H₂O (75, 195) */}
+              <g transform="translate(75, 195)">
+                <rect x="0" y="0" width="155" height="92" rx="14" fill="url(#coreReservoirGrad)" stroke="var(--psp-cyan)" strokeWidth="2" />
+                <text x="15" y="24" fill="var(--psp-cyan)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold">
                   {isUk ? "РЕЗЕРВУАР H₂O" : "H₂O RESERVOIR"}
                 </text>
-                <text x="15" y="54" fill="#ffffff" fontFamily="var(--font-display)" fontSize="18" fontWeight="bold" id="svgResVol">
-                  {isUk ? "3.70 Літра" : "3.70 Liters"}
-                </text>
-                <text x="15" y="72" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9">
-                  {isUk ? "Деіонізована H₂O" : "Deionized H₂O"}
-                </text>
-                <circle cx="118" cy="45" r="14" fill="var(--psp-cyan)" fillOpacity="0.2" />
-                <text x="118" y="49" fill="var(--psp-cyan)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold" textAnchor="middle">
+                {/* 100% Status Badge Placed Cleanly in Top Right */}
+                <rect x="104" y="10" width="40" height="18" rx="9" fill="var(--psp-cyan)" fillOpacity="0.2" stroke="var(--psp-cyan)" strokeWidth="1" />
+                <text x="124" y="23" fill="var(--psp-cyan)" fontFamily="var(--font-mono)" fontSize="9" fontWeight="bold" textAnchor="middle">
                   100%
+                </text>
+                <text x="15" y="55" fill="#ffffff" fontFamily="var(--font-display)" fontSize="17" fontWeight="bold" id="svgResVol">
+                  {isUk ? "3.70 л" : "3.70 L"}
+                </text>
+                <text x="15" y="74" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9">
+                  {isUk ? "Деіонізована H₂O" : "Deionized H₂O"}
                 </text>
               </g>
 
-              {/* NITROGEN ACCUMULATOR N₂ (80, 80) */}
-              <g transform="translate(80, 80)">
-                <rect x="0" y="0" width="140" height="75" rx="12" fill="var(--panel-solid)" stroke="var(--teal)" strokeDasharray="3 3" strokeWidth="1.5" />
-                <text x="12" y="22" fill="var(--teal)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold">
+              {/* NITROGEN ACCUMULATOR N₂ (75, 75) */}
+              <g transform="translate(75, 75)">
+                <rect x="0" y="0" width="155" height="75" rx="12" fill="var(--panel-solid)" stroke="var(--teal)" strokeDasharray="3 3" strokeWidth="1.5" />
+                <text x="14" y="22" fill="var(--teal)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold">
                   {isUk ? "АКУМУЛЯТОР N₂" : "N₂ ACCUMULATOR"}
                 </text>
-                <text x="12" y="44" fill="#ffffff" fontFamily="var(--font-mono)" fontSize="14" fontWeight="bold" id="svgN2Press">
+                <text x="14" y="44" fill="#ffffff" fontFamily="var(--font-mono)" fontSize="14" fontWeight="bold" id="svgN2Press">
                   {`${data.press.toFixed(2)} bar`}
                 </text>
-                <text x="12" y="60" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9">
+                <text x="14" y="60" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9">
                   {isUk ? "Компенсатор тиску" : "Pressure Buffer"}
                 </text>
               </g>
-              <line x1="150" y1="155" x2="150" y2="205" stroke="var(--teal)" strokeWidth="2" />
+              <line x1="150" y1="150" x2="150" y2="195" stroke="var(--teal)" strokeWidth="1.8" strokeDasharray="2 2" />
 
-              {/* PUMP A (300, 340) */}
-              <g transform="translate(300, 340)">
-                <rect x="0" y="0" width="130" height="80" rx="14" fill="var(--panel-solid)" stroke="var(--psp-cyan)" strokeWidth="1.8" />
-                <circle cx="30" cy="40" r="16" fill="var(--psp-cyan)" fillOpacity="0.15" stroke="var(--psp-cyan)" strokeWidth="2" className="pump-active-pulse" />
-                <circle cx="30" cy="40" r="5" fill="var(--teal)" />
-                <text x="54" y="32" fill="#ffffff" fontFamily="var(--font-display)" fontSize="12" fontWeight="bold">
+              {/* PUMP A (265, 345) */}
+              <g transform="translate(265, 345)">
+                <rect x="0" y="0" width="125" height="80" rx="14" fill="var(--panel-solid)" stroke="var(--psp-cyan)" strokeWidth="1.8" />
+                <circle cx="28" cy="40" r="15" fill="var(--psp-cyan)" fillOpacity="0.15" stroke="var(--psp-cyan)" strokeWidth="2" className="pump-active-pulse" />
+                <circle cx="28" cy="40" r="5" fill="var(--teal)" />
+                <text x="50" y="32" fill="#ffffff" fontFamily="var(--font-display)" fontSize="11" fontWeight="bold">
                   {isUk ? "ПОМПА A" : "PUMP A"}
                 </text>
-                <text x="54" y="48" fill="var(--teal)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold">
+                <text x="50" y="47" fill="var(--teal)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold">
                   {isUk ? "АКТИВНА" : "ACTIVE"}
                 </text>
-                <text x="54" y="64" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9" id="svgPumpRpm">
+                <text x="50" y="63" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9" id="svgPumpRpm">
                   {`${data.rpm.toLocaleString()} ${isUk ? "об/хв" : "RPM"}`}
                 </text>
               </g>
 
-              {/* PUMP B (450, 340) */}
-              <g transform="translate(450, 340)">
-                <rect x="0" y="0" width="130" height="80" rx="14" fill="var(--panel-solid)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
-                <circle cx="30" cy="40" r="16" fill="none" stroke="#64748b" strokeWidth="1.5" />
-                <circle cx="30" cy="40" r="4" fill="var(--gold)" />
-                <text x="54" y="32" fill="#cbd5e1" fontFamily="var(--font-display)" fontSize="12" fontWeight="bold">
+              {/* PUMP B (415, 345) */}
+              <g transform="translate(415, 345)">
+                <rect x="0" y="0" width="125" height="80" rx="14" fill="var(--panel-solid)" stroke="rgba(255,255,255,0.15)" strokeWidth="1.2" />
+                <circle cx="28" cy="40" r="15" fill="none" stroke="#64748b" strokeWidth="1.5" />
+                <circle cx="28" cy="40" r="4" fill="var(--gold)" />
+                <text x="50" y="32" fill="#cbd5e1" fontFamily="var(--font-display)" fontSize="11" fontWeight="bold">
                   {isUk ? "ПОМПА B" : "PUMP B"}
                 </text>
-                <text x="54" y="48" fill="var(--gold)" fontFamily="var(--font-mono)" fontSize="10">
+                <text x="50" y="47" fill="var(--gold)" fontFamily="var(--font-mono)" fontSize="10">
                   {isUk ? "РЕЗЕРВ" : "STANDBY"}
                 </text>
-                <text x="54" y="64" fill="#64748b" fontFamily="var(--font-mono)" fontSize="9">
+                <text x="50" y="63" fill="#64748b" fontFamily="var(--font-mono)" fontSize="9">
                   Hot-Standby
                 </text>
               </g>
 
-              {/* SOLAR ARRAYS (560, 180) */}
-              <g transform="translate(560, 180)">
-                <rect x="0" y="0" width="160" height="140" rx="16" fill="var(--panel-solid)" stroke="var(--gold)" strokeWidth="2" />
-                <rect x="12" y="10" width="136" height="34" rx="8" fill="var(--gold)" fillOpacity="0.1" />
+              {/* SOLAR ARRAYS (605, 175) */}
+              <g transform="translate(605, 175)">
+                <rect x="0" y="0" width="165" height="145" rx="16" fill="var(--panel-solid)" stroke="var(--gold)" strokeWidth="2" />
+                <rect x="12" y="10" width="141" height="34" rx="8" fill="var(--gold)" fillOpacity="0.1" />
                 <text x="20" y="26" fill="var(--gold)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold">
                   {isUk ? "СОНЯЧНІ БАТАРЕЇ" : "SOLAR ARRAYS"}
                 </text>
                 <text x="20" y="38" fill="#ffffff" fontFamily="var(--font-display)" fontSize="10" fontWeight="bold">
                   Solar Array (ПВХ)
                 </text>
-                <text x="16" y="68" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="10">
+                <text x="16" y="70" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="10">
                   {isUk ? "Кут: " : "Angle: "}
                   <tspan fill="var(--gold)" fontWeight="bold" id="svgSolarAngle">
                     {isUk ? data.angleUk : data.angleEn}
                   </tspan>
                 </text>
-                <text x="16" y="88" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="10">
+                <text x="16" y="90" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="10">
                   {isUk ? "Теплове навантаж.:" : "Thermal load:"}
                 </text>
-                <text x="16" y="108" fill="var(--gold)" fontFamily="var(--font-display)" fontSize="15" fontWeight="bold" id="svgHeatLoad">
+                <text x="16" y="110" fill="var(--gold)" fontFamily="var(--font-display)" fontSize="15" fontWeight="bold" id="svgHeatLoad">
                   {`${(data.heat / 1000).toFixed(1)} ${isUk ? "кВт тепла" : "kW heat"}`}
                 </text>
-                <text x="16" y="128" fill="var(--coral)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold" id="svgTOutPin">
+                <text x="16" y="130" fill="var(--coral)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold" id="svgTOutPin">
                   {isUk ? `Т виходу: +${data.outT}°C` : `T Out: +${data.outT}°C`}
                 </text>
               </g>
 
               {/* 4× SHADOW RADIATORS (290, 60) */}
               <g transform="translate(290, 60)">
-                <rect x="0" y="0" width="180" height="120" rx="16" fill="var(--panel-solid)" stroke="var(--teal)" strokeWidth="1.8" />
+                <rect x="0" y="0" width="190" height="120" rx="16" fill="var(--panel-solid)" stroke="var(--teal)" strokeWidth="1.8" />
                 <text x="14" y="24" fill="var(--teal)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold">
                   {isUk ? "4× ТІНЬОВІ РАДІАТОРИ" : "4× SHADOW RADIATORS"}
                 </text>
                 <text x="14" y="38" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9">
                   Deep Space Shadow Radiators
                 </text>
+                {/* Internal Heat Dissipation Fins */}
                 <g stroke="var(--psp-cyan)" strokeOpacity="0.7" strokeWidth="1.5">
-                  <line x1="20" y1="50" x2="20" y2="85" />
-                  <line x1="45" y1="50" x2="45" y2="85" />
-                  <line x1="70" y1="50" x2="70" y2="85" />
-                  <line x1="95" y1="50" x2="95" y2="85" />
-                  <line x1="120" y1="50" x2="120" y2="85" />
-                  <line x1="145" y1="50" x2="145" y2="85" />
+                  <line x1="24" y1="50" x2="24" y2="85" />
+                  <line x1="52" y1="50" x2="52" y2="85" />
+                  <line x1="80" y1="50" x2="80" y2="85" />
+                  <line x1="108" y1="50" x2="108" y2="85" />
+                  <line x1="136" y1="50" x2="136" y2="85" />
+                  <line x1="164" y1="50" x2="164" y2="85" />
                 </g>
+                {/* Radiator Internal Manifold Conduit */}
+                <line x1="0" y1="55" x2="190" y2="55" stroke="var(--teal)" strokeWidth="1.2" strokeDasharray="3 3" strokeOpacity="0.3" />
                 <text x="14" y="102" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="9">
                   {isUk ? "Скидання у космос: " : "Space dump: "}
                   <tspan fill="var(--psp-cyan)" fontWeight="bold">-270°C</tspan>
@@ -423,20 +988,23 @@ export default function ParkerCoolingLoop() {
                 </text>
               </g>
 
-              {/* FLOW RATE CALLOUT ON COLD FEED LINE (560, 390) */}
-              <g transform="translate(560, 390)">
-                <rect x="0" y="0" width="140" height="28" rx="6" fill="#000000" fillOpacity="0.7" stroke="var(--psp-cyan)" strokeWidth="1" />
-                <text x="70" y="18" fill="var(--psp-cyan)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold" textAnchor="middle" id="svgFlowRate">
+              {/* FLOW RATE CALLOUT ON COLD FEED LINE (552, 371) - Positioned in the gap between Pump B and Solar Array */}
+              <g transform="translate(552, 371)">
+                <rect x="0" y="0" width="126" height="28" rx="6" fill="#090a14" stroke="var(--psp-cyan)" strokeWidth="1.2" />
+                <text x="63" y="18" fill="var(--psp-cyan)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold" textAnchor="middle" id="svgFlowRate">
                   {`${data.flow.toFixed(1)} ${isUk ? "л/хв" : "L/min"} · +${data.inT}°C IN`}
                 </text>
               </g>
 
-              {/* DELTA T CALLOUT ON HOT RETURN LINE (560, 100) */}
-              <g transform="translate(560, 100)">
-                <rect x="0" y="0" width="140" height="28" rx="6" fill="#000000" fillOpacity="0.7" stroke="var(--gold)" strokeWidth="1" />
-                <text x="70" y="18" fill="var(--gold)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold" textAnchor="middle" id="svgDeltaTPin">
+              {/* DELTA T CALLOUT ON HOT RETURN LINE (515, 68) - Floating cleanly ABOVE the pipe */}
+              <g transform="translate(515, 68)">
+                <rect x="0" y="0" width="150" height="28" rx="6" fill="#090a14" stroke="var(--gold)" strokeWidth="1.2" />
+                <text x="75" y="18" fill="var(--gold)" fontFamily="var(--font-mono)" fontSize="10" fontWeight="bold" textAnchor="middle" id="svgDeltaTPin">
                   {`ΔT: +${data.delta}°C · +${data.outT}°C OUT`}
                 </text>
+                {/* Pin drop to hot conduit line at y=115 */}
+                <line x1="75" y1="28" x2="75" y2="47" stroke="var(--gold)" strokeWidth="1.2" strokeDasharray="2 2" />
+                <circle cx="75" cy="47" r="2.5" fill="var(--gold)" />
               </g>
             </svg>
           </div>

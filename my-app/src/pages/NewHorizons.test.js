@@ -55,6 +55,7 @@ test.each(["en", "uk"])("renders New Horizons immersive experience in %s", async
   expect(container.querySelector("#hero")).toBeInTheDocument();
   expect(container.querySelector("#trajectory")).toBeInTheDocument();
   expect(container.querySelector("#science")).toBeInTheDocument();
+  expect(container.querySelector("#gallery")).toBeInTheDocument();
   expect(container.querySelector("#spacecraft-anatomy")).toBeInTheDocument();
   expect(container.querySelector("#news-archive")).toBeInTheDocument();
   expect(container.querySelector("#signals-vault")).toBeInTheDocument();

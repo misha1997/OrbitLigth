@@ -4,6 +4,7 @@ import { useSeo } from "../hooks/useSeo";
 import LocalizedLink from "../components/primitives/LocalizedLink";
 import NewHorizonsTrajectory from "./newhorizons/NewHorizonsTrajectory";
 import NewHorizonsSurfaceVault from "./newhorizons/NewHorizonsSurfaceVault";
+import NewHorizonsPhotoGallery from "./newhorizons/NewHorizonsPhotoGallery";
 import NewHorizonsSignalsVault from "./newhorizons/NewHorizonsSignalsVault";
 import { MISSION_DETAILS } from "../lib/missionDetails";
 import "../styles/newhorizons.css";
@@ -394,6 +395,15 @@ export default function NewHorizons() {
   const dispatches = getDispatches(isUk);
   const faqs = getFaqs(isUk);
 
+  const filteredDispatches = searchQuery.trim()
+    ? dispatches.filter(
+        (d) =>
+          d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          d.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          d.tag.toLowerCase().includes(searchQuery.toLowerCase())
+      )
+    : dispatches;
+
   const currInstData = instruments[activeInst] || instruments.lorri;
   const distBillions = (distKm / 1000000000).toFixed(3);
 
@@ -609,6 +619,11 @@ export default function NewHorizons() {
       {/* 3. MULTISPECTRAL SURFACE VAULT (8K MOSAIC) */}
       <section className="nh-section" id="science">
         <NewHorizonsSurfaceVault />
+      </section>
+
+      {/* 3B. MISSION PHOTO GALLERY & HISTORIC PHOTOGRAPHY */}
+      <section className="nh-section" id="gallery">
+        <NewHorizonsPhotoGallery />
       </section>
 
       {/* 4. SPACECRAFT ARCHITECTURE & SCIENTIFIC PAYLOAD SUITE */}
@@ -999,7 +1014,7 @@ export default function NewHorizons() {
 
           {/* Archival Field Dossiers */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 18 }}>
-            {dispatches.map((d) => (
+            {filteredDispatches.map((d) => (
               <div key={d.title} className="nh-glass-panel" style={{ overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                 {d.img && (
                   <div style={{ height: 180, overflow: "hidden" }}>
@@ -1043,27 +1058,48 @@ export default function NewHorizons() {
               </div>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 14 }}>
-              <input
-                type="text"
-                placeholder={isUk ? "Пошук у 42 архівах місії..." : "Search 42 archived mission dispatches..."}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                style={{
-                  background: "rgba(14, 16, 34, 0.8)",
-                  border: "1px solid var(--border)",
-                  borderRadius: 10,
-                  padding: "8px 14px",
-                  color: "#fff",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  minWidth: 260,
-                }}
-              />
-              <div style={{ display: "flex", gap: 6, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>
-                <span>{isUk ? "Теги:" : "Tags:"}</span>
-                <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "СерцеПлутона" : "PlutoHeart"}</span>
-                <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "КаньйониХарона" : "CharonCanyons"}</span>
-                <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "Аррокот" : "Arrokoth"}</span>
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flex: "1 1 280px" }}>
+                <input
+                  type="text"
+                  placeholder={isUk ? "Пошук у архівах місії..." : "Search mission dispatches..."}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  style={{
+                    background: "rgba(14, 16, 34, 0.8)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 10,
+                    padding: "8px 14px",
+                    color: "#fff",
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 11,
+                    minWidth: 220,
+                  }}
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    className="nh-btn-secondary"
+                    style={{ padding: "6px 10px", fontSize: 10 }}
+                    onClick={() => setSearchQuery("")}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
+                <div style={{ display: "flex", gap: 6, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>
+                  <span>{isUk ? "Теги:" : "Tags:"}</span>
+                  <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "СерцеПлутона" : "PlutoHeart"}</span>
+                  <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "КаньйониХарона" : "CharonCanyons"}</span>
+                  <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "Аррокот" : "Arrokoth"}</span>
+                </div>
+                <LocalizedLink
+                  to={`news?q=${encodeURIComponent("New Horizons")}`}
+                  className="nh-btn-primary"
+                  style={{ padding: "8px 16px", fontSize: 11, textDecoration: "none" }}
+                >
+                  <span>{isUk ? "Всі новини про New Horizons →" : "All New Horizons News →"}</span>
+                </LocalizedLink>
               </div>
             </div>
           </div>

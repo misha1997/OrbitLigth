@@ -10,6 +10,8 @@ import ParkerTpsThermal from "./parker/ParkerTpsThermal";
 import ParkerSignalsVault from "./parker/ParkerSignalsVault";
 import ParkerDsnBay from "./parker/ParkerDsnBay";
 import ParkerSourcesVault from "./parker/ParkerSourcesVault";
+import ParkerPhotoGallery from "./parker/ParkerPhotoGallery";
+import ParkerNews from "./parker/ParkerNews";
 import "../styles/telescope3d.css";
 import "../styles/mission-model.css";
 import "../styles/parker.css";
@@ -342,6 +344,11 @@ export default function Parker() {
         <ParkerSolarVault />
       </section>
 
+      {/* 4B. SECTION: MISSION PHOTO GALLERY & HISTORIC PHOTOGRAPHY */}
+      <section className="section" id="gallery" style={{ paddingTop: 32, paddingBottom: 64 }}>
+        <ParkerPhotoGallery />
+      </section>
+
       {/* 5. SECTION: SPACECRAFT ANATOMY & SCIENTIFIC PAYLOAD SUITE */}
       <section className="section" id="instruments" style={{ paddingTop: 32, paddingBottom: 64 }}>
         <ParkerInstrumentsPayload onOpen3D={handleOpen3DWithInst} />
@@ -365,6 +372,11 @@ export default function Parker() {
       {/* 9. SECTION: DEEP SPACE NETWORK TRACKING BAY */}
       <section className="section" id="dsn" style={{ paddingTop: 32, paddingBottom: 64 }}>
         <ParkerDsnBay />
+      </section>
+
+      {/* 9B. SECTION: MISSION NEWS & BREAKTHROUGH DISPATCHES */}
+      <section className="section" id="news" style={{ paddingTop: 32, paddingBottom: 64 }}>
+        <ParkerNews />
       </section>
 
       {/* 10. QUESTIONS & SCIENTIFIC FAQ ACCORDION (Matching New Horizons) */}

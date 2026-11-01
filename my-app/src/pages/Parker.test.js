@@ -59,6 +59,8 @@ test.each(["en", "uk"])("renders Parker Solar Probe immersive experience in %s",
   expect(container.querySelector("#tps-thermal")).toBeInTheDocument();
   expect(container.querySelector("#audio-synth")).toBeInTheDocument();
   expect(container.querySelector("#dsn")).toBeInTheDocument();
+  expect(container.querySelector("#gallery")).toBeInTheDocument();
+  expect(container.querySelector("#news")).toBeInTheDocument();
   expect(container.querySelector("#sources")).toBeInTheDocument();
 
   // Check interactive schematic pins
