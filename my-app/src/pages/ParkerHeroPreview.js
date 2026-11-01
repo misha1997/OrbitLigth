@@ -10,43 +10,62 @@ const ORBIT_SPEED = 0.15; // rad/s
 
 function Scene({ onLoaded }) {
   const { scene: cached } = useGLTF(MODEL_URL);
-  
+
   const scene = useMemo(() => {
-    const s = cached.clone();
-    s.rotation.x = Math.PI / 4;
-    const box = new THREE.Box3().setFromObject(s);
-    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const clone = cached.clone(true);
+    // Remove detached lights or helper nodes exported at far offset [-40.7, 0, 0]
+    const toRemove = [];
+    clone.traverse((child) => {
+      if (child.name && (child.name.startsWith("Hemi") || child.position.x < -10)) {
+        toRemove.push(child);
+      }
+    });
+    toRemove.forEach((c) => c.parent && c.parent.remove(c));
+
+    // Calculate exact bounding box of actual spacecraft meshes
+    const bounds = new THREE.Box3();
+    clone.traverse((child) => {
+      if (child.isMesh) {
+        bounds.expandByObject(child);
+      }
+    });
+
+    const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+    const centered = new THREE.Group();
     if (sphere.radius > 0) {
-      const scale = 5 / sphere.radius;
-      s.scale.setScalar(scale);
+      centered.position.copy(sphere.center).negate();
     }
-    return s;
+    centered.add(clone);
+
+    const normalized = new THREE.Group();
+    if (sphere.radius > 0) {
+      normalized.scale.setScalar(1 / sphere.radius);
+    }
+    normalized.add(centered);
+    return normalized;
   }, [cached]);
+
   const { camera } = useThree();
-  const boundsRef = useRef(null);
   const angleRef = useRef(0);
 
   useEffect(() => {
-    const box = new THREE.Box3().setFromObject(scene);
-    const sphere = box.getBoundingSphere(new THREE.Sphere());
-    boundsRef.current = { center: sphere.center.clone(), dist: sphere.radius * 2.6 };
-    camera.near = Math.max(sphere.radius / 200, 0.01);
-    camera.far = Math.max(sphere.radius * 60, 1000);
+    camera.position.set(2.0, 1.2, 2.0);
+    camera.near = 0.01;
+    camera.far = 100;
+    camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
     onLoaded();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scene]);
+  }, [camera, onLoaded]);
 
   useFrame((_, delta) => {
-    const b = boundsRef.current;
-    if (!b) return;
     angleRef.current += delta * ORBIT_SPEED;
+    const dist = 2.4;
     camera.position.set(
-      b.center.x + Math.cos(angleRef.current) * b.dist,
-      b.center.y + b.dist * 0.22,
-      b.center.z + Math.sin(angleRef.current) * b.dist
+      Math.cos(angleRef.current) * dist,
+      1.1,
+      Math.sin(angleRef.current) * dist
     );
-    camera.lookAt(b.center.x, b.center.y, b.center.z);
+    camera.lookAt(0, 0, 0);
   });
 
   return <primitive object={scene} />;
@@ -55,19 +74,28 @@ function Scene({ onLoaded }) {
 export default function ParkerHeroPreview({ onOpenFullscreen }) {
   const { t } = useTranslation();
   const [loaded, setLoaded] = useState(false);
+
   return (
     <div className="tele3d-hero-wrap">
-      <Canvas camera={{ fov: 42 }} dpr={[1, 1.5]}>
-        <ambientLight intensity={0.85} />
-        <directionalLight position={[6, 8, 4]} intensity={2} />
+      <Canvas camera={{ fov: 42, position: [2.0, 1.2, 2.0] }} dpr={[1, 1.5]}>
+        <ambientLight intensity={0.9} />
+        <directionalLight position={[6, 8, 4]} intensity={2.2} />
+        <directionalLight position={[-6, -3, -5]} intensity={0.6} />
         <Suspense fallback={null}>
           <Scene onLoaded={() => setLoaded(true)} />
         </Suspense>
       </Canvas>
       {!loaded && (
-        <div className="tele3d-hero-loading"><span className="tele3d-spinner" /></div>
+        <div className="tele3d-hero-loading">
+          <span className="tele3d-spinner" />
+        </div>
       )}
-      <button type="button" className="tele3d-hero-cta" onClick={onOpenFullscreen} aria-label={t("hubble.hero.open3dLabel") || "3D"}>
+      <button
+        type="button"
+        className="tele3d-hero-cta"
+        onClick={onOpenFullscreen}
+        aria-label={t("hubble.hero.open3dLabel") || "3D"}
+      >
         <span className="tele3d-hero-cta-ico">⛶</span>
         <span>{t("hubble.hero.open3d") || "3D"}</span>
       </button>

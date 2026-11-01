@@ -22,6 +22,7 @@ jest.mock("./JwstHeroPreview", () => () => <div>Webb preview</div>);
 jest.mock("./JwstFullscreen", () => () => <div>Webb fullscreen</div>);
 jest.mock("./JwstL2Orbit", () => () => <div>Webb orbit</div>);
 jest.mock("./ParkerHeroPreview", () => () => <div>Parker preview</div>);
+jest.mock("../components/missions/MissionModelViewer", () => () => <div>Parker preview</div>);
 jest.mock("./ParkerFullscreen", () => () => <div>Parker fullscreen</div>);
 jest.mock("../components/parker/ParkerOrbitDiagram", () => () => <div>Parker orbit</div>);
 jest.mock("../components/voyager/OrbitMap", () => () => <div>Voyager orbit</div>);

@@ -18,7 +18,26 @@ function Model({ url, direction, interactive, resetKey, onLoaded, reducedMotion 
   // preview and fullscreen scene must never reparent or dispose one another.
   const scene = useMemo(() => {
     const clone = cached.clone(true);
-    const bounds = new THREE.Box3().setFromObject(clone);
+    // Remove detached helper nodes or lights at extreme offsets (e.g. [-40.7, 0, 0])
+    const toRemove = [];
+    clone.traverse((child) => {
+      if (child.name && (child.name.startsWith("Hemi") || child.position.x < -10)) {
+        toRemove.push(child);
+      }
+    });
+    toRemove.forEach((c) => c.parent && c.parent.remove(c));
+
+    const bounds = new THREE.Box3();
+    let hasMesh = false;
+    clone.traverse((child) => {
+      if (child.isMesh) {
+        bounds.expandByObject(child);
+        hasMesh = true;
+      }
+    });
+    if (!hasMesh) {
+      bounds.setFromObject(clone);
+    }
     const sphere = bounds.getBoundingSphere(new THREE.Sphere());
     const centered = new THREE.Group();
     centered.position.copy(sphere.center).negate();
@@ -100,12 +119,23 @@ function Fullscreen({ model, name, stats, ui, onClose, reducedMotion }) {
   const onLoaded = useCallback(() => setLoaded(true), []);
   useEffect(() => {
     const element = modal.current;
+    if (!element) return;
     const focused = document.activeElement;
     const overflow = document.body.style.overflow;
-    element.showModal();
+    try {
+      if (typeof element.showModal === "function" && !element.open) {
+        element.showModal();
+      }
+    } catch (err) {
+      console.warn("showModal failed", err);
+    }
     document.body.style.overflow = "hidden";
     return () => {
-      element.close();
+      try {
+        if (typeof element.close === "function" && element.open) {
+          element.close();
+        }
+      } catch (err) {}
       document.body.style.overflow = overflow;
       if (focused?.isConnected) focused.focus();
     };
@@ -133,7 +163,7 @@ function Fullscreen({ model, name, stats, ui, onClose, reducedMotion }) {
   );
 }
 
-export default function MissionModelViewer({ model, name, stats, ui, fallbackImage, fallbackAlt }) {
+export default function MissionModelViewer({ model, name, stats, ui, fallbackImage, fallbackAlt, onOpenFullscreen }) {
   const [loaded, setLoaded] = useState(false);
   const onLoaded = useCallback(() => setLoaded(true), []);
   const [fullscreen, setFullscreen] = useState(false);
@@ -151,7 +181,18 @@ export default function MissionModelViewer({ model, name, stats, ui, fallbackIma
         <div className="tele3d-hero-wrap" aria-label={`${name} · 3D`}>
           <ModelCanvas model={model} onLoaded={onLoaded} ui={ui} reducedMotion={reducedMotion} />
           {!loaded && <div className="tele3d-hero-loading" role="status" aria-label={ui.loading}><span className="tele3d-spinner" /></div>}
-          <button type="button" className="tele3d-hero-cta" onClick={() => setFullscreen(true)} aria-label={`${ui.open}: ${name}`}>
+          <button
+            type="button"
+            className="tele3d-hero-cta"
+            onClick={() => {
+              if (onOpenFullscreen) {
+                onOpenFullscreen();
+              } else {
+                setFullscreen(true);
+              }
+            }}
+            aria-label={`${ui.open}: ${name}`}
+          >
             <span className="tele3d-hero-cta-ico" aria-hidden="true">⛶</span><span>{ui.open}</span>
           </button>
         </div>

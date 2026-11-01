@@ -1,0 +1,1112 @@
+/* Parker Solar Probe Mission Stylesheet
+ * Aligned with the NEOwatch design system:
+ * Fonts: --font-display ('Unbounded'), --font-body ('Inter'), --font-mono ('IBM Plex Mono')
+ * Colors: --bg (#090A14), --bg-alt (#0D0F1C), --panel (#12142790), --panel-solid (#12142a),
+ *         --border, --text (#EDEEF5), --text-dim (#8B90AC), --gold (#E8B94D), --teal (#4FD1C5), --coral (#FF6B4A)
+ * Mission Accent: #E8834D (Parker Solar Probe)
+ */
+
+:root {
+  --psp-accent: #E8834D;
+  --psp-accent-glow: rgba(232, 131, 77, 0.25);
+  --psp-accent-subtle: rgba(232, 131, 77, 0.1);
+  --psp-amber: var(--gold);
+  --psp-flare: var(--coral);
+  --psp-cyan: var(--teal);
+  --psp-teal-glow: rgba(79, 209, 197, 0.25);
+  --psp-gold-glow: rgba(232, 185, 77, 0.25);
+}
+
+/* Animations */
+@keyframes pspFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(0.4deg); }
+}
+
+@keyframes pspPulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.5); opacity: 0.4; }
+}
+
+@keyframes pspWaveformPulse {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes cmePulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.15); opacity: 0.3; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+.cme-ring-1 { animation: cmePulse 4.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+.cme-ring-2 { animation: cmePulse 4.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; animation-delay: 2.4s; }
+
+@keyframes solarRaySpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.solar-ray-spinner { animation: solarRaySpin 50s linear infinite; }
+
+/* Coolant Line Animations */
+@keyframes coolantFlowCw {
+  0% { stroke-dashoffset: 80; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.flow-cold { animation: coolantFlowCw 2.2s linear infinite; stroke-dasharray: 6 6; }
+.flow-hot { animation: coolantFlowCw 1.6s linear infinite; stroke-dasharray: 6 6; }
+
+@keyframes pulsePump {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.pump-active-pulse { animation: pulsePump 1.8s ease-in-out infinite; transform-origin: center; }
+
+/* TPS Thermal Range Slider */
+input[type=range].tps-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type=range].tps-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--psp-accent);
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px var(--psp-accent);
+  cursor: pointer;
+}
+
+input[type=range].tps-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--psp-accent);
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px var(--psp-accent);
+  cursor: pointer;
+}
+
+/* Base Wrapper & Containers */
+.psp-page {
+  position: relative;
+  width: 100%;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+.psp-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* UI Panels & Cards */
+.psp-glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.psp-glass-panel-glow {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 131, 77, 0.28);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.psp-glass-pill {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+/* Corner decor hidden for clean aesthetic */
+.psp-corner-decor {
+  display: none;
+}
+
+/* Badges & Indicators */
+.psp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--psp-accent);
+  border: 1px solid rgba(232, 131, 77, 0.28);
+  background: rgba(232, 131, 77, 0.08);
+}
+
+.psp-badge-accent {
+  color: var(--psp-accent);
+  border-color: rgba(232, 131, 77, 0.28);
+  background: rgba(232, 131, 77, 0.08);
+}
+
+.psp-badge-gold {
+  color: var(--gold);
+  border-color: rgba(232, 185, 77, 0.28);
+  background: rgba(232, 185, 77, 0.08);
+}
+
+.psp-badge-cyan {
+  color: var(--teal);
+  border-color: rgba(79, 209, 197, 0.28);
+  background: rgba(79, 209, 197, 0.08);
+}
+
+.psp-badge-coral {
+  color: var(--coral);
+  border-color: rgba(255, 107, 74, 0.28);
+  background: rgba(255, 107, 74, 0.08);
+}
+
+.psp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--psp-accent);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.psp-dot.pulse {
+  animation: pspPulseDot 2s infinite ease-in-out;
+}
+
+.psp-dot.accent {
+  background: var(--psp-accent);
+  box-shadow: 0 0 8px var(--psp-accent);
+}
+
+.psp-dot.gold {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+.psp-dot.cyan {
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+}
+
+.psp-dot.coral {
+  background: var(--coral);
+  box-shadow: 0 0 8px var(--coral);
+}
+
+.psp-glow-text {
+  color: var(--psp-accent);
+}
+
+/* Section Headings */
+.psp-section-head {
+  margin-bottom: 28px;
+}
+
+.psp-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  letter-spacing: -0.01em;
+  margin: 10px 0 12px;
+}
+
+.psp-section-sub {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  max-width: 640px;
+}
+
+/* Hero Section */
+.psp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.psp-hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 10px 0 16px;
+}
+
+.psp-hero-sub {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 520px;
+  margin-bottom: 24px;
+}
+
+.psp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.psp-telemetry-cluster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.psp-telemetry-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.psp-telemetry-k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.psp-telemetry-v {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.psp-telemetry-v span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+/* Hero 3D Box */
+.psp-hero-3d-box {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #06070a;
+  border: 1px solid var(--border);
+}
+
+/* Metric Cards */
+.psp-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.psp-metric-card {
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.psp-metric-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 131, 77, 0.35);
+}
+
+.psp-metric-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.psp-metric-val {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.psp-metric-val span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+.psp-metric-sub {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* Spacecraft Anatomy Stage */
+.psp-spacecraft-stage {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #06070a;
+  border: 1px solid var(--border);
+}
+
+.psp-spacecraft-inner {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.psp-spacecraft-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  animation: pspFloat 8s ease-in-out infinite;
+}
+
+/* Interactive Schematic Pins */
+.psp-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(9, 10, 20, 0.85);
+  border: 1px solid rgba(232, 131, 77, 0.35);
+  padding: 4px 10px 4px 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+
+.psp-pin:hover,
+.psp-pin.active {
+  background: rgba(232, 131, 77, 0.2);
+  border-color: var(--psp-accent);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.psp-pin-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--psp-accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.psp-pin-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+/* Instrument Detail Drawer / Card */
+.psp-instrument-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.psp-inst-header {
+  margin-bottom: 16px;
+}
+
+.psp-inst-cat {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--psp-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.psp-inst-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.psp-inst-desc {
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--text-dim);
+  line-height: 1.6;
+}
+
+.psp-inst-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(237, 238, 245, 0.03);
+  border: 1px solid var(--border);
+}
+
+.psp-spec-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.psp-spec-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+
+.psp-spec-v {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.psp-inst-breakthrough {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(232, 131, 77, 0.08);
+  border-left: 3px solid var(--psp-accent);
+  margin-top: 14px;
+}
+
+.psp-inst-breakthrough h5 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--psp-accent);
+  margin-bottom: 6px;
+}
+
+.psp-inst-breakthrough p {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Multispectral Solar Vault */
+.psp-solar-viewport {
+  position: relative;
+  width: 100%;
+  height: 580px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #06070a;
+  user-select: none;
+}
+
+.psp-solar-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.psp-solar-wrapper:active {
+  cursor: grabbing;
+}
+
+.psp-solar-canvas {
+  display: inline-block;
+  position: relative;
+  transform-origin: center center;
+  transition: transform 0.1s ease-out;
+}
+
+.psp-solar-img {
+  width: 1200px;
+  max-width: none;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+/* Spectral Filters */
+.psp-filter-optical { filter: contrast(1.05) brightness(1.02); }
+.psp-filter-euv { filter: saturate(1.6) hue-rotate(345deg) contrast(1.2); }
+.psp-filter-thermal { filter: invert(0.85) hue-rotate(190deg) contrast(1.3); }
+.psp-filter-magnetic { filter: contrast(1.4) brightness(0.95); }
+
+/* Radar Minimap */
+.psp-minimap-box {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: #000;
+}
+
+.psp-minimap-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.65;
+}
+
+.psp-minimap-viewport {
+  position: absolute;
+  border: 1.5px solid var(--psp-accent);
+  background: rgba(232, 131, 77, 0.2);
+  pointer-events: none;
+}
+
+/* Hotspot Markers */
+.psp-hotspot-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  z-index: 15;
+}
+
+.psp-hotspot-ring {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--psp-accent);
+  background: rgba(232, 131, 77, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.psp-hotspot-pin:hover .psp-hotspot-ring,
+.psp-hotspot-pin.active .psp-hotspot-ring {
+  transform: scale(1.15);
+  background: var(--psp-accent);
+  border-color: #fff;
+}
+
+.psp-hotspot-tag {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(9, 10, 20, 0.9);
+  border: 1px solid var(--border);
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* Audio Vault / Synthesizer */
+.psp-audio-card {
+  padding: 24px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+
+.psp-audio-canvas-box {
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  background: #06070a;
+  border: 1px solid var(--border);
+  margin: 18px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.psp-audio-canvas-box canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.psp-audio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+/* Standardized Buttons */
+.psp-play-btn,
+.psp-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background: var(--psp-accent);
+  color: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--psp-accent);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.psp-play-btn:hover,
+.psp-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(232, 131, 77, 0.35);
+  color: var(--bg);
+}
+
+.psp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  background: rgba(237, 238, 245, 0.03);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.psp-btn-secondary:hover {
+  border-color: rgba(237, 238, 245, 0.2);
+  background: rgba(237, 238, 245, 0.07);
+  color: var(--text);
+}
+
+.psp-preset-cluster {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.psp-preset-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.psp-preset-btn:hover,
+.psp-preset-btn.active {
+  background: rgba(232, 131, 77, 0.12);
+  border-color: var(--psp-accent);
+  color: var(--text);
+}
+
+/* Scientific Sources Vault */
+.psp-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.psp-source-card {
+  padding: 22px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.psp-source-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--psp-accent);
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.psp-source-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(232, 131, 77, 0.4);
+}
+
+.psp-source-card:hover::before {
+  opacity: 1;
+}
+
+.psp-source-doi {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--psp-accent);
+  text-decoration: none;
+  margin-top: 14px;
+  word-break: break-all;
+}
+
+.psp-source-doi:hover {
+  text-decoration: underline;
+}
+
+/* Milestone Preview Strip */
+.psp-milestones-bar {
+  margin-top: 36px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.psp-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.psp-milestone-card {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: rgba(237, 238, 245, 0.02);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.psp-milestone-card:hover,
+.psp-milestone-card.active {
+  background: rgba(232, 131, 77, 0.08);
+  border-color: rgba(232, 131, 77, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Mission Timeline Section */
+.psp-timeline-track {
+  position: relative;
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.psp-timeline-bus {
+  position: absolute;
+  left: 180px;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold) 0%, var(--psp-accent) 50%, var(--teal) 100%);
+  transform: translateX(-50%);
+  opacity: 0.4;
+}
+
+.psp-timeline-item {
+  position: relative;
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+}
+
+.psp-timeline-time {
+  flex: 0 0 140px;
+  text-align: right;
+  padding-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+}
+
+.psp-timeline-node {
+  position: absolute;
+  left: 180px;
+  top: 22px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 8px var(--gold);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+.psp-timeline-item:hover .psp-timeline-node {
+  transform: translate(-50%, -50%) scale(1.3);
+  background: var(--psp-accent);
+  box-shadow: 0 0 12px var(--psp-accent);
+}
+
+.psp-timeline-content {
+  flex: 1 1 0;
+  margin-left: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+
+.psp-timeline-item:hover .psp-timeline-content {
+  border-color: rgba(232, 131, 77, 0.4);
+  transform: translateX(4px);
+}
+
+/* Section Navigation Bar */
+.psp-nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin: 20px auto 36px;
+  overflow-x: auto;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+}
+
+.psp-nav-bar a {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-dim);
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.psp-nav-bar a:hover,
+.psp-nav-bar a.active {
+  color: var(--text);
+  border-color: var(--psp-accent);
+  background: rgba(232, 131, 77, 0.12);
+}
+
+/* Header Top Telemetry Meta Row */
+.psp-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-bottom: 32px;
+}
+
+.psp-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* FAQ Accordion Cards */
+.psp-faq-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 22px;
+  transition: all 0.2s ease;
+}
+
+.psp-faq-card:hover {
+  border-color: rgba(232, 131, 77, 0.35);
+}
+
+.psp-faq-card[open] {
+  border-color: rgba(232, 131, 77, 0.45);
+}
+
+.psp-faq-card summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  outline: none;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.psp-faq-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.psp-faq-card p {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+.psp-faq-toggle {
+  color: var(--gold);
+  font-size: 18px;
+  margin-left: 12px;
+  transition: transform 0.2s ease;
+}
+
+.psp-faq-card[open] .psp-faq-toggle {
+  transform: rotate(45deg);
+}
+
+/* Responsive Rules */
+@media (max-width: 1024px) {
+  .psp-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .psp-metric-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .psp-sources-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .psp-timeline-bus {
+    left: 18px;
+  }
+  .psp-timeline-node {
+    left: 18px;
+  }
+  .psp-timeline-item {
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 36px;
+  }
+  .psp-timeline-time {
+    flex: none;
+    text-align: left;
+    padding-top: 0;
+  }
+  .psp-timeline-content {
+    margin-left: 0;
+    width: 100%;
+  }
+  .psp-metric-grid {
+    grid-template-columns: 1fr;
+  }
+  .psp-sources-grid {
+    grid-template-columns: 1fr;
+  }
+  .psp-telemetry-cluster {
+    grid-template-columns: 1fr;
+  }
+  .psp-solar-viewport {
+    height: 420px;
+  }
+  .psp-inst-specs {
+    grid-template-columns: 1fr;
+  }
+}
