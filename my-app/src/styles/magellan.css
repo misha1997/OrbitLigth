@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Magellan Mission Stylesheet (Venus Radar Mapper)
+   NEOwatch Design System:
+   - Fonts: --font-display ('Unbounded'), --font-body ('Inter'), --font-mono ('IBM Plex Mono')
+   - Colors: --bg (#090A14), --panel (rgba(18, 20, 42, 0.7)), --panel-solid (#0f1123),
+             --border (rgba(255, 255, 255, 0.08)), --text (#EDEEF5), --text-dim (#8B90AC),
+             --gold (#E8B94D), --teal (#4FD1C5), --coral (#FF6B4A)
+   - Mission Accent: #F59E0B (Venusian Basalt Amber) & #00F0FF (Synthetic Aperture Radar Cyan)
+   ========================================================================== */
+
+:root {
+  --mgn-accent: #F59E0B;
+  --mgn-accent-glow: rgba(245, 158, 11, 0.28);
+  --mgn-accent-subtle: rgba(245, 158, 11, 0.1);
+  --mgn-radar: #00F0FF;
+  --mgn-radar-glow: rgba(0, 240, 255, 0.25);
+  --mgn-lava: #FF6B4A;
+  --mgn-lava-glow: rgba(255, 107, 74, 0.3);
+  --mgn-acid: #EAB308;
+  --mgn-acid-glow: rgba(234, 179, 8, 0.25);
+  --mgn-gold: #F59E0B;
+  --mgn-teal: #4FD1C5;
+}
+
+/* Animations */
+@keyframes mgnFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.4deg); }
+}
+
+@keyframes mgnPulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.5); opacity: 0.35; }
+}
+
+@keyframes mgnRadarSweep {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes mgnScanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Base Wrapper & Containers */
+.mgn-page {
+  position: relative;
+  width: 100%;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(245, 158, 11, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 40%, rgba(255, 107, 74, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 30% at 15% 75%, rgba(0, 240, 255, 0.06), transparent 50%);
+}
+
+.mgn-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* Glass Panels */
+.mgn-glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mgn-glass-panel-glow {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(245, 158, 11, 0.1);
+}
+
+.mgn-glass-pill {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+/* Meta telemetry header bar */
+.mgn-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(18, 20, 42, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 24px;
+}
+
+.mgn-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+}
+
+/* Hero Section */
+.mgn-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+  .mgn-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.mgn-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: #fff;
+}
+
+.mgn-hero-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 0 0 24px;
+  max-width: 620px;
+}
+
+.mgn-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.mgn-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #d97706, #f59e0b);
+  color: #030816;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.mgn-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.5);
+  color: #000;
+}
+
+.mgn-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 20, 42, 0.7);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.mgn-btn-secondary:hover {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Telemetry Cluster */
+.mgn-telemetry-cluster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+@media (max-width: 640px) {
+  .mgn-telemetry-cluster {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mgn-telemetry-item {
+  background: rgba(18, 20, 42, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mgn-telemetry-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.mgn-telemetry-v {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.mgn-telemetry-v span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+/* Milestones Bar */
+.mgn-milestones-bar {
+  background: rgba(18, 20, 42, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 24px;
+}
+
+.mgn-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.mgn-milestone-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.mgn-milestone-card:hover {
+  background: rgba(245, 158, 11, 0.06);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.mgn-milestone-card.active {
+  border-color: rgba(0, 240, 255, 0.4);
+  background: rgba(0, 240, 255, 0.05);
+}
+
+/* Headings & Badges */
+.mgn-section-head {
+  margin-bottom: 24px;
+}
+
+.mgn-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.mgn-section-sub {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0;
+}
+
+.mgn-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.mgn-badge-accent {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--mgn-accent);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.mgn-badge-radar {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--mgn-radar);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.mgn-badge-lava {
+  background: rgba(255, 107, 74, 0.12);
+  color: var(--mgn-lava);
+  border: 1px solid rgba(255, 107, 74, 0.3);
+}
+
+.mgn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.mgn-dot.pulse {
+  animation: mgnPulseDot 2s infinite ease-in-out;
+}
+
+.mgn-dot.accent { background: var(--mgn-accent); box-shadow: 0 0 8px var(--mgn-accent); }
+.mgn-dot.radar { background: var(--mgn-radar); box-shadow: 0 0 8px var(--mgn-radar); }
+.mgn-dot.lava { background: var(--mgn-lava); box-shadow: 0 0 8px var(--mgn-lava); }
+.mgn-dot.acid { background: var(--mgn-acid); box-shadow: 0 0 8px var(--mgn-acid); }
+
+/* FAQ Accordion */
+.mgn-faq-card {
+  background: rgba(18, 20, 42, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.mgn-faq-card[open] {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: rgba(18, 20, 42, 0.85);
+}
+
+.mgn-faq-card summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.mgn-faq-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.mgn-faq-toggle {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--mgn-accent);
+  transition: transform 0.2s ease;
+}
+
+.mgn-faq-card[open] .mgn-faq-toggle {
+  transform: rotate(45deg);
+}
+
+.mgn-faq-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 14px 0 0;
+}

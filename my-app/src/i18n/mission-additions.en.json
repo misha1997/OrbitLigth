@@ -24,6 +24,11 @@
       {"name": "Data handling & downlink", "body": "Onboard processing packages observations for transmission to Earth."}
     ],
     "instrumentDetails": ["The aligned cameras observe adjacent fields. Moving to a new observing sector expands the survey across the sky.", "The detector pixels measure accumulated light. Calibration corrects instrumental effects before stellar brightness is compared over time.", "A transit produces a temporary dip in brightness. Its repetition constrains the orbital period; its depth helps estimate the planet-to-star radius ratio.", "Observations reach public archives after processing. Full-frame images and target data allow researchers to study more than the original planet-search targets."],
+    "communication": {
+      "title": "Downlink at the closest point to Earth",
+      "body": "TESS stores observations onboard during the long observing stretch. Near perigee it transmits the stored data to Earth, where the science team processes images and light curves for the public MAST archive.",
+      "source": "https://heasarc.gsfc.nasa.gov/docs/tess/what-is-tess.html"
+    },
     "scienceIntro": "TESS discoveries span planets, stars and transient events. Candidate planets require follow-up before they can be treated as confirmed worlds.",
     "science": [
       {"title": "An Earth-size habitable-zone world", "body": "TOI 700 d was TESS's first Earth-size planet found in its star's habitable zone. That describes a range of possible irradiation conditions, rather than evidence of an ocean or life.", "source": "https://www.nasa.gov/image-article/tess-finds-first-earth-size-planet-habitable-zone/"},
@@ -52,11 +57,11 @@
       {"label": "Europa flybys", "value": "49 planned", "note": "From an orbit around Jupiter"},
       {"label": "Science instruments", "value": "9", "note": "Plus gravity and radio science"}
     ],
-    "orbit": {"title": "Gravity assists on the way to Jupiter", "body": "A Mars flyby in March 2025 and a planned Earth flyby in December 2026 shape the route to Jupiter. At the destination, the spacecraft will orbit Jupiter and repeatedly pass Europa.", "labels": {"description": "Illustrative Europa Clipper route from Earth via Mars and Earth to Jupiter", "stops": ["Earth", "Mars", "Earth", "Jupiter"], "years": ["2024", "2025", "2026", "2030"]}},
+    "orbit": {"title": "Gravity assists on the way to Jupiter", "body": "Europa Clipper flew past Mars in March 2025 and Earth on 3 December 2026. The two assists put it on course for Jupiter, where it will orbit the planet and repeatedly fly by Europa.", "labels": {"description": "Illustrative Europa Clipper route from Earth via Mars and Earth to Jupiter", "stops": ["Earth", "Mars", "Earth", "Jupiter"], "years": ["2024", "2025", "2026", "2030"]}},
     "timeline": [
       {"date": "2024-10-14", "displayDate": "14 October 2024", "title": "Launch", "body": "A Falcon Heavy sends the spacecraft on its interplanetary journey."},
       {"date": "2025-03-01", "displayDate": "1 March 2025", "title": "Mars gravity assist", "body": "The close encounter bends the trajectory toward a return to Earth."},
-      {"date": "2026-12", "displayDate": "December 2026 · planned", "title": "Earth gravity assist", "body": "A second planetary encounter is planned to supply the boost for Jupiter."},
+      {"date": "2026-12-03", "displayDate": "3 December 2026", "title": "Earth gravity assist", "body": "Europa Clipper passed 3,228 km above Earth. The assist provided the boost needed for Jupiter and gave the team a chance to calibrate science instruments."},
       {"date": "2030-04", "displayDate": "April 2030 · planned", "title": "Jupiter orbit insertion", "body": "A braking manoeuvre is planned before the Europa flyby campaign."}
     ],
     "instrumentIntro": "Nine instruments combine imaging, radar, spectroscopy and environmental measurements. Radio tracking adds a gravity investigation; the groups below explain how the measurements complement one another.",

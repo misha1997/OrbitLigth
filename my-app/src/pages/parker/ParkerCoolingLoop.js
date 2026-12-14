@@ -10,7 +10,7 @@ const CAD_COMPONENTS = [
     pin: { x: 18, y: 40 },
     titleUk: "1. Фотоелементи GaAs (Triple-Junction)",
     titleEn: "1. Triple-Junction GaAs Solar Cells",
-    tag: "АРСЕНІД ГАЛІЮ",
+    tag: "GaAs",
     descUk:
       "Високоефективні трикаскадні сонячні елементи арсеніду галію із сапфіровим оптичним склом, стійким до сонячного ультрафіолету.",
     descEn:
@@ -251,7 +251,7 @@ export default function ParkerCoolingLoop() {
   }, [isCadModalOpen]);
 
   return (
-    <div className="psp-wrap" id="cooling-loop">
+    <div className="psp-wrap">
       {/* Header */}
       <div
         className="psp-section-head"
@@ -336,7 +336,7 @@ export default function ParkerCoolingLoop() {
               {isUk ? "МАСШТАБ: 1:1 МАКРО" : "SCALE 1:1 MACRO"}
             </span>
             <span style={{ padding: "4px 10px", borderRadius: 8, background: "rgba(255, 119, 0, 0.1)", border: "1px solid rgba(255, 119, 0, 0.3)", color: "var(--psp-accent)" }}>
-              ΔT КОНТУРУ: +54°C
+              {isUk ? "ΔT КОНТУРУ" : "LOOP ΔT"}: +54 °C
             </span>
             <button
               type="button"
@@ -350,13 +350,13 @@ export default function ParkerCoolingLoop() {
           </div>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: 24, alignItems: "center" }}>
+        <div className="mission-grid" style={{ display: "grid", "--mission-columns": "1.2fr 0.8fr", gap: 24, alignItems: "center" }}>
           {/* Left: Interactive Render Image with Zoom, Pan & Hotspot Pins */}
           <div className="cad-viewer-container">
             {/* Top-Left Telemetry Badges */}
             <div style={{ position: "absolute", top: 12, left: 12, display: "flex", gap: 8, flexWrap: "wrap", zIndex: 10 }}>
               <span style={{ background: "rgba(0,0,0,0.8)", backdropFilter: "blur(6px)", padding: "4px 8px", borderRadius: 6, fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--psp-cyan)", border: "1px solid rgba(0,240,255,0.4)" }}>
-                H₂O FLOW: {data.flow} Л/ХВ @ {data.press.toFixed(2)} BAR
+                {isUk ? "ВИТРАТА H₂O" : "H₂O FLOW"}: {data.flow} {isUk ? "л/хв" : "L/min"} · {data.press.toFixed(2)} bar
               </span>
               <span style={{ background: "rgba(0,0,0,0.8)", backdropFilter: "blur(6px)", padding: "4px 8px", borderRadius: 6, fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--gold)", border: "1px solid rgba(255,183,3,0.4)" }}>
                 {isUk ? "ТИСК РОЗРИВУ: >15 BAR" : "BURST PRESSURE: >15 BAR"}
@@ -525,7 +525,7 @@ export default function ParkerCoolingLoop() {
                   </p>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 9.5, fontFamily: "var(--font-mono)", color: card.color }}>
                     <span>{isUk ? card.metricUk : card.metricEn}</span>
-                    <span style={{ opacity: 0.8 }}>{isSelected ? "● ФОКУС" : "🔍 ФОКУС"}</span>
+                    <span style={{ opacity: 0.8 }}>{isSelected ? "●" : "🔍"} {isUk ? "ФОКУС" : "FOCUS"}</span>
                   </div>
                 </div>
               );
@@ -743,7 +743,7 @@ export default function ParkerCoolingLoop() {
                     </p>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 10, fontFamily: "var(--font-mono)", color: card.color }}>
                       <span>{isUk ? card.metricUk : card.metricEn}</span>
-                      <span style={{ fontWeight: 700 }}>{isSelected ? "● АКТИВНО" : "🔍 ФОКУС"}</span>
+                      <span style={{ fontWeight: 700 }}>{isSelected ? (isUk ? "● АКТИВНО" : "● ACTIVE") : (isUk ? "🔍 ФОКУС" : "🔍 FOCUS")}</span>
                     </div>
                   </div>
                 );
@@ -754,7 +754,7 @@ export default function ParkerCoolingLoop() {
                 <div style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--text-dim)", marginBottom: 6, textTransform: "uppercase" }}>
                   {isUk ? "Гідравлічний режим:" : "Hydraulic Regime:"}
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, fontSize: 11, fontFamily: "var(--font-mono)" }}>
+                <div className="mission-grid" style={{ display: "grid", "--mission-columns": "1fr 1fr", gap: 8, fontSize: 11, fontFamily: "var(--font-mono)" }}>
                   <div>
                     <span style={{ color: "var(--text-dim)", display: "block", fontSize: 9 }}>{isUk ? "ПОТІК" : "FLOW"}</span>
                     <span style={{ color: "var(--psp-cyan)", fontWeight: 700 }}>{data.flow} л/хв</span>
@@ -779,7 +779,7 @@ export default function ParkerCoolingLoop() {
       )}
 
       {/* Main Hydraulic Circuit View & Specs */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.2fr 0.8fr", gap: 32, alignItems: "start", marginBottom: 32 }}>
+      <div className="mission-grid" style={{ display: "grid", "--mission-columns": "1.2fr 0.8fr", gap: 32, alignItems: "start", marginBottom: 32 }}>
         {/* Animated SVG Hydraulic Circuit Diagram */}
         <div className="psp-glass-panel" style={{ padding: 24, position: "relative", overflow: "hidden" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 14, borderBottom: "1px solid var(--border)", marginBottom: 16 }}>
@@ -940,7 +940,7 @@ export default function ParkerCoolingLoop() {
                   {isUk ? "СОНЯЧНІ БАТАРЕЇ" : "SOLAR ARRAYS"}
                 </text>
                 <text x="20" y="38" fill="#ffffff" fontFamily="var(--font-display)" fontSize="10" fontWeight="bold">
-                  Solar Array (ПВХ)
+                  {isUk ? "Сонячна батарея" : "Solar array"}
                 </text>
                 <text x="16" y="70" fill="#94a3b8" fontFamily="var(--font-mono)" fontSize="10">
                   {isUk ? "Кут: " : "Angle: "}
@@ -1010,7 +1010,7 @@ export default function ParkerCoolingLoop() {
           </div>
 
           {/* 4 Cards Under Diagram */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12, marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--border)" }}>
+          <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(4, 1fr)", gap: 12, marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--border)" }}>
             <div style={{ background: "rgba(255,255,255,0.02)", padding: "10px 12px", borderRadius: 10, border: "1px solid rgba(255,255,255,0.05)" }}>
               <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--text-dim)", display: "block", textTransform: "uppercase" }}>
                 {isUk ? "ПОМПА A (ОБЕРТИ):" : "PUMP A SPEED:"}
@@ -1054,12 +1054,12 @@ export default function ParkerCoolingLoop() {
           <div className="psp-glass-panel" style={{ padding: 24 }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderBottom: "1px solid var(--border)", paddingBottom: 12, marginBottom: 16 }}>
               <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", textTransform: "uppercase", color: "var(--psp-cyan)", letterSpacing: "0.08em", fontWeight: 700 }}>
-                {isUk ? "ТЕЛЕМЕТРІЯ ГІДРАВЛІКИ В РЕАЛЬНОМУ ЧАСІ" : "REAL-TIME HYDRAULIC TELEMETRY"}
+                {isUk ? "РОЗРАХУНКОВІ ПАРАМЕТРИ ОХОЛОДЖЕННЯ" : "MODELLED COOLING PARAMETERS"}
               </span>
               <span className="psp-dot pulse" style={{ background: "var(--teal)" }} />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+            <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(2, 1fr)", gap: 12 }}>
               <div style={{ background: "rgba(255,255,255,0.03)", padding: 12, borderRadius: 12, border: "1px solid rgba(255,255,255,0.05)" }}>
                 <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--text-dim)", display: "block", textTransform: "uppercase" }}>
                   {isUk ? "ТЕМПЕРАТУРА ВХОДУ" : "INLET TEMPERATURE"}

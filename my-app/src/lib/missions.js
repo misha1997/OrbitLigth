@@ -4,7 +4,7 @@
 // that already have a dedicated page); `disabled`
 // entries render as non-clickable "coming soon" tiles. `status` is the
 // mission's own real-world state (independent of whether this site has a
-// page for it yet) — "active" | "ended" | "upcoming".
+// page for it yet) — "active" | "ended" | "upcoming" | "unconfirmed".
 export const MISSIONS = [
   {
     key: "voyager", labelKey: "nav.voyager", to: "voyager",
@@ -142,56 +142,56 @@ export const MISSIONS = [
     blurbKey: "missions.blurbs.dawn",
   },
   {
-    key: "messenger", labelKey: "missions.names.messenger",
-    disabled: true, type: "probe", status: "ended", year: "2004–2015",
+    key: "messenger", labelKey: "missions.names.messenger", to: "messenger",
+    disabled: false, type: "probe", status: "ended", year: "2004–2015",
     icon: "🛰️", accent: "#FCD34D", img: "/messenger/images/preview.jpg",
     blurbKey: "missions.blurbs.messenger",
   },
   {
-    key: "magellan", labelKey: "missions.names.magellan",
-    disabled: true, type: "probe", status: "ended", year: "1989–1994",
+    key: "magellan", labelKey: "missions.names.magellan", to: "magellan",
+    disabled: false, type: "probe", status: "ended", year: "1989–1994",
     icon: "🛰️", accent: "#FBBF24", img: "/magellan/images/preview.jpg",
     blurbKey: "missions.blurbs.magellan",
   },
   {
-    key: "bepicolombo", labelKey: "missions.names.bepicolombo",
-    disabled: true, type: "probe", status: "active", year: "2018",
-    icon: "🛰️", accent: "#FCD34D", img: "/bepicolombo/images/preview.jpg",
+    key: "bepicolombo", labelKey: "missions.names.bepicolombo", to: "bepicolombo",
+    disabled: false, type: "probe", status: "active", year: "2018",
+    icon: "🛰️", accent: "#38BDF8", img: "/bepicolombo/images/preview.jpg",
     blurbKey: "missions.blurbs.bepicolombo",
   },
   {
-    key: "hayabusa2", labelKey: "missions.names.hayabusa2",
-    disabled: true, type: "probe", status: "ended", year: "2014–2020",
-    icon: "🛰️", accent: "#9CA3AF", img: "/hayabusa2/images/preview.jpg",
+    key: "hayabusa2", labelKey: "missions.names.hayabusa2", to: "hayabusa2",
+    disabled: false, type: "probe", status: "active", year: "2014–",
+    icon: "🛰️", accent: "#F59E0B", img: "/hayabusa2/images/preview.jpg",
     blurbKey: "missions.blurbs.hayabusa2",
   },
   {
-    key: "swift", labelKey: "missions.names.swift",
-    disabled: true, type: "telescope", status: "active", year: "2004",
-    icon: "🔭", accent: "#F87171", img: "/swift/images/preview.jpg",
+    key: "swift", labelKey: "missions.names.swift", to: "swift",
+    disabled: false, type: "telescope", status: "ended", year: "2004–2026",
+    icon: "🔭", accent: "#F43F5E", img: "/swift/images/preview.jpg",
     blurbKey: "missions.blurbs.swift",
   },
   {
-    key: "euclid", labelKey: "missions.names.euclid",
-    disabled: true, type: "telescope", status: "active", year: "2023",
-    icon: "🔭", accent: "#9CA3AF", img: "/euclid/images/preview.jpg",
+    key: "euclid", labelKey: "missions.names.euclid", to: "euclid",
+    disabled: false, type: "telescope", status: "active", year: "2023",
+    icon: "🔭", accent: "#818CF8", img: "/euclid/images/preview.jpg",
     blurbKey: "missions.blurbs.euclid",
   },
   {
-    key: "soho", labelKey: "missions.names.soho",
-    disabled: true, type: "telescope", status: "active", year: "1995",
+    key: "soho", labelKey: "missions.names.soho", to: "soho",
+    disabled: false, type: "telescope", status: "active", year: "1995",
     icon: "☀️", accent: "#FCD34D", img: "/soho/images/preview.jpg",
     blurbKey: "missions.blurbs.soho",
   },
   {
-    key: "sdo", labelKey: "missions.names.sdo",
-    disabled: true, type: "telescope", status: "active", year: "2010",
+    key: "sdo", labelKey: "missions.names.sdo", to: "sdo",
+    disabled: false, type: "telescope", status: "active", year: "2010",
     icon: "☀️", accent: "#F59E0B", img: "/sdo/images/preview.jpg",
     blurbKey: "missions.blurbs.sdo",
   },
   {
-    key: "fermi", labelKey: "missions.names.fermi",
-    disabled: true, type: "telescope", status: "active", year: "2008",
+    key: "fermi", labelKey: "missions.names.fermi", to: "fermi",
+    disabled: false, type: "telescope", status: "active", year: "2008",
     icon: "🔭", accent: "#C084FC", img: "/fermi/images/preview.jpg",
     blurbKey: "missions.blurbs.fermi",
   },
@@ -238,14 +238,14 @@ export const MISSIONS = [
     blurbKey: "missions.blurbs.huygens",
   },
   {
-    key: "lro", labelKey: "missions.names.lro",
-    disabled: true, type: "probe", status: "active", year: "2009",
+    key: "lro", labelKey: "missions.names.lro", to: "lro",
+    disabled: false, type: "probe", status: "active", year: "2009",
     icon: "🛰️", accent: "#D1D5DB", img: "/lro/images/preview.jpg",
     blurbKey: "missions.blurbs.lro",
   },
   {
     key: "akatsuki", labelKey: "missions.names.akatsuki",
-    disabled: true, type: "probe", status: "active", year: "2010",
+    disabled: true, type: "probe", status: "ended", year: "2010–2025",
     icon: "🛰️", accent: "#FBBF24", img: "/akatsuki/images/preview.jpg",
     blurbKey: "missions.blurbs.akatsuki",
   },
@@ -256,8 +256,8 @@ export const MISSIONS = [
     blurbKey: "missions.blurbs.giotto",
   },
   {
-    key: "change4", labelKey: "missions.names.change4",
-    disabled: true, type: "rover", status: "active", year: "2018",
+    key: "change4", labelKey: "missions.names.change4", to: "change4",
+    disabled: false, type: "rover", status: "unconfirmed", year: "2018",
     icon: "🚙", accent: "#D1D5DB", img: "/change4/images/preview.jpg",
     blurbKey: "missions.blurbs.change4",
   },

@@ -8,6 +8,44 @@
     "sourceNote": "Mission facts and images from NASA and the Chandra X-ray Center. Follow the official sources for operational updates.",
     "close": "Close image", "previous": "Previous image", "next": "Next image"
   },
+  "parker": {
+    "stats": [
+      { "label": "Launch", "value": "12 August 2018", "note": "Delta IV Heavy · Cape Canaveral" },
+      { "label": "Gravity assists", "value": "7 Venus flybys", "note": "Lowered the closest point of the orbit" },
+      { "label": "Record approach", "value": "≈ 6.1 million km", "note": "Above the visible solar surface" },
+      { "label": "Record speed", "value": "≈ 692,000 km/h", "note": "At the December 2024 perihelion" }
+    ],
+    "orbit": {
+      "title": "Why Parker repeatedly passed Venus",
+      "body": "Parker left Earth with much of Earth's sideways motion around the Sun. Passing Venus repeatedly reduced the probe's orbital energy, bringing each new set of close passes deeper into the corona."
+    },
+    "timeline": [
+      { "date": "2018-08-12", "displayDate": "12 August 2018", "title": "Launch", "body": "A Delta IV Heavy sends Parker on its way to the inner Solar System." },
+      { "date": "2018-10-03", "displayDate": "3 October 2018", "title": "First Venus flyby", "body": "The first gravity assist lowers the probe's perihelion, the closest point of its orbit to the Sun." },
+      { "date": "2018-11-06", "displayDate": "6 November 2018", "title": "First perihelion", "body": "Parker completes its first close pass and breaks the distance and speed records set by earlier solar probes." },
+      { "date": "2021-04-28", "displayDate": "28 April 2021", "title": "Crossing the Alfvén critical surface", "body": "During the eighth solar encounter, particle and field measurements show that the probe has entered a region where Alfvén waves can still travel back toward the Sun." },
+      { "date": "2024-11-06", "displayDate": "6 November 2024", "title": "Final Venus flyby", "body": "The seventh Venus assist sets up the spacecraft's closest solar passes." },
+      { "date": "2024-12-24", "displayDate": "24 December 2024", "title": "Record-breaking solar pass", "body": "Parker passes about 6.1 million km above the visible surface. A beacon received after the encounter confirms the spacecraft is healthy." }
+    ],
+    "scienceIntro": "Local measurements of particles and fields help scientists trace how the corona heats up and how the solar wind takes shape.",
+    "science": [
+      { "title": "An uneven edge to the solar atmosphere", "body": "Parker crossed the Alfvén critical surface several times during one encounter. The repeated crossings showed that this transition between the corona and the outward-flowing wind has a complex shape.", "source": "https://www.nasa.gov/solar-system/nasa-enters-the-solar-atmosphere-for-the-first-time-bringing-new-discoveries/" },
+      { "title": "Magnetic switchbacks", "body": "FIELDS recorded rapid bends in the solar magnetic field, sometimes accompanied by bursts of faster wind. Their distribution near the Sun gives researchers clues about how the wind escapes into space.", "source": "https://www.nasa.gov/science-research/heliophysics/revealing-the-physics-of-the-sun-with-parker-solar-probe/" },
+      { "title": "A close view of solar eruptions", "body": "Images from inside the corona show how coronal mass ejections interact with the solar wind and nearby dust. Particle measurements help researchers study how eruptions accelerate charged particles.", "source": "https://science.nasa.gov/missions/parker-solar-probe/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/" }
+    ],
+    "instrumentIntro": "Four instrument suites combine direct measurements with images of the surrounding corona.",
+    "instruments": [
+      { "name": "FIELDS", "body": "Antennas and magnetometers measure electric and magnetic fields. Fast sampling reveals plasma waves, turbulence and sharp changes in field direction." },
+      { "name": "SWEAP", "body": "The Solar Probe Cup and SPAN analyzers measure electrons, protons and helium ions. The readings describe the speed, density and temperature of the solar wind." },
+      { "name": "WISPR", "body": "Two wide-field telescopes image the faint corona and inner heliosphere in visible light. The heat shield blocks the bright solar disk from their view." },
+      { "name": "ISʘIS", "body": "The EPI-Lo and EPI-Hi detectors measure energetic electrons and ions across different energy ranges. They help trace where these particles are accelerated and how they move." }
+    ],
+    "communication": {
+      "title": "Reporting back after a solar encounter",
+      "body": "Parker collected measurements autonomously during the December 2024 closest approach. A brief beacon received on 26 December confirmed that the spacecraft had survived the pass and was operating normally.",
+      "source": "https://science.nasa.gov/blogs/parker-solar-probe/2024/12/27/nasas-parker-solar-probe-reports-successful-closest-approach-to-sun/"
+    }
+  },
   "newhorizons": {
     "name": "New Horizons", "tagline": "Beyond Pluto", "eyebrow": "NASA · New Frontiers · 2006",
     "intro": "The first close encounter with Pluto opened a window onto the icy worlds beyond Neptune. New Horizons continued to Arrokoth, carrying its exploration into the Kuiper Belt.",

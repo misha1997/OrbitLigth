@@ -51,6 +51,16 @@ const Galileo = lazy(() => import("../pages/Galileo"));
 const Curiosity = lazy(() => import("../pages/Curiosity"));
 const Rosetta = lazy(() => import("../pages/Rosetta"));
 const Dawn = lazy(() => import("../pages/Dawn"));
+const Messenger = lazy(() => import("../pages/Messenger"));
+const Magellan = lazy(() => import("../pages/Magellan"));
+const BepiColombo = lazy(() => import("../pages/BepiColombo"));
+const Hayabusa2 = lazy(() => import("../pages/Hayabusa2"));
+const Swift = lazy(() => import("../pages/Swift"));
+const Euclid = lazy(() => import("../pages/Euclid"));
+const Soho = lazy(() => import("../pages/Soho"));
+const Sdo = lazy(() => import("../pages/Sdo"));
+const Fermi = lazy(() => import("../pages/Fermi"));
+const LunarMission = lazy(() => import("../pages/LunarMission"));
 const Gallery = lazy(() => import("../pages/Gallery"));
 const Planetarium = lazy(() => import("../pages/Planetarium"));
 const Mars = lazy(() => import("../pages/Mars"));
@@ -108,6 +118,17 @@ const PAGES = {
   curiosity: Curiosity,
   rosetta: Rosetta,
   dawn: Dawn,
+  messenger: Messenger,
+  magellan: Magellan,
+  bepicolombo: BepiColombo,
+  hayabusa2: Hayabusa2,
+  swift: Swift,
+  euclid: Euclid,
+  soho: Soho,
+  sdo: Sdo,
+  fermi: Fermi,
+  lro: () => <LunarMission mission="lro" />,
+  change4: () => <LunarMission mission="change4" />,
   gallery: Gallery,
   planetarium: Planetarium,
   mars: Mars,

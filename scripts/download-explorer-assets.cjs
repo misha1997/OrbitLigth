@@ -45,6 +45,16 @@ const assets = [
   ['cassini/images/saturn.jpg', 'https://images-assets.nasa.gov/image/PIA17172/PIA17172~medium.jpg'],
   ['cassini/images/enceladus.jpg', 'https://images-assets.nasa.gov/image/PIA07758/PIA07758~small.jpg'],
   ['cassini/images/titan.jpg', 'https://images-assets.nasa.gov/image/PIA20016/PIA20016~medium.jpg'],
+  ['messenger/models/messenger.glb', 'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER)/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER).glb'],
+  ['messenger/images/preview.jpg', 'https://images-assets.nasa.gov/image/PIA11245/PIA11245~orig.jpg'],
+  ['messenger/images/mercury.jpg', 'https://images-assets.nasa.gov/image/PIA16853/PIA16853~orig.jpg'],
+  ['messenger/images/caloris.jpg', 'https://images-assets.nasa.gov/image/PIA10398/PIA10398~medium.jpg'],
+  ['messenger/images/ice.jpg', 'https://images-assets.nasa.gov/image/PIA16496/PIA16496~medium.jpg'],
+  ['magellan/models/magellan.glb', 'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/Magellan/Magellan.glb'],
+  ['magellan/images/preview.jpg', 'https://images-assets.nasa.gov/image/PIA00271/PIA00271~medium.jpg'],
+  ['magellan/images/venus.jpg', 'https://images-assets.nasa.gov/image/PIA00108/PIA00108~orig.jpg'],
+  ['magellan/images/maat.jpg', 'https://images-assets.nasa.gov/image/PIA00106/PIA00106~medium.jpg'],
+  ['magellan/images/pancake.jpg', 'https://images-assets.nasa.gov/image/PIA00084/PIA00084~medium.jpg'],
 ];
 
 async function main() {

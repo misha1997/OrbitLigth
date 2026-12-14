@@ -16,6 +16,12 @@ const MARKERS = {
   curiosity: [[18, 75], [36, 60], [64, 32], [80, 69]],
   rosetta: [[14, 27], [47, 53], [63, 76], [79, 27]],
   dawn: [[14, 71], [42, 35], [76, 59], [79, 83]],
+  messenger: [[18, 70], [45, 38], [75, 45], [82, 75]],
+  magellan: [[20, 68], [48, 36], [74, 52], [80, 80]],
+  bepicolombo: [[18, 70], [45, 38], [75, 45], [82, 75]],
+  hayabusa2: [[16, 72], [46, 38], [74, 50], [82, 78]],
+  swift: [[20, 35], [50, 30], [78, 55], [42, 75]],
+  euclid: [[22, 40], [52, 32], [76, 56], [45, 74]],
 };
 
 const MAP_LABELS = { perseverance: "JEZERO / 18.4° N · 77.5° E", cassini: "SATURN SYSTEM / 2004–2017", osirisrex: "BENNU / SAMPLE RETURN / 2016–2023", gaia: "GAIA / ASTROMETRY · PHOTOMETRY · SPECTROSCOPY", kepler: "KEPLER / TRANSIT PHOTOMETRY / K2", spitzer: "SPITZER / INFRARED UNIVERSE / 2003–2020" };
@@ -25,6 +31,12 @@ MAP_LABELS.galileo = "GALILEO / JUPITER SYSTEM / 1989–2003";
 MAP_LABELS.curiosity = "CURIOSITY / GALE CRATER · MOUNT SHARP";
 MAP_LABELS.rosetta = "ROSETTA / 67P · PHILAE / 2004–2016";
 MAP_LABELS.dawn = "DAWN / VESTA · CERES / 2007–2018";
+MAP_LABELS.messenger = "MESSENGER / MERCURY ORBIT / 2004–2015";
+MAP_LABELS.magellan = "MAGELLAN / VENUS RADAR MAPPER / 1989–1994";
+MAP_LABELS.bepicolombo = "BEPICOLOMBO / MERCURY DUAL ORBITER / ESA · JAXA";
+MAP_LABELS.hayabusa2 = "HAYABUSA2 / RYUGU SAMPLE RETURN · 1998 KY26";
+MAP_LABELS.swift = "SWIFT / NEIL GEHRELS OBSERVATORY / GRB HUNTER";
+MAP_LABELS.euclid = "EUCLID / DARK UNIVERSE SURVEY / L2 ORBIT";
 
 function DiscoveryMap({ mission, selected, onSelect, content }) {
   const mars = mission === "perseverance";
@@ -59,6 +71,36 @@ function DiscoveryMap({ mission, selected, onSelect, content }) {
           <circle cx="621" cy="273" r="6" fill="#e7e5d8" /><circle cx="630" cy="278" r="3" fill="#e7e5d8" />
           <ellipse cx="608" cy="295" rx="123" ry="98" transform="rotate(-30 608 295)" fill="none" stroke="#b8a5e360" strokeWidth="2" strokeDasharray="5 8" />
           <path d="m685 359 15-3 4 14-15 4Z" fill="#d7c8a0" /><path d="m667 361 18-3m19-3 19-3" stroke="#7d90b6" strokeWidth="9" />
+        </g> : mission === "messenger" ? <g>
+          <circle cx="400" cy="250" r="105" fill="#6d6a68" stroke="#a39e9a40" strokeWidth="3" />
+          <g fill="#4e4b49" stroke="#3d3a38">
+            <circle cx="360" cy="220" r="38" />
+            <circle cx="430" cy="290" r="24" />
+            <circle cx="445" cy="210" r="18" />
+            <circle cx="340" cy="300" r="15" />
+          </g>
+          <ellipse cx="360" cy="220" rx="46" ry="46" fill="none" stroke="#d49b4b60" strokeWidth="2" strokeDasharray="4 4" />
+          <ellipse cx="360" cy="220" rx="55" ry="55" fill="none" stroke="#d49b4b40" strokeWidth="1.5" strokeDasharray="3 5" />
+          <circle cx="400" cy="148" r="8" fill="#d9f2f8" opacity="0.9" />
+          <circle cx="388" cy="154" r="5" fill="#d9f2f8" opacity="0.75" />
+          <ellipse cx="390" cy="210" rx="220" ry="120" transform="rotate(-65 390 210)" fill="none" stroke="#fcd34d80" strokeWidth="2" strokeDasharray="6 7" />
+          <g transform="translate(485 110)">
+            <path d="M-12 -18 L12 -18 L8 18 L-8 18 Z" fill="#ecd899" stroke="#fcd34d" />
+            <rect x="-6" y="-8" width="12" height="16" fill="#333842" />
+            <line x1="0" y1="-8" x2="0" y2="-28" stroke="#fcd34d" strokeWidth="2" />
+          </g>
+        </g> : mission === "magellan" ? <g>
+          <circle cx="400" cy="250" r="115" fill="#b07d3b" stroke="#eab36850" strokeWidth="6" />
+          <path d="M310 170 Q400 210 490 170 M290 230 Q400 270 510 230 M305 290 Q400 330 495 290 M330 340 Q400 375 470 340" fill="none" stroke="#fbd27845" strokeWidth="8" strokeDasharray="2 6" />
+          <circle cx="430" cy="235" r="12" fill="#d97736" stroke="#fbbf24" strokeWidth="2" />
+          <circle cx="360" cy="280" r="9" fill="#c26a2b" stroke="#f59e0b" strokeWidth="1.5" />
+          <g transform="translate(230 140)">
+            <ellipse cx="0" cy="0" rx="24" ry="15" transform="rotate(-30)" fill="#d1d5db" stroke="#9ca3af" strokeWidth="2" />
+            <line x1="0" y1="0" x2="16" y2="10" stroke="#f59e0b" strokeWidth="3" />
+            <rect x="14" y="6" width="18" height="14" fill="#ca8a04" />
+            <path d="M10 5 L130 90 L110 115 Z" fill="#fbbf2418" stroke="#fbbf2430" strokeDasharray="3 4" />
+          </g>
+          <ellipse cx="380" cy="250" rx="230" ry="135" transform="rotate(-20 380 250)" fill="none" stroke="#fbbf2470" strokeWidth="2" strokeDasharray="5 7" />
         </g> : mars ? <g>
           <ellipse cx="425" cy="255" rx="295" ry="210" fill={`url(#${mission}-world)`} stroke="#d6a07c55" strokeWidth="22" />
           <ellipse cx="425" cy="255" rx="265" ry="185" fill="none" stroke="#e3b79630" strokeWidth="2" />

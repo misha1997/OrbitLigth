@@ -1,14 +1,19 @@
+import MissionGallery from "../components/missions/MissionGallery";
+import MissionSectionHeader from "../components/missions/MissionSectionHeader";
+import "../styles/mission-design.css";
+import MissionPageNav from "../components/missions/MissionPageNav";
+import MissionFlight from "../components/missions/MissionFlight";
+import { MissionAnatomySection, MissionGuide, MissionChronology, MissionGuideSources, MissionDataLinks } from "../components/missions/MissionFieldGuide";
+import MissionNews from "../components/missions/MissionNews";
 // James Webb Space Telescope page — same structure as Hubble.js (hero with
 // live 3D preview, mission stats, MAST image gallery filtered to JWST,
 // instrument cards, fun facts). See Hubble.js's header comment for the
 // shared patterns this mirrors.
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSeo } from "../hooks/useSeo";
-import "../styles/gallery.css"; // For .photo-modal
 import "../styles/telescope3d.css"; // For .tele3d-hero-* (hero 3D preview + loading placeholder)
 import SectionHead from "../components/primitives/SectionHead";
-import MissionReadingGuide from "../components/missions/MissionReadingGuide";
 import FeatureRow from "../components/primitives/FeatureRow";
 import { useApi } from "../hooks/useApi";
 import { getMastHubbleJwst } from "../lib/api";
@@ -16,7 +21,6 @@ import RecentlyObservedJwst from "../components/jwst/RecentlyObservedJwst";
 
 const JwstHeroPreview = lazy(() => import("./JwstHeroPreview"));
 const JwstFullscreen = lazy(() => import("./JwstFullscreen"));
-const JwstL2Orbit = lazy(() => import("./JwstL2Orbit"));
 
 const INSTR_BODY_STYLE = { fontSize: "1rem", lineHeight: 1.4, color: "var(--text)", marginTop: 8, fontWeight: 400 };
 const SCI_VALUE_STYLE = { fontSize: 20 };
@@ -39,42 +43,34 @@ const ICONIC = [
 ];
 
 export default function Jwst() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   useSeo();
   const [show3D, setShow3D] = useState(false);
-  const [modalIdx, setModalIdx] = useState(null);
 
   const { data: mastData, loading: mastLoading, error: mastError, refetch: retryPhotos } = useApi(getMastHubbleJwst);
   const photos = ((mastData || []).filter((p) => p.collection === "JWST")).slice(0, 12);
 
-  useEffect(() => {
-    if (modalIdx === null) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setModalIdx(null);
-      else if (e.key === "ArrowLeft") setModalIdx((i) => (i === null ? null : (i - 1 + photos.length) % photos.length));
-      else if (e.key === "ArrowRight") setModalIdx((i) => (i === null ? null : (i + 1) % photos.length));
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [modalIdx, photos.length]);
-
-  const modal = modalIdx !== null ? photos[modalIdx] : null;
-
   return (
-    <>
-      <section className="hero">
-        <div className="wrap hero-grid">
+    <div className="active-mission mission-page" style={{ "--active-mission-accent": "#D9A066", "--psp-accent": "#D9A066" }}>
+      <section className="hero mission-hero" id="hero">
+        <div className="psp-wrap mission-hero-grid">
           <div style={{ maxWidth: 680 }}>
-            <div className="eyebrow"><span className="dot live" /> {t("jwst.hero.eyebrow")}</div>
-            <h1 className="hero-title" dangerouslySetInnerHTML={{ __html: t("jwst.hero.title") }} />
-            <p className="hero-sub">{t("jwst.hero.sub")}</p>
-            <div className="hero-actions">
-              <a href="#gallery" className="btn primary">{t("jwst.hero.galleryCta")}</a>
-              <a href="#facts" className="btn ghost">{t("jwst.hero.factsCta")}</a>
+            <div className="mission-section-badge"><span className="dot live" /> {t("jwst.hero.eyebrow")}</div>
+            <h1 className="mission-hero-title" dangerouslySetInnerHTML={{ __html: t("jwst.hero.title") }} />
+            <p className="mission-hero-description">{t("jwst.hero.sub")}</p>
+
+            <div className="mission-hero-facts" id="facts" aria-label={t("jwst.s1.title")}>
+              {[["launch", t("jwst.card.launchValue")], ["distance", "1.5", true], ["mirror", "6.5", true], ["segments", "18", true], ["sunshield", "21×14", true], ["lifespan", "~20", true]].map(([fact, value, hasUnit]) => (
+                <div className="mission-hero-fact" key={fact}>
+                  <span className="mission-fact-label">{t(`jwst.card.${fact}`)}</span>
+                  <strong className="mission-fact-value">{value}{hasUnit && <> <span>{t(`jwst.card.${fact}Unit`)}</span></>}</strong>
+                  <small>{t(`jwst.card.${fact}Foot`)}</small>
+                </div>
+              ))}
+            </div>
+            <div className="mission-hero-actions">
+              <a href="#gallery" className="mission-btn-primary">{t("jwst.hero.galleryCta")}</a>
+              <a href="#flight-path" className="mission-btn-secondary">{i18n.language === "uk" ? "3D-траєкторія" : "3D trajectory"} →</a>
             </div>
           </div>
           <Suspense fallback={<div className="tele3d-hero-placeholder"><span className="tele3d-spinner" /></div>}>
@@ -82,53 +78,13 @@ export default function Jwst() {
           </Suspense>
         </div>
       </section>
-
-      <section className="section" id="facts" style={{ paddingTop: 24 }}>
-        <div className="wrap">
-          <SectionHead eyebrow={t("jwst.s1.eyebrow")} title={t("jwst.s1.title")} />
-          <div className="grid cols-4">
-            <div className="card">
-              <div className="k">{t("jwst.card.launch")}</div>
-              <div className="v">{t("jwst.card.launchValue")}</div>
-              <div className="foot">{t("jwst.card.launchFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("jwst.card.distance")}</div>
-              <div className="v">1.5<span className="unit">{t("jwst.card.distanceUnit")}</span></div>
-              <div className="foot">{t("jwst.card.distanceFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("jwst.card.mirror")}</div>
-              <div className="v">6.5<span className="unit">{t("jwst.card.mirrorUnit")}</span></div>
-              <div className="foot">{t("jwst.card.mirrorFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("jwst.card.segments")}</div>
-              <div className="v">18<span className="unit">{t("jwst.card.segmentsUnit")}</span></div>
-              <div className="foot">{t("jwst.card.segmentsFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("jwst.card.sunshield")}</div>
-              <div className="v">21×14<span className="unit">{t("jwst.card.sunshieldUnit")}</span></div>
-              <div className="foot">{t("jwst.card.sunshieldFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("jwst.card.lifespan")}</div>
-              <div className="v">~20<span className="unit">{t("jwst.card.lifespanUnit")}</span></div>
-              <div className="foot">{t("jwst.card.lifespanFoot")}</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MissionPageNav mission="jwst" />
+      <MissionFlight mission="jwst" />
 
       <section className="section" id="l2" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <SectionHead eyebrow={t("jwst.l2.eyebrow")} title={t("jwst.l2.title")} />
           <p className="section-sub">{t("jwst.l2.intro")}</p>
-
-          <Suspense fallback={<div style={{ height: 450, margin: "40px 0", background: "#06070a", borderRadius: 16 }} />}>
-            <JwstL2Orbit />
-          </Suspense>
 
           <div className="grid cols-3">
             <div className="card">
@@ -170,47 +126,22 @@ export default function Jwst() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <SectionHead eyebrow={t("jwst.iconic.eyebrow")} title={t("jwst.iconic.title")} />
-          <div className="grid cols-3">
-            {ICONIC.map((g) => (
-              <div className="iconic-img-card" key={g.key}>
-                <div className="photo" style={{ backgroundImage: `url(${g.image})` }}>
-                  <span className="tag">{g.tag}</span>
-                </div>
-                <div className="body">
-                  <h4>{t(`jwst.iconic.${g.key}_title`)}</h4>
-                  <p>{t(`jwst.iconic.${g.key}_body`)}</p>
-                </div>
-              </div>
-            ))}
+      <section id="gallery" className="section mission-section">
+        <div className="psp-wrap">
+          <MissionGallery title={t("jwst.iconic.title")} showDescriptions items={ICONIC.map(item => ({
+            id: item.key, src: item.image, date: item.tag,
+            title: t(`jwst.iconic.${item.key}_title`), desc: t(`jwst.iconic.${item.key}_body`),
+          }))} />
+          <div className="mission-gallery-archive">
+            <MissionSectionHeader eyebrow={t("jwst.gallery.eyebrow")} title={t("jwst.gallery.title")} description={t("jwst.gallery.sub")} />
+            {mastLoading && !mastData && <p className="section-sub">{t("jwst.gallery.loading")}</p>}
+            {!mastLoading && photos.length === 0 && <p className="section-sub">{t("jwst.gallery.empty")}</p>}
+            {mastError && <button type="button" className="mission-btn-secondary" onClick={retryPhotos}>{t("news.retry")}</button>}
+            {photos.length > 0 && <MissionGallery showHeading={false} items={photos.map(photo => ({
+              src: photo.jpeg_url, source: photo.jpeg_url, title: photo.target,
+              desc: photo.coords, credit: [photo.instrument, photo.date].filter(Boolean).join(" · "),
+            }))} labels={{ close: t("jwst.gallery.close"), next: t("jwst.gallery.next"), previous: t("jwst.gallery.prev") }} />}
           </div>
-        </div>
-      </section>
-
-      <section className="section" id="gallery" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <SectionHead eyebrow={t("jwst.gallery.eyebrow")} title={t("jwst.gallery.title")} />
-          <p className="section-sub">{t("jwst.gallery.sub")}</p>
-          {mastLoading && !mastData && <p className="section-sub">{t("jwst.gallery.loading")}</p>}
-          {!mastLoading && photos.length === 0 && <p className="section-sub">{t("jwst.gallery.empty")}</p>}
-          {mastError && <button type="button" className="btn ghost" onClick={retryPhotos}>{t("news.retry")}</button>}
-          {photos.length > 0 && (
-            <div className="grid cols-3">
-              {photos.map((p, i) => (
-                <div key={i} className="card" onClick={() => setModalIdx(i)} role="button" tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setModalIdx(i); } }}
-                  style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column", cursor: "zoom-in" }}>
-                  <img src={p.jpeg_url} alt={p.target} style={{ width: "100%", height: 200, objectFit: "cover", display: "block" }} loading="lazy" />
-                  <div style={{ padding: 16, fontSize: "0.9rem", color: "var(--text-dim)" }}>
-                    <strong style={{ color: "var(--text)" }}>{p.target}</strong><br />{p.instrument}
-                    <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, marginTop: 6 }}>{p.date}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
@@ -254,7 +185,7 @@ export default function Jwst() {
         </div>
       </section>
 
-      <MissionReadingGuide mission="jwst" />
+      <MissionGuide mission="jwst" />
 
       {show3D && (
         <Suspense fallback={null}>
@@ -262,32 +193,11 @@ export default function Jwst() {
         </Suspense>
       )}
 
-      {modal && (
-        <div className="photo-modal open" onClick={() => setModalIdx(null)}>
-          <div className="photo-modal-inner" onClick={(e) => e.stopPropagation()}>
-            <div className="photo-modal-img" style={{ backgroundImage: `url("${modal.jpeg_url}")` }}>
-              <button className="photo-modal-close" onClick={() => setModalIdx(null)} aria-label={t("jwst.gallery.close")}>✕</button>
-              {photos.length > 1 && (
-                <>
-                  <button className="photo-modal-nav prev" aria-label={t("jwst.gallery.prev")}
-                    onClick={() => setModalIdx((i) => (i - 1 + photos.length) % photos.length)}>‹</button>
-                  <button className="photo-modal-nav next" aria-label={t("jwst.gallery.next")}
-                    onClick={() => setModalIdx((i) => (i + 1) % photos.length)}>›</button>
-                </>
-              )}
-            </div>
-            <div className="photo-modal-info">
-              <h3>{modal.target}</h3>
-              <p>{modal.instrument} · {modal.date}</p>
-              <p>{modal.coords}</p>
-              <a className="section-link" style={{ marginTop: "auto", paddingTop: 18 }}
-                href={modal.jpeg_url} target="_blank" rel="noopener noreferrer">
-                {t("jwst.gallery.openFull")} ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+      <MissionAnatomySection mission="jwst" />
+      <MissionChronology mission="jwst" />
+      <MissionGuideSources mission="jwst" />
+      <MissionDataLinks mission="jwst" />
+      <MissionNews mission="jwst" />
+    </div>
   );
 }

@@ -59,6 +59,12 @@ export const getEarthQuakes = () => fetchJSON(API + "/earth/quakes");
 // Today's (current/next) sunrise/sunset/day-length for a location.
 export const getEarthDay = (loc) => fetchJSON(API + "/earth/day" + locParams(loc));
 export const getVenus = () => fetchJSON(API + "/venus");
+export const getMissionEphemeris = mission => fetchJSON(`${API}/missions/${encodeURIComponent(mission)}/ephemeris`);
+export const getSwiftLightCurve = event => fetchJSON(`${API}/missions/swift/light-curve?${new URLSearchParams({ event })}`);
+export const getMissionArchive = (mission, filters) => {
+  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
+  return fetchJSON(`${API}/missions/${encodeURIComponent(mission)}/archive?${query}`);
+};
 export const getNeptune = () => fetchJSON(API + "/neptune");
 export const getSaturn = () => fetchJSON(API + "/saturn");
 export const getUranus = () => fetchJSON(API + "/uranus");

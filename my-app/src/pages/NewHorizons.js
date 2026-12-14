@@ -1,11 +1,20 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import MissionBibliography from "../components/missions/MissionBibliography";
+import "../styles/mission-design.css";
+import MissionFaq from "../components/missions/MissionFaq";
+import MissionPageNav from "../components/missions/MissionPageNav";
+import MissionFlight from "../components/missions/MissionFlight";
+import { MissionChronology } from "../components/missions/MissionFieldGuide";
+import MissionNews from "../components/missions/MissionNews";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSeo } from "../hooks/useSeo";
 import LocalizedLink from "../components/primitives/LocalizedLink";
-import NewHorizonsTrajectory from "./newhorizons/NewHorizonsTrajectory";
 import NewHorizonsSurfaceVault from "./newhorizons/NewHorizonsSurfaceVault";
 import NewHorizonsPhotoGallery from "./newhorizons/NewHorizonsPhotoGallery";
-import NewHorizonsSignalsVault from "./newhorizons/NewHorizonsSignalsVault";
+import { useApi } from "../hooks/useApi";
+import { getMissionEphemeris } from "../lib/api";
+import { MissionContact, SignalCalculator } from "../components/missions/MissionLiveData";
+import SectionHead from "../components/primitives/SectionHead";
 import { MISSION_DETAILS } from "../lib/missionDetails";
 import "../styles/newhorizons.css";
 import "../styles/telescope3d.css";
@@ -157,67 +166,22 @@ const getInstruments = (isUk) => ({
   },
 });
 
-const getDispatches = (isUk) => [
-  {
-    title: isUk
-      ? "DSS-14 фіксує радіомаяк на 58 а.о.: New Horizons входить у зовнішній рубіж геліосфери"
-      : "DSS-14 Locks 58 AU Beacon: New Horizons Enters Outer Heliosphere Boundary",
-    station: isUk
-      ? "Станція Голдстоун • Потужність сигналу: -162 дБм • Одностороння затримка: 9 год 07 хв"
-      : "Goldstone Station • Signal Power: -162 dBm • 1-Way Delay: 9h 07m",
-    desc: isUk
-      ? "Прийом надслабкої телеметрії під час зондування міжзоряного поглинання водню та гальмування сонячного вітру біля зовнішнього кордону магнітного купола Сонця."
-      : "Tracking faint telemetry as the spacecraft probes interstellar hydrogen absorption and solar wind deceleration at the edge of the Sun's magnetic bubble.",
-    tag: isUk ? "ДОСЛІДЖЕННЯ ГЕЛІОПАУЗИ" : "HELIOPAUSE SCIENCE",
-    date: isUk ? "2026 АКТИВНО" : "2026 ACTIVE",
-    img: "https://lh3.googleusercontent.com/aida-public/AB6AXuBF5NK4h4rh9GyjyNOPmOiamia2LsPIKlJd5xekDKNHmYogK_AlxOogeJvuTeJInPXRWAnnBE-Ow7F4qZmD_dqsApq_jILFTt6uAKniwWwQwJJnXC7lz3GvPn0k0l5UxLr8GSizr3a9G13hSbgu5bbrutaJXzS9yJdCsNAplFg3JqIgB8jtzGlN90j6kRVMJOCHYBw7VsEGML2cTIqXnUAZroXnqIflFREYTFUM1r8kE3hk94QBlFdPVw",
-  },
-  {
-    title: isUk
-      ? "Ультима Туле постала як незаймана контактна подвійна планетезималь 486958 Аррокот"
-      : "Ultima Thule Revealed as Pristine Contact Binary 486958 Arrokoth",
-    station: isUk
-      ? "SwRI / NASA • Дистанція прольоту: 3 538 км • Швидкість: 14.4 км/с"
-      : "SwRI / NASA • Flyby Distance: 3,538 km • Speed: 14.4 km/s",
-    desc: isUk
-      ? "Найвіддаленіший і найпримітивніший об'єкт Сонячної системи, будь-коли відвіданий зондом, зберіг недоторкану форму м'якого злипання планетезималей віком 4.5 млрд років."
-      : "The most primitive and distant object ever explored by human spacecraft preserves primordial planetesimal accretion structures from 4.5 billion years ago.",
-    tag: isUk ? "ДИНАМІКА ПЛАНЕТЕЗИМАЛЕЙ" : "PLANETESIMAL DYNAMICS",
-    date: isUk ? "ПРОЛІТ 2019" : "2019 FLYBY",
-    img: null,
-  },
-  {
-    title: isUk
-      ? "Журнал Nature: Азотні льодовики рівнини Супутника підживлюються підповерхневим океаном"
-      : "Nature Journal: Sputnik Planitia Nitrogen Glaciers Powered by Subsurface Liquid Ocean",
-    station: isUk
-      ? "Т. 540, Nature • Провідний автор: Ф. Німмо та ін."
-      : "Vol. 540, Nature • Lead Author: F. Nimmo et al.",
-    desc: isUk
-      ? "Гравітаційні аномалії та припливне орієнтування Плутона з Хароном свідчать про наявність під крижаним панциром 100-кілометрового шару рідкої води, багатої на аміак."
-      : "Gravity anomaly data reveals Pluto's tidal alignment with Charon requires a 100-kilometer thick slushy ammonia-rich water ocean beneath its rigid ice shell.",
-    tag: isUk ? "СВІТИ З ОКЕАНАМИ" : "OCEAN WORLDS",
-    date: isUk ? "ЗВІТ NATURE" : "NATURE REPORT",
-    img: null,
-  },
-];
-
 const getFaqs = (isUk) => [
   {
     question: isUk
       ? "Де зараз перебуває New Horizons і як із ним підтримується радіозв'язок?"
       : "Where is New Horizons right now and how is it communicating?",
     answer: isUk
-      ? "New Horizons зараз летить крізь зовнішні простори поясу Койпера на відстані понад 58 астрономічних одиниць (~8.7 мільярда кілометрів) від Землі. Зв'язок забезпечується 2.1-метровою антеною високого підсилення в діапазоні X (8.4 ГГц), сигнал якої приймають велетенські 70-метрові тарілки мережі Deep Space Network у Канберрі, Мадриді та Голдстоуні. Одностороння затримка проходження радіохвиль перевищує 9 годин."
-      : "New Horizons is currently cruising through the outer Kuiper Belt past 58 Astronomical Units (~8.7 billion kilometers) from Earth. It communicates using its 2.1-meter high-gain antenna transmitting an 8.4 GHz X-band carrier downlinked to NASA's 70-meter Deep Space Network dishes in Canberra, Madrid, and Goldstone with a one-way radio light-time delay exceeding 9 hours.",
+      ? "New Horizons летить зовнішньою Сонячною системою. Його 2,1-метрова антена передає в X-діапазоні, а наземні антени Deep Space Network приймають сигнал. Розрахункове положення й затримку можна переглянути в розділах траєкторії та зв’язку."
+      : "New Horizons is travelling through the outer Solar System. Its 2.1 m dish sends an X-band signal to Deep Space Network antennas. The trajectory and radio tools show the calculated position and light-travel delay.",
   },
   {
     question: isUk
       ? "Як зонд виробляє електроенергію без сонячних батарей на такій відстані?"
       : "How does the spacecraft generate electrical power without solar panels?",
     answer: isUk
-      ? "На відстані Плутона й далі сонячне світло більш ніж у 1000 разів слабше, ніж біля Землі. New Horizons живиться від радіоізотопного термоелектричного генератора (РІТЕГ GPHS-RTG), що містить 9.75 кг діоксиду плутонію-238. Тепло природного альфа-розпаду нагріває термопари, виробляючи струм (240 Вт на старті у 2006 році, близько 182 Вт у 2026 році)."
-      : "At Pluto's distance and beyond, solar irradiance is less than 1/1000th of that on Earth. New Horizons is powered by a Single General Purpose Heat Source Radioisotope Thermoelectric Generator (GPHS-RTG) containing 9.75 kg of plutonium-238 oxide. Radioactive alpha decay heats thermocouples to generate clean electricity (originally 240W at launch, currently ~182W in 2026).",
+      ? "Далеко від Сонця панелі виробляли б значно менше електроенергії. New Horizons використовує термоелектричний генератор. Тепло розпаду плутонію-238 створює перепад температур на термопарах, і вони виробляють струм."
+      : "Solar panels would produce much less power far from the Sun. New Horizons uses radioisotope power. Heat from plutonium-238 decay creates a temperature difference across thermocouples, generating electricity.",
   },
   {
     question: isUk
@@ -354,8 +318,9 @@ export default function NewHorizons() {
   useSeo();
 
   const [activeInst, setActiveInst] = useState("lorri");
-  const [distKm, setDistKm] = useState(9841700734);
-  const [searchQuery, setSearchQuery] = useState("");
+  const ephemeris = useApi(() => getMissionEphemeris("newhorizons"), { interval: 3600000 });
+  const orbit = ephemeris.data?.available ? ephemeris.data : null;
+  const format = value => new Intl.NumberFormat(isUk ? "uk-UA" : "en", { maximumFractionDigits: 2 }).format(value);
   const [show3DModal, setShow3DModal] = useState(false);
   const [target3DInst, setTarget3DInst] = useState("lorri");
 
@@ -383,76 +348,24 @@ export default function NewHorizons() {
     ...(missionUi.model || {}),
   };
 
-  // Live ticking real-time distance increment
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setDistKm((prev) => prev + Math.floor(Math.random() * 18) + 14);
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
   const instruments = getInstruments(isUk);
-  const dispatches = getDispatches(isUk);
   const faqs = getFaqs(isUk);
-
-  const filteredDispatches = searchQuery.trim()
-    ? dispatches.filter(
-        (d) =>
-          d.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          d.desc.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          d.tag.toLowerCase().includes(searchQuery.toLowerCase())
-      )
-    : dispatches;
-
   const currInstData = instruments[activeInst] || instruments.lorri;
-  const distBillions = (distKm / 1000000000).toFixed(3);
 
   return (
-    <div className="nh-page">
+    <div className="nh-page active-mission mission-page" style={{ "--active-mission-accent": "var(--nh-accent)", "--psp-accent": "var(--nh-accent)" }}>
       {/* 1. HERO SECTION */}
-      <section className="nh-hero" id="hero">
-        <div className="nh-wrap">
-          {/* Top Telemetry Meta Row */}
-          <div className="nh-meta-row">
-            <div className="nh-meta-group">
-              <span className="nh-dot pulse teal" />
-              <span style={{ color: "var(--teal)", fontWeight: 700 }}>
-                {isUk ? "ТЕЛЕМЕТРІЯ JPL У РЕАЛЬНОМУ ЧАСІ" : "LIVE JPL TELEMETRY STREAM"}
-              </span>
-              <span>/</span>
-              <span>{isUk ? "Канберра DSS-43 (антена 70 м)" : "Canberra DSS-43 (70m Dish)"}</span>
-              <span>/</span>
-              <span style={{ color: "var(--gold)" }}>{isUk ? "Активна епоха: 2026.84" : "Active Epoch: 2026.84"}</span>
-            </div>
-            <div className="nh-meta-group">
-              <div>
-                <span>{isUk ? "Час проходження світла: " : "Light Travel Time: "}</span>
-                <strong style={{ color: "var(--nh-accent)" }}>{isUk ? "547 хв 12 с" : "547 min 12 sec"}</strong>
-              </div>
-              <span style={{ opacity: 0.3 }}>|</span>
-              <div>
-                <span>{isUk ? "Швидкість сигналу: " : "Signal Speed: "}</span>
-                <strong style={{ color: "var(--text)" }}>{isUk ? "299 792 км/с" : "299,792 km/s"}</strong>
-              </div>
-            </div>
-          </div>
-
+      <section className="nh-hero mission-hero" id="hero">
+        <div className="psp-wrap">
           {/* Central Hero Showcase Grid */}
-          <div className="nh-hero-grid">
+          <div className="nh-hero-grid mission-hero-grid">
             {/* Left Content Column */}
             <div>
-              <div className="nh-badge">
-                <span className="nh-dot pulse" />
-                <span>NASA New Frontiers #1</span>
-                <span>•</span>
-                <span>{isUk ? "58.4 а.о. від Землі" : "58.4 AU from Earth"}</span>
-              </div>
-
               <div style={{ marginTop: 12 }}>
                 <p style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.25em", textTransform: "uppercase", color: "var(--text-dim)", margin: 0 }}>
                   {isUk ? "ПОДОРОЖ У МІЖЗОРЯНЕ ПРИКОРДОННЯ" : "VOYAGE INTO INTERSTELLAR FRONTIER"}
                 </p>
-                <h1 className="nh-hero-title">
+                <h1 className="mission-hero-title">
                   NEW HORIZONS <br />
                   <span className="nh-glow-text" style={{ color: "var(--nh-accent)" }}>
                     {isUk ? "ЗА МЕЖАМИ ПЛУТОНА" : "BEYOND PLUTO"}
@@ -460,50 +373,50 @@ export default function NewHorizons() {
                 </h1>
               </div>
 
-              <p className="nh-hero-sub">
+              <p className="mission-hero-description">
                 {isUk
-                  ? "Перша в історії зустріч з Плутоном відкрила величне вікно у крижані світи за Нептуном. Мчачи зі швидкістю 13.58 км/с у таємничий пояс Койпера, New Horizons прокладає найвіддаленіший науковий фронтир людства."
-                  : "The first close encounter with Pluto opened a majestic window onto the icy worlds beyond Neptune. Now racing at 13.58 km/s into the mysterious Kuiper Belt, New Horizons pioneers humanity’s furthest scientific frontier."}
+                  ? "Після першого близького прольоту Плутона і зустрічі з Аррокотом New Horizons продовжує спостереження в зовнішній Сонячній системі. Зонд вивчає пил, частинки та сонячний вітер далеко за орбітою Нептуна."
+                  : "After the first close flyby of Pluto and the encounter with Arrokoth, New Horizons continues its observations in the outer Solar System. It studies dust, particles and the solar wind far beyond Neptune."}
               </p>
 
               {/* Quick Telemetry Micro-Cards */}
-              <div className="nh-metric-grid" style={{ maxWidth: 540 }}>
-                <div className="nh-metric-card">
-                  <div className="nh-metric-label">{isUk ? "Відстань до Сонця" : "Distance Sun"}</div>
-                  <div className="nh-metric-val">
-                    {distBillions}{isUk ? " млрд " : "B "}<span>{isUk ? "км" : "km"}</span>
+              <div className="mission-hero-facts">
+                <div className="mission-hero-fact">
+                  <div className="mission-fact-label">{isUk ? "Відстань до Сонця" : "Distance from the Sun"}</div>
+                  <div className="mission-fact-value">
+                    {orbit ? format(orbit.distance_center_km / 149597870.7) : "—"} <span>{isUk ? "а.о." : "AU"}</span>
                   </div>
-                  <div className="nh-metric-sub">{isUk ? "+3.1 а.о. / рік" : "+3.1 AU / yr"}</div>
+                  <small>{orbit?.stale ? (isUk ? "Кешовані ефемериди" : "Cached ephemeris") : "JPL Horizons"}</small>
                 </div>
-                <div className="nh-metric-card">
-                  <div className="nh-metric-label">{isUk ? "Швидкість" : "Velocity"}</div>
-                  <div className="nh-metric-val" style={{ color: "var(--nh-accent)" }}>
-                    48,888 <span>{isUk ? "км/год" : "km/h"}</span>
+                <div className="mission-hero-fact">
+                  <div className="mission-fact-label">{isUk ? "Швидкість" : "Velocity"}</div>
+                  <div className="mission-fact-value">
+                    {orbit ? format(orbit.speed_center_kms) : "—"} <span>{isUk ? "км/с" : "km/s"}</span>
                   </div>
-                  <div className="nh-metric-sub" style={{ color: "var(--text-dim)" }}>
+                  <small>
                     {isUk ? "Гіперболічний відліт" : "Hyperbolic escape"}
-                  </div>
+                  </small>
                 </div>
-                <div className="nh-metric-card">
-                  <div className="nh-metric-label">{isUk ? "Потужність РІТЕГ" : "RTG Core Power"}</div>
-                  <div className="nh-metric-val" style={{ color: "var(--gold)" }}>
-                    182.4 <span>{isUk ? "Вт" : "W"}</span>
+                <div className="mission-hero-fact">
+                  <div className="mission-fact-label">{isUk ? "Джерело живлення" : "Power source"}</div>
+                  <div className="mission-fact-value">
+                    GPHS-RTG
                   </div>
-                  <div className="nh-metric-sub" style={{ color: "var(--gold)" }}>
-                    {isUk ? "Розпад Pu-238 у нормі" : "Pu-238 Decay OK"}
-                  </div>
+                  <small>
+                    {isUk ? "Радіоізотопне живлення" : "Radioisotope power"}
+                  </small>
                 </div>
               </div>
 
               {/* Action Buttons */}
-              <div className="nh-hero-actions">
-                <a href="#trajectory" className="nh-btn-primary">
+              <div className="mission-hero-actions">
+                <a href="#flight-path" className="mission-btn-primary">
                   {isUk ? "3D-трекер траєкторії" : "Launch 3D Flight Tracker"} →
                 </a>
-                <a href="#science" className="nh-btn-secondary">
+                <a href="#science" className="mission-btn-secondary">
                   {isUk ? "8K сховище відкриттів" : "Explore Flyby Vault (8K)"}
                 </a>
-                <a href="#spacecraft-anatomy" className="nh-btn-secondary">
+                <a href="#spacecraft-anatomy" className="mission-btn-secondary">
                   {isUk ? "Анатомія апарата" : "Spacecraft Anatomy"}
                 </a>
               </div>
@@ -528,6 +441,8 @@ export default function NewHorizons() {
                   name={missionContent.name || "New Horizons"}
                   stats={stats}
                   ui={missionContent.modelNote ? { ...modelUi, subtitle: missionContent.modelNote } : modelUi}
+                  preview
+                  previewActive={!show3DModal}
                   fallbackImage={MISSION_DETAILS.newhorizons.hero}
                   fallbackAlt={missionContent.heroAlt || (isUk ? "3D-модель космічного апарата New Horizons" : "New Horizons Spacecraft 3D Model")}
                   onOpenFullscreen={() => {
@@ -610,19 +525,17 @@ export default function NewHorizons() {
           </div>
         </div>
       </section>
+      <MissionPageNav mission="newhorizons" />
 
       {/* 2. TRAJECTORY & HYPERBOLIC ESCAPE */}
-      <section className="nh-section" id="trajectory">
-        <NewHorizonsTrajectory />
-      </section>
-
+      <MissionFlight mission="newhorizons" ephemeris={ephemeris} aliases={["trajectory"]} />
       {/* 3. MULTISPECTRAL SURFACE VAULT (8K MOSAIC) */}
       <section className="nh-section" id="science">
         <NewHorizonsSurfaceVault />
       </section>
 
       {/* 3B. MISSION PHOTO GALLERY & HISTORIC PHOTOGRAPHY */}
-      <section className="nh-section" id="gallery">
+      <section className="section mission-section" id="gallery">
         <NewHorizonsPhotoGallery />
       </section>
 
@@ -645,8 +558,9 @@ export default function NewHorizons() {
             </h2>
             <p className="nh-section-sub">
               {isUk
-                ? "Споживаючи всього близько 200 Вт тепла радіоактивного розпаду — менше, ніж пара побутових лампочок — New Horizons несе надкомпактний набір із 7 оптичних, плазмових, радіо- та пилових приладів."
-                : "Operating on just ~200 Watts of nuclear decay heat — less than a couple of household lightbulbs — New Horizons carries an ultra-compact suite of 7 optical, plasma, radio, and dust instruments."}
+                ? "Сім наукових приладів New Horizons вивчають світло, пил, плазму й радіосигнали. РІТЕГ виробляв близько 250 Вт електричної потужності на старті та близько 200 Вт під час прольоту Плутона."
+                : "Seven instruments on New Horizons study light, dust, plasma, and radio signals. The RTG supplied about 250 W of electrical power at launch and about 200 W at the Pluto flyby."}
+              {" "}<a className="section-link" href="https://science.nasa.gov/mission/new-horizons/" target="_blank" rel="noreferrer">NASA ↗</a>
             </p>
           </div>
 
@@ -933,182 +847,24 @@ export default function NewHorizons() {
         </div>
       </section>
 
-      {/* 5. VOICES FROM THE FRONTIER — MISSION NEWS & ARCHIVES */}
-      <section className="nh-section" id="news-archive">
-        <div className="nh-wrap">
-          <div className="nh-section-head">
-            <div className="nh-badge nh-badge-gold">
-              <span className="nh-dot pulse gold" />
-              <span>{isUk ? "АРХІВ МІСІЇ // РОЗДІЛ 05" : "MISSION ARCHIVE // SECTION 05"}</span>
-              <span>•</span>
-              <span style={{ color: "var(--nh-accent)" }}>{isUk ? "ІСТОРИЧНІ ТЕЛЕТАЙПИ" : "VOYAGE RECORDS"}</span>
-            </div>
-            <h2 className="nh-section-title">
-              {isUk ? "Голоси з рубежу:" : "Voices from the Frontier:"} <br />
-              <span className="nh-glow-text" style={{ color: "var(--nh-accent)" }}>
-                {isUk ? "Історичні новини та радіоповідомлення" : "Mission News & Historic Transmissions"}
-              </span>
-            </h2>
-            <p className="nh-section-sub">
-              {isUk
-                ? "Від історичного брифінгу 2015 року після зближення з Плутоном до слабких сигналів несучої частоти, отриманих Deep Space Network на відстані 58 а.о."
-                : "From the historic 2015 Pluto encounter briefing to faint carrier signals retrieved by the Deep Space Network at 58 AU — relive the discoveries as they broke to humankind."}
-            </p>
-          </div>
-
-          {/* Lead Dispatch Feature */}
-          <div className="nh-glass-panel-glow" style={{ overflow: "hidden", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 0, marginBottom: 28 }}>
-            <div style={{ position: "relative", minHeight: 340 }}>
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_PCqYQUF9Y-XBRHkvc57FZxKLnIDL23CY_qUcJcVu5hwdlr2svcsdn8mmJRYHQql_MXycisKt4_ZHwCj0QvRRbgvmfBXDsM3_tVAFlmm7Yh2hT8bTmYaehN1Sc24O9AbtRgHUdK8ytPesPtpo3d90OQMQdzUM8_VbhMbM2HyK1USQx4iuYwVkJLN-j2FLqNvtWvS4QYQMPpe8Vvlxb1-LVxA3yfwYFzlPtmmjMRymDH8buts7u72uXQ"
-                alt="NASA New Horizons Press Briefing"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-              <div style={{ position: "absolute", top: 16, left: 16 }}>
-                <span className="nh-badge" style={{ background: "rgba(0,0,0,0.75)" }}>
-                  {isUk ? "ІСТОРИЧНИЙ ПРЕС-РЕЛІЗ // JHU-APL // 15 ЛИПНЯ 2015" : "HISTORIC PRESS RELEASE // JHU-APL // JULY 15, 2015"}
-                </span>
-              </div>
-            </div>
-            <div style={{ padding: 32, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--teal)", marginBottom: 8 }}>
-                  <span>{isUk ? "ТЕРМІНОВА ДЕПЕША #PLUTO-01" : "FLASH DISPATCH #PLUTO-01"}</span>
-                  <span>{isUk ? "ТЕЛЕМЕТРІЯ В НОРМІ" : "TELEMETRY NOMINAL"}</span>
-                </div>
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 700, margin: "0 0 12px" }}>
-                  {isUk ? "«Апарат у повному порядку»: Центр керування підтвердив успіх прольоту Плутона" : "“We Have A Healthy Spacecraft”: Mission Control Confirms Pluto Flyby Success"}
-                </h3>
-                <p style={{ fontSize: 13, lineHeight: 1.7, color: "var(--text-dim)", margin: 0 }}>
-                  {isUk
-                    ? "Після 9.5 років польоту та подорожі довжиною майже 5 мільярдів кілометрів через усю Сонячну систему, станція зв'язку 43 у Канберрі зафіксувала сигнал зонда New Horizons, що підтвердило успішний збір усіх наукових даних у системі Плутона."
-                    : "After a 9.5-year, 3-billion-mile journey across the Solar System, the New Horizons probe phone-home signal was locked by Canberra Station 43, confirming all science payloads gathered nominal data through the Pluto system."}
-                </p>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 8, margin: "18px 0" }}>
-                  <div className="nh-metric-card" style={{ padding: 8 }}>
-                    <span style={{ fontSize: 9, color: "var(--text-dim)" }}>{isUk ? "Низхідний канал" : "Downlink"}</span>
-                    <strong style={{ display: "block", fontSize: 12 }}>1.024 kbps</strong>
-                  </div>
-                  <div className="nh-metric-card" style={{ padding: 8 }}>
-                    <span style={{ fontSize: 9, color: "var(--text-dim)" }}>{isUk ? "Час сигналу" : "Travel Time"}</span>
-                    <strong style={{ display: "block", fontSize: 12, color: "var(--nh-accent)" }}>{isUk ? "4 год 25 хв" : "4h 25m"}</strong>
-                  </div>
-                  <div className="nh-metric-card" style={{ padding: 8 }}>
-                    <span style={{ fontSize: 9, color: "var(--text-dim)" }}>{isUk ? "Помилки бітів" : "Bit Error Rate"}</span>
-                    <strong style={{ display: "block", fontSize: 12, color: "var(--teal)" }}>0.0001%</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 12, borderTop: "1px solid var(--border)", paddingTop: 14 }}>
-                <div style={{ width: 34, height: 34, borderRadius: 8, background: "rgba(232, 185, 77, 0.15)", border: "1px solid var(--gold)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--gold)", fontWeight: 700, fontSize: 11 }}>
-                  PI
-                </div>
-                <div>
-                  <strong style={{ display: "block", fontSize: 12 }}>Dr. Alan Stern</strong>
-                  <span style={{ fontSize: 10, color: "var(--text-dim)" }}>{isUk ? "Науковий керівник місії, SwRI" : "Principal Investigator, SwRI"}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Archival Field Dossiers */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 18 }}>
-            {filteredDispatches.map((d) => (
-              <div key={d.title} className="nh-glass-panel" style={{ overflow: "hidden", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                {d.img && (
-                  <div style={{ height: 180, overflow: "hidden" }}>
-                    <img src={d.img} alt={d.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                  </div>
-                )}
-                <div style={{ padding: 22, flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-                  <div>
-                    <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--nh-accent)", marginBottom: 8 }}>
-                      <span>{d.date}</span>
-                      <span style={{ color: "var(--teal)" }}>{d.tag}</span>
-                    </div>
-                    <h4 style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 700, margin: "0 0 8px" }}>
-                      {d.title}
-                    </h4>
-                    <p style={{ fontSize: 12, lineHeight: 1.6, color: "var(--text-dim)", margin: 0 }}>
-                      {d.desc}
-                    </p>
-                  </div>
-                  <div style={{ borderTop: "1px solid var(--border)", paddingTop: 10, marginTop: 14, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>
-                    {d.station}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* DSN Terminal Console */}
-          <div className="nh-glass-panel" style={{ padding: "20px 24px", marginTop: 24 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid var(--border)", paddingBottom: 10, marginBottom: 12, fontFamily: "var(--font-mono)", fontSize: 11 }}>
-              <span style={{ color: "var(--nh-accent)", fontWeight: 700 }}>{isUk ? "Термінал далекого космосу DSN // Буфер прийому" : "DSN Deep Space Terminal // Downlink Buffer"}</span>
-              <span style={{ color: "var(--teal)" }}>{isUk ? "СИНХРОНІЗАЦІЮ ЗАФІКСОВАНО" : "FRAME_SYNC_LOCKED"}</span>
-            </div>
-            <div style={{ background: "rgba(0, 0, 0, 0.6)", padding: 14, borderRadius: 12, fontFamily: "var(--font-mono)", fontSize: 11, lineHeight: 1.7, color: "var(--text-dim)" }}>
-              <div style={{ color: "var(--nh-accent)" }}>[2026-03-29 18:42:01 UTC] CANBERRA_DSS43: ACQUISITION_OF_SIGNAL_NOMINAL · SIG_PWR: -162.4 dBm</div>
-              <div>HEX_FRAME_SYNC: 0xEB90 0x1A2F 0x55C3 // SDC_COUNT: 21,498 GRAINS // SWAP_SOLAR_FLUX: 0.0084 p/cm³</div>
-              <div style={{ color: "var(--gold)" }}>
-                {isUk
-                  ? "> ПАКЕТ ДАНИХ LORRI: 4.3 А.О. ЗА АРРОКОТОМ // РОЗШИРЕНА МІСІЯ 2 (ПОШУК ТІЛ КОЙПЕРА) ТРИВАЄ..."
-                  : "> LORRI RAW STREAM PACKET: 4.3 AU PAST ARROKOTH // EXTENDED MISSION 2 (KBO SEARCH) IN PROGRESS..."}
-              </div>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 14 }}>
-              <div style={{ display: "flex", gap: 8, alignItems: "center", flex: "1 1 280px" }}>
-                <input
-                  type="text"
-                  placeholder={isUk ? "Пошук у архівах місії..." : "Search mission dispatches..."}
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  style={{
-                    background: "rgba(14, 16, 34, 0.8)",
-                    border: "1px solid var(--border)",
-                    borderRadius: 10,
-                    padding: "8px 14px",
-                    color: "#fff",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 11,
-                    minWidth: 220,
-                  }}
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    className="nh-btn-secondary"
-                    style={{ padding: "6px 10px", fontSize: 10 }}
-                    onClick={() => setSearchQuery("")}
-                  >
-                    ✕
-                  </button>
-                )}
-              </div>
-              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 10 }}>
-                <div style={{ display: "flex", gap: 6, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>
-                  <span>{isUk ? "Теги:" : "Tags:"}</span>
-                  <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "СерцеПлутона" : "PlutoHeart"}</span>
-                  <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "КаньйониХарона" : "CharonCanyons"}</span>
-                  <span className="nh-badge" style={{ padding: "2px 8px" }}>#{isUk ? "Аррокот" : "Arrokoth"}</span>
-                </div>
-                <LocalizedLink
-                  to={`news?q=${encodeURIComponent("New Horizons")}`}
-                  className="nh-btn-primary"
-                  style={{ padding: "8px 16px", fontSize: 11, textDecoration: "none" }}
-                >
-                  <span>{isUk ? "Всі новини про New Horizons →" : "All New Horizons News →"}</span>
-                </LocalizedLink>
-              </div>
-            </div>
-          </div>
+      <section className="section" id="news-archive"><div className="wrap">
+        <SectionHead title={isUk ? "Історія місії в матеріалах NASA" : "Mission history in NASA’s archive"} />
+        <div className="mission-time-buttons">
+          <a className="section-link" href="https://science.nasa.gov/mission/new-horizons/" target="_blank" rel="noopener noreferrer">NASA · New Horizons ↗</a>
+          <a className="section-link" href="https://pluto.jhuapl.edu/News-Center/" target="_blank" rel="noopener noreferrer">Johns Hopkins APL · News Center ↗</a>
         </div>
-      </section>
+      </div></section>
 
       {/* 6. SIGNALS FROM THE DEEP — TELEMETRY & MISSION MATERIALS */}
       <section className="nh-section" id="signals-vault">
-        <NewHorizonsSignalsVault />
+        <div className="wrap">
+          <SectionHead title={isUk ? "Радіозв’язок і дані місії" : "Radio contact and mission data"} />
+          <div className="mission-two-columns">
+            <MissionContact mission="newhorizons" />
+            <SignalCalculator mission="newhorizons" data={orbit} />
+          </div>
+          <p><a className="section-link" href="https://pds-smallbodies.astro.umd.edu/data_sb/missions/newhorizons/" target="_blank" rel="noopener noreferrer">NASA PDS · New Horizons ↗</a></p>
+        </div>
       </section>
 
       {/* 7. INTERSTELLAR HELIOPAUSE & ETERNAL VOYAGE */}
@@ -1256,7 +1012,7 @@ export default function NewHorizons() {
           </div>
 
           {/* Cultural Artifacts & Stern Quote */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 20 }}>
             <div className="nh-glass-panel" style={{ padding: 26 }}>
               <h3 style={{ fontFamily: "var(--font-display)", fontSize: 16, fontWeight: 700, margin: "0 0 10px" }}>
                 {isUk ? "Історичні артефакти на борту зонда" : "Nine Historic Artifacts Stowed Aboard"}
@@ -1310,139 +1066,26 @@ export default function NewHorizons() {
       </section>
 
       {/* 8. QUESTIONS & RESEARCH SOURCES */}
-      <section className="nh-section" id="questions">
-        <div className="nh-wrap">
-          <div className="nh-section-head">
-            <h2 className="nh-section-title">
-              {isUk ? "Часті запитання та наукові деталі" : "Frequently Asked Questions"}
-            </h2>
-          </div>
-          <div style={{ display: "grid", gap: 12 }}>
-            {faqs.map((faq) => (
-              <details key={faq.question} className="nh-faq-card">
-                <summary>
-                  <span>{faq.question}</span>
-                  <span className="nh-faq-toggle">+</span>
-                </summary>
-                <p>
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MissionFaq title={isUk ? "Часті запитання та наукові деталі" : "Frequently Asked Questions"}
+        questions={faqs} source="https://science.nasa.gov/mission/new-horizons/"
+        sourceLabel="NASA · New Horizons" />
 
       {/* SOURCES */}
-      <section className="nh-section" id="sources">
-        <div className="nh-wrap">
-          <div className="nh-section-head">
-            <div className="nh-badge nh-badge-teal" style={{ marginBottom: 14 }}>
-              <span className="nh-dot pulse teal" />
-              <span>{isUk ? "ВЕРИФІКОВАНІ ПЕРШОДЖЕРЕЛА ТА АРХІВИ" : "VERIFIED ARCHIVES & PRIMARY SOURCES"}</span>
-            </div>
-            <h2 className="nh-section-title">
-              {isUk ? "Офіційні наукові джерела" : "Authoritative Scientific Sources"}
-            </h2>
-            <p className="nh-section-sub">
-              {isUk
-                ? "Усі спостереження, орбітальні розрахунки, фотометрія та фізичні параметри місії New Horizons верифіковані на основі відкритих звітів NASA, досліджень Southwest Research Institute, Лабораторії прикладної фізики JHU та рецензованих публікацій."
-                : "All observations, orbital metrics, atmospheric spectra, and planetary data are cross-referenced directly against peer-reviewed literature, NASA repositories, and JHU-APL mission flight records."}
-            </p>
-          </div>
-
-          {/* Trust / Integrity HUD Strip */}
-          <div className="nh-sources-trust-strip">
-            <div className="nh-trust-item">
-              <span className="nh-trust-icon">🛡️</span>
-              <div>
-                <div className="nh-trust-label">{isUk ? "Академічна достовірність" : "Peer-Reviewed Integrity"}</div>
-                <div className="nh-trust-sub">
-                  {isUk
-                    ? "Усі наукові дані перевірені науковою радою NASA та рецензовані провідними журналами"
-                    : "Calibrated and verified by NASA Science Directorate & Science Journal"}
-                </div>
-              </div>
-            </div>
-            <div className="nh-trust-item">
-              <span className="nh-trust-icon">🛰️</span>
-              <div>
-                <div className="nh-trust-label">{isUk ? "Стандарти NASA PDS4 & SPICE" : "PDS4 & SPICE Standards"}</div>
-                <div className="nh-trust-sub">
-                  {isUk
-                    ? "Відкриті калібровані FITS-матриці, спектри та навігаційні кернели NAIF JPL"
-                    : "Calibrated open FITS matrices, calibrated spectra & NAIF JPL ephemerides"}
-                </div>
-              </div>
-            </div>
-            <div className="nh-trust-item">
-              <span className="nh-trust-icon">🌐</span>
-              <div>
-                <div className="nh-trust-label">{isUk ? "Відкритий доступ (Open Access)" : "Open Access Datasets"}</div>
-                <div className="nh-trust-sub">
-                  {isUk
-                    ? "Вільний міжнародний доступ для астрофізиків, науковців та освітніх установ"
-                    : "Unrestricted global access for researchers, educators, and space developers"}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Sources Grid */}
-          <div className="nh-sources-grid">
-            {SOURCES.map((s) => (
-              <div key={s.id || s.url} className="nh-source-card">
-                <div>
-                  <div className="nh-source-header">
-                    <span className="nh-source-org-pill">{s.org}</span>
-                    <span className="nh-source-code">{s.code}</span>
-                  </div>
-                  <div className="nh-source-type">
-                    <span className="nh-dot" style={{ width: 5, height: 5 }} />
-                    <span>{isUk ? s.badgeUk : s.badgeEn}</span>
-                  </div>
-                  <h3 className="nh-source-title">
-                    {isUk ? s.titleUk : s.titleEn}
-                  </h3>
-                  <p className="nh-source-desc">
-                    {isUk ? s.descUk : s.descEn}
-                  </p>
-                  <div className="nh-source-tags">
-                    {(isUk ? s.tagsUk : s.tagsEn).map((tag, idx) => (
-                      <span key={idx} className="nh-source-tag">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="nh-source-footer">
-                  <span className="nh-source-standard">{s.standard}</span>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nh-source-action-btn"
-                  >
-                    <span>{isUk ? "Першоджерело" : "Access Source"}</span>
-                    <span>↗</span>
-                  </a>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Navigation & Back Actions */}
-          <div className="nh-sources-actions">
-            <LocalizedLink to="missions" className="nh-btn-primary">
-              ← {isUk ? "Повернутися до каталогу місій" : "Back to Missions Catalogue"}
-            </LocalizedLink>
-            <a href="#hero" className="nh-btn-secondary" style={{ padding: "12px 20px" }}>
-              ↑ {isUk ? "Вгору до огляду New Horizons" : "Back to Top"}
-            </a>
-          </div>
-        </div>
-      </section>
+      <MissionChronology mission="newhorizons" />
+      <MissionNews mission="newhorizons" />
+      <MissionBibliography eyebrow={isUk ? "Першоджерела й архіви" : "Primary sources and archives"}
+        title={isUk ? "Офіційні наукові джерела" : "Authoritative Scientific Sources"}
+        sources={SOURCES.map(item => ({
+          id: item.id, url: item.url, label: item.org, code: item.code,
+          title: isUk ? item.titleUk : item.titleEn, description: isUk ? item.descUk : item.descEn,
+          meta: [isUk ? item.badgeUk : item.badgeEn, item.standard, ...(isUk ? item.tagsUk : item.tagsEn)].filter(Boolean).join(" · "),
+        }))}
+        footer={<div className="mission-hero-actions">
+          <LocalizedLink to="missions" className="mission-btn-primary">
+            ← {isUk ? "До каталогу місій" : "Back to Missions Catalogue"}
+          </LocalizedLink>
+          <a href="#hero" className="mission-btn-secondary">↑ {isUk ? "До огляду New Horizons" : "Back to Top"}</a>
+        </div>} />
 
       {/* Fullscreen 3D Spacecraft Inspector Modal */}
       {show3DModal && (

@@ -1,0 +1,41 @@
+.mission-reference-section,
+.mission-vault {
+  --soho-accent: #fcd34d;
+  --soho-solar-glow: rgba(255, 138, 0, .35);
+  --soho-border: rgba(252, 211, 77, .25);
+  --soho-accent-subtle: rgba(252, 211, 77, .08);
+  --psp-accent: var(--soho-accent);
+}
+
+.mission-reference-section .mission-badge { margin-bottom: 12px; }
+.mission-reference-section .mission-faq-source { margin-top: 24px; color: var(--text-dim); font: 12px var(--font-mono); }
+.mission-faq-source a, .mission-vault .psp-source-doi { color: var(--soho-accent); }
+.mission-faq-source a { text-decoration: none; }
+.mission-faq-source a:hover { text-decoration: underline; }
+
+.mission-vault-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 18px 24px;
+  border: 1px solid var(--soho-border);
+  border-radius: 16px;
+  background: rgba(14, 10, 24, .7);
+}
+.mission-vault-guide > div { display: flex; align-items: center; gap: 12px; }
+.mission-vault-guide > div > span { font-size: 24px; }
+.mission-vault-guide strong { display: block; color: var(--text); font: 700 12px var(--font-mono); }
+.mission-vault-guide small { color: var(--text-dim); font-size: 11px; }
+.mission-vault-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 12px; font: 10px var(--font-mono); color: var(--text-dim); }
+.mission-vault-card-head span:first-child { padding: 3px 10px; border: 1px solid var(--soho-border); border-radius: 999px; background: rgba(252, 211, 77, .15); color: var(--soho-accent); font-weight: 700; }
+.mission-vault-category { margin-bottom: 6px; color: var(--gold); font: 700 10px var(--font-mono); }
+.mission-vault .psp-source-card h3 { margin: 0 0 8px; color: var(--text); font: 700 1.05rem/1.35 var(--font-display); }
+.mission-vault-author { margin-bottom: 10px; color: var(--text-dim); font: 11px var(--font-mono); }
+.mission-vault .psp-source-card p { margin: 0 0 16px; color: var(--text-dim); font-size: .88rem; line-height: 1.5; }
+.mission-vault-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding-top: 14px; border-top: 1px solid var(--border); }
+.mission-vault-actions .psp-source-doi { display: inline; margin: 0; word-break: normal; overflow-wrap: anywhere; }
+.mission-vault-actions .psp-preset-btn { margin-left: auto; padding: 4px 10px; font-size: 10px; }
+.mission-vault-feedback:empty { position: absolute; width: 1px; overflow: hidden; clip-path: inset(50%); }
+.mission-vault-feedback:not(:empty) { width: 100%; text-align: end; color: var(--soho-accent); font: 10px var(--font-mono); }
+.mission-vault-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border); }

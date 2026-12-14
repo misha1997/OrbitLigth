@@ -93,6 +93,11 @@ except FileNotFoundError:
     _EN = {}
 
 _DICTS = {"uk": _UK, "en": _EN}
+_MISSION_RESEARCH_PATH = _I18N_DIR.parent / "data" / "missionResearch.json"
+try:
+    _MISSION_RESEARCH = json.loads(_MISSION_RESEARCH_PATH.read_text(encoding="utf-8"))
+except FileNotFoundError:
+    _MISSION_RESEARCH = {}
 
 # i18n_name -> {uk_slug, en_slug}. Ukrainian slugs are Latin transliterations,
 # English slugs are English. This is the authoritative source of truth for the
@@ -129,6 +134,17 @@ SLUGS: dict[str, dict[str, str]] = {
     "curiosity":     {"uk": "curiosity",         "en": "curiosity"},
     "rosetta":       {"uk": "rosetta",           "en": "rosetta"},
     "dawn":          {"uk": "dawn",              "en": "dawn"},
+    "messenger":     {"uk": "messenger",         "en": "messenger"},
+    "magellan":      {"uk": "magellan",          "en": "magellan"},
+    "bepicolombo":   {"uk": "bepicolombo",       "en": "bepicolombo"},
+    "hayabusa2":     {"uk": "hayabusa2",         "en": "hayabusa2"},
+    "swift":         {"uk": "swift",             "en": "swift"},
+    "euclid":        {"uk": "euclid",            "en": "euclid"},
+    "soho":          {"uk": "soho",              "en": "soho"},
+    "sdo":           {"uk": "sdo",               "en": "sdo"},
+    "fermi":         {"uk": "fermi",             "en": "fermi"},
+    "lro":           {"uk": "lro",               "en": "lro"},
+    "change4":       {"uk": "change-4",          "en": "change-4"},
     "meteors":      {"uk": "meteory",           "en": "meteors"},
     "asteroids":    {"uk": "asteroidy",         "en": "asteroids"},
     "events":       {"uk": "podiyi",            "en": "events"},
@@ -462,6 +478,34 @@ _HEAD_BLOCK_RE = re.compile(
     re.DOTALL,
 )
 _HTML_LANG_RE = re.compile(r'<html\s+lang="[a-zA-Z\-]+">')
+_EMPTY_REACT_ROOT = re.compile(r'<div\s+id="root"\s*>\s*</div>')
+
+
+def _mission_index_content(name: str, lang: str) -> str:
+    """Mission facts that can be read before the React route loads."""
+    mission = _MISSION_RESEARCH[name]
+    e = html.escape
+    uk = lang == "uk"
+    planned = "заплановано" if uk else "planned"
+    history = "Хронологія місії" if uk else "Mission timeline"
+    sources = "Дані й джерела" if uk else "Data and sources"
+    events = "".join(
+        f'<li><strong>{e(event["date"])}</strong> {e(event[lang])}'
+        f'{f" ({planned})" if event.get("planned") else ""}</li>'
+        for event in mission["timeline"]
+    )
+    references = [mission["source"], mission["position"], mission["video"]]
+    if archive := mission.get("archive"):
+        references.append(archive)
+    references.extend(mission.get("links", []))
+    links = "".join(f'<li><a href="{e(ref["url"])}">{e(ref[lang])}</a></li>' for ref in references)
+    return (
+        f'<div id="root"><main class="wrap"><h1>{e(mission["name"])}</h1>'
+        f'<p>{e(mission["overview"][lang])}</p>'
+        f'<p><a href="{e(mission["overview"]["url"])}">{e(mission["source"][lang])}</a></p>'
+        f'<h2>{history}</h2><ol>{events}</ol>'
+        f'<h2>{sources}</h2><ul>{links}</ul></main></div>'
+    )
 
 
 def render_html(index_html: str, name: str, lang: str, extra_jsonld: str = "",
@@ -479,6 +523,8 @@ def render_html(index_html: str, name: str, lang: str, extra_jsonld: str = "",
         # graceful fallback so crawlers still get per-route meta.
         out = index_html.replace("</head>", head + "\n  </head>", 1)
     out = _HTML_LANG_RE.sub(f'<html lang="{lang}">', out, count=1)
+    if name in _MISSION_RESEARCH:
+        out = _EMPTY_REACT_ROOT.sub(lambda _: _mission_index_content(name, lang), out, count=1)
     return out
 
 

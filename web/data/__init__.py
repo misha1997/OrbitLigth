@@ -41,6 +41,7 @@ from .mast import get_mast_lightcurve, get_mast_hubble_jwst, get_mast_hst_recent
 from .hubble import get_hubble_decay
 from .history import get_history_today
 from .missions import get_mission_previews_api
+from .soho import get_soho_live
 
 __all__ = [
     "get_satellite_launch",
@@ -70,4 +71,5 @@ __all__ = [
     "get_hubble_decay",
     "get_history_today",
     "get_mission_previews_api",
+    "get_soho_live",
 ]

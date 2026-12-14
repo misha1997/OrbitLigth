@@ -17,11 +17,21 @@ import requests
 logger = logging.getLogger(__name__)
 URL = "https://ssd.jpl.nasa.gov/api/horizons.api"
 MISSIONS = {
+    "voyager1": {"target": "-31", "center": "10", "center_name": "sun", "start": "1977-09-06", "step": "30 d"},
+    "voyager2": {"target": "-32", "center": "10", "center_name": "sun", "start": "1977-08-21", "step": "30 d"},
     "newhorizons": {"target": "-98", "center": "10", "center_name": "sun", "start": "2006-01-20", "step": "30 d"},
+    "parker": {"target": "-96", "center": "10", "center_name": "sun", "days": 264, "step": "6 h"},
     "juno": {"target": "-61", "center": "599", "center_name": "jupiter", "days": 45, "step": "1 h"},
     "chandra": {"target": "-151", "center": "399", "center_name": "earth", "days": 4, "step": "30 m"},
     "tess": {"target": "-95", "center": "399", "center_name": "earth", "days": 28, "step": "2 h"},
     "europaclipper": {"target": "-159", "center": "10", "center_name": "sun", "start": "2024-10-15", "step": "2 d"},
+    "soho": {"target": "-21", "center": "399", "center_name": "earth", "days": 30, "step": "12 h"},
+    "hayabusa2": {"target": "-37", "center": "10", "center_name": "sun", "days": 14, "step": "6 h"},
+    "bepicolombo": {"target": "-121", "center": "199", "center_name": "mercury", "days": 7, "step": "2 h"},
+    "jwst": {"target": "-170", "center": "399", "center_name": "earth", "days": 200, "step": "6 h"},
+    "euclid": {"target": "-680", "center": "399", "center_name": "earth", "days": 200, "step": "6 h"},
+    "roman": {"target": "-211", "center": "399", "center_name": "earth", "start": "2026-08-31", "step": "4 h"},
+    "lro": {"target": "-85", "center": "301", "center_name": "moon", "days": 1, "step": "3 m"},
 }
 _cache: dict[str, tuple[float, dict]] = {}
 _last_good: dict[str, dict] = {}

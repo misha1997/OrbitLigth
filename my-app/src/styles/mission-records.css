@@ -1,0 +1,33 @@
+.mission-record-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.mission-record-filters button { padding: 7px 14px; border: 1px solid var(--border); border-radius: 8px; background: #ffffff0d; color: var(--text); font: 500 12px var(--font-mono); cursor: pointer; }
+.mission-record-filters button[aria-pressed=true] { background: var(--mission-accent); border-color: var(--mission-accent); color: var(--mission-button-text, #060714); font-weight: 700; }
+.mission-record-timeline { display: grid; gap: 28px; border-inline-start: 2px solid color-mix(in srgb, var(--mission-accent) 28%, transparent); list-style: none; padding: 0 0 0 26px; margin: 0; }
+.mission-record-card { --record-accent: var(--mission-accent); position: relative; min-width: 0; padding: 20px 24px; border-radius: 14px; background: rgba(10, 12, 26, .75); border: 1px solid color-mix(in srgb, var(--mission-accent) 22%, transparent); }
+.mission-record-timeline .mission-record-card::before { content: ""; position: absolute; inset: 23px auto auto -34px; width: 14px; height: 14px; border: 3px solid var(--bg); border-radius: 50%; box-sizing: border-box; background: var(--record-accent); box-shadow: 0 0 12px var(--record-accent); }
+.mission-record-card header, .mission-record-card footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; font: 11px var(--font-mono); }
+.mission-record-card header { color: var(--teal); margin-bottom: 10px; }
+.mission-record-card time, .mission-record-date { color: var(--text-dim); margin-inline-start: auto; }
+.mission-page .mission-section > .wrap .mission-timeline-embedded > .psp-wrap,
+.mission-page .mission-section > .psp-wrap .mission-timeline-embedded > .psp-wrap,
+.mission-page .mission-research-details .mission-timeline-embedded > .psp-wrap,
+.mission-page .mission-section > :is(.wrap, .psp-wrap) .mission-bibliography-embedded > .psp-wrap { padding-inline: 0; }
+.mission-record-tag { padding: 3px 8px; border: 1px solid color-mix(in srgb, var(--record-accent) 30%, transparent); border-radius: 4px; background: color-mix(in srgb, var(--record-accent) 14%, transparent); color: var(--record-accent); font-weight: 700; }
+.mission-record-card h3 { font: 700 16px/1.4 var(--font-display); margin: 0 0 8px; color: var(--text); }
+.mission-record-card p { margin: 0; color: var(--text-dim); font: 13px/1.65 var(--font-body); }
+.mission-record-card dl { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
+.mission-record-card dl > div { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: #ffffff08; font: 11px var(--font-mono); }
+.mission-record-card dt { color: var(--text-dim); }
+.mission-record-card dd { margin: 0; color: var(--text); font-weight: 700; }
+.mission-record-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.mission-record-grid .mission-record-card { display: flex; flex-direction: column; align-items: flex-start; }
+.mission-page .mission-record-grid .psp-source-card { margin: 0; background: rgba(10, 12, 26, .75); border: 1px solid color-mix(in srgb, var(--mission-accent) 22%, transparent); border-radius: 14px; box-shadow: none; }
+.mission-record-card p.mission-record-meta { font: 11.5px/1.6 var(--font-mono); color: var(--mission-accent); margin-bottom: 8px; }
+.mission-record-card footer { width: 100%; margin-top: auto; padding-top: 12px; color: var(--text-dim); }
+.mission-record-card footer a { color: var(--mission-accent); margin-inline-start: auto; text-decoration: none; }
+.mission-page .mission-record-card .psp-source-doi { margin: 0 0 0 auto; color: var(--mission-accent); overflow-wrap: anywhere; }
+.mission-record-footer { margin-top: 24px; }
+@media (max-width: 600px) {
+  .mission-record-timeline { padding-inline-start: 18px; gap: 18px; }
+  .mission-record-card { padding: 16px; }
+  .mission-record-timeline .mission-record-card::before { inset-inline-start: -26px; }
+}

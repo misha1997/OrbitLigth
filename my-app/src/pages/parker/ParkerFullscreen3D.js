@@ -1,5 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import MissionDialog from "../../components/missions/MissionDialog";
 import { useTranslation } from "react-i18next";
 import { Canvas, useThree } from "@react-three/fiber";
 import { useGLTF, OrbitControls, Stars, Html } from "@react-three/drei";
@@ -303,35 +303,20 @@ export default function ParkerFullscreen3D({ onClose, initialInstrument = "tps" 
 
   const selectedInst = INSTRUMENTS_3D.find((i) => i.key === selectedInstKey);
 
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prevOverflow;
-    };
-  }, []);
-
   const handleSelect = (key) => {
     setSelectedInstKey(key);
   };
 
-  return createPortal(
-    <div
-      className="iss3d-wrap"
-      role="dialog"
-      aria-modal="true"
+  return (
+    <MissionDialog
+      className="iss3d-wrap mission-model-fullscreen"
+      onClose={onClose}
       aria-label={isUk ? "Parker Solar Probe 3D" : "Parker Solar Probe 3D Explorer"}
     >
       <div className="iss3d-canvas-wrap">
         <Canvas
+          frameloop="demand"
+          dpr={[1, 1.5]}
           key={resetTick}
           camera={{ fov: 42, position: [2.4, 1.4, 2.4] }}
           onPointerMissed={() => setSelectedInstKey(null)}
@@ -553,8 +538,7 @@ export default function ParkerFullscreen3D({ onClose, initialInstrument = "tps" 
           ))}
         </div>
       </div>
-    </div>,
-    document.body
+    </MissionDialog>
   );
 }
 

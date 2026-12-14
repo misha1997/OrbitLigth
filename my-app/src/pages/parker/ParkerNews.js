@@ -174,7 +174,7 @@ export default function ParkerNews() {
               {isUk ? "Свіжі публікації у стрічці NEOwatch" : "Recent Headlines on NEOwatch"}
             </h3>
           </div>
-          <div className="news-list view-cards" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 18 }}>
+          <div className="news-list view-cards mission-grid" style={{ display: "grid", "--mission-columns": "repeat(auto-fit, minmax(300px, 1fr))", gap: 18 }}>
             {liveNews.items.map((item) => (
               <NewsCard key={item.id || item.url} item={item} />
             ))}
@@ -183,7 +183,7 @@ export default function ParkerNews() {
       )}
 
       {/* Curated Mission Breakthrough Dispatches */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(320px, 1fr))", gap: 20 }}>
+      <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(auto-fill, minmax(320px, 1fr))", gap: 20 }}>
         {filteredDispatches.map((dispatch) => (
           <article
             key={dispatch.id}
@@ -217,7 +217,7 @@ export default function ParkerNews() {
 
             <div>
               {/* Telemetry readout cluster for this dispatch */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, padding: "10px", background: "rgba(0,0,0,0.35)", borderRadius: 8, marginBottom: 14 }}>
+              <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(3, 1fr)", gap: 6, padding: "10px", background: "rgba(0,0,0,0.35)", borderRadius: 8, marginBottom: 14 }}>
                 {dispatch.stats.map((s) => (
                   <div key={s.label}>
                     <span style={{ fontSize: 9, fontFamily: "var(--font-mono)", color: "var(--text-dim)", display: "block" }}>{s.label}</span>

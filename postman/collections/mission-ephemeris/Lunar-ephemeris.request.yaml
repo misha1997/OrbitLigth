@@ -1,0 +1,35 @@
+$kind: http-request
+name: Lunar Reconnaissance Orbiter ephemeris
+order: 1000
+method: GET
+url: '{{baseUrl}}/api/missions/lro/ephemeris'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      const payload = pm.response.json();
+      pm.test("A supported mission returns status 200", () => pm.response.to.have.status(200));
+      pm.test("Availability and provider are explicit", () => {
+        pm.expect(payload.mission).to.eql("lro");
+        pm.expect(payload.source).to.eql("NASA JPL Horizons");
+        pm.expect(payload.available).to.be.a("boolean");
+        pm.expect(payload.stale).to.be.a("boolean");
+      });
+      pm.test("Available vectors are ordered and Moon-centred, or are omitted on failure", () => {
+        if (!payload.available) {
+          pm.expect(payload.stale).to.eql(false);
+          pm.expect(payload).not.to.have.property("trajectory");
+          return;
+        }
+        pm.expect(payload.center).to.eql("moon");
+        pm.expect(payload.time_scale).to.eql("UTC");
+        pm.expect(payload.frame).to.eql("ICRF ecliptic J2000");
+        pm.expect(payload.trajectory.length).to.be.greaterThan(1);
+        pm.expect(payload.as_of).to.eql(payload.trajectory[payload.trajectory.length - 1].time);
+        payload.trajectory.forEach((point, index) => {
+          pm.expect(point.position.length).to.eql(3);
+          pm.expect(point.velocity.length).to.eql(3);
+          pm.expect(point.position.concat(point.velocity).every(Number.isFinite)).to.eql(true);
+          if (index) pm.expect(point.time).to.be.greaterThan(payload.trajectory[index - 1].time);
+        });
+      });

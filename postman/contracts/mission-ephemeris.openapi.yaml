@@ -1,0 +1,66 @@
+openapi: 3.1.0
+info:
+  title: NEOwatch mission ephemeris
+  version: 1.0.0
+paths:
+  /api/missions/{mission}/ephemeris:
+    get:
+      summary: Read the latest published geometry and sampled spacecraft path from NASA JPL Horizons
+      parameters:
+        - name: mission
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [bepicolombo, chandra, euclid, europaclipper, hayabusa2, juno, jwst, lro, newhorizons, parker, roman, soho, tess, voyager1, voyager2]
+      responses:
+        "200":
+          description: Available geometry, a stale cached observation, or an unavailable provider result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ephemeris"
+        "404":
+          description: Unknown mission or no Horizons integration for this mission
+components:
+  schemas:
+    Vector:
+      type: array
+      items:
+        type: number
+      minItems: 3
+      maxItems: 3
+    Ephemeris:
+      type: object
+      required: [available, stale, mission, source]
+      properties:
+        available: {type: boolean}
+        stale: {type: boolean}
+        mission: {type: string}
+        source: {const: NASA JPL Horizons}
+        source_url: {type: string, format: uri}
+        center: {enum: [earth, moon, sun, mercury, jupiter]}
+        frame: {const: ICRF ecliptic J2000}
+        time_scale: {const: UTC}
+        updated_at: {type: string, format: date-time}
+        as_of: {type: integer, description: Epoch of the latest state in Unix seconds UTC}
+        distance_center_km: {type: number}
+        speed_center_kms: {type: number}
+        distance_earth_km: {type: [number, 'null']}
+        light_time_seconds: {type: [number, 'null']}
+        trajectory:
+          type: array
+          minItems: 2
+          description: State vectors in chronological order. Distances in km and velocities in km/s.
+          items:
+            type: object
+            required: [time, position, velocity]
+            properties:
+              time: {type: integer, description: Unix seconds UTC}
+              position: {$ref: "#/components/schemas/Vector"}
+              velocity: {$ref: "#/components/schemas/Vector"}
+      if:
+        properties:
+          available: {const: true}
+      then:
+        required: [source_url, center, frame, time_scale, updated_at, as_of, distance_center_km, speed_center_kms, distance_earth_km, light_time_seconds, trajectory]

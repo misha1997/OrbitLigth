@@ -6,7 +6,7 @@
     "intro": "An ancient lake. A vanished river. Rocks that may preserve a world we have never known. In Jezero Crater, a six-wheeled laboratory investigates Mars’ past and collects samples for possible study on Earth.",
     "heroAlt": "NASA’s Perseverance rover on the surface of Mars",
     "heroCaption": "Perseverance · NASA / JPL-Caltech",
-    "status": { "title": "On the surface of Mars", "body": "Landed on 18 February 2021. This page explores the mission’s science and landmark sites; the map is an illustration, not the rover’s current position." },
+    "status": { "title": "Operations update · 19 November 2026", "body": "NASA reported a pause in science operations while engineers investigate both UHF radios. Perseverance maintained direct radio contact with Earth over its lower-data-rate X-band link.", "source": "https://science.nasa.gov/blogs/mars/2026/11/19/nasas-perseverance-odyssey-teams-investigate-technical-issues/" },
     "stats": [
       { "label": "Launch", "value": "30 Jul 2020", "note": "Atlas V 541 · Cape Canaveral" },
       { "label": "Touchdown", "value": "18 Feb 2021", "note": "Jezero Crater · Mars" },

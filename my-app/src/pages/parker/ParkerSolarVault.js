@@ -149,7 +149,7 @@ export default function ParkerSolarVault() {
   const solarImageSrc = "/parker/images/parker_corona_hd.jpg";
 
   return (
-    <div className="psp-wrap" id="science">
+    <div className="psp-wrap">
       {/* Header */}
       <div className="psp-section-head">
         <div className="psp-badge psp-badge-accent">
@@ -365,7 +365,7 @@ export default function ParkerSolarVault() {
             {currentHotspotData.desc}
           </p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, borderTop: "1px solid var(--border)", paddingTop: 10 }}>
+          <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(3, 1fr)", gap: 10, borderTop: "1px solid var(--border)", paddingTop: 10 }}>
             <div>
               <div style={{ fontSize: 9, fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}>
                 {isUk ? "ТЕМП. ЛОБОВА" : "SUNWARD TEMP"}

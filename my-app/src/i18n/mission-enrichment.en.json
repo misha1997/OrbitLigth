@@ -181,10 +181,15 @@
         "answer": "Juno uses three large solar-array wings and careful power management. The arrays compensate for sunlight that is much weaker than at Earth."
       },
       {
-        "question": "Why does the displayed path not always look like a closed ellipse?",
-        "answer": "The diagram connects the recent states returned by Horizons. Its time window may cover only part of an orbit, and perturbations or manoeuvres can change the path. It is not a fixed, idealised ellipse."
+        "question": "Why does Juno pass so close to the cloud tops?",
+        "answer": "Near perijove, Juno records finer detail in Jupiter’s clouds, magnetic field and gravity. Measurements along the rest of the orbit give context for those close observations."
       }
-    ]
+    ],
+    "communication": {
+      "title": "When the radio link measures gravity",
+      "body": "NASA’s Deep Space Network receives Juno’s data and tracks its radio signal. Doppler shifts during close passes reveal tiny changes in speed, helping scientists infer how mass is distributed inside Jupiter.",
+      "source": "https://science.nasa.gov/mission/juno/"
+    }
   },
   "chandra": {
     "scienceIntro": "X-rays reveal hot matter and energetic processes that visible-light images alone cannot explain.",
@@ -224,6 +229,11 @@
         "question": "How do mirrors focus X-rays?",
         "answer": "X-rays reflect efficiently only at shallow grazing angles. Chandra uses nested pairs of precisely shaped mirrors to redirect them gently toward its detectors."
       }
-    ]
+    ],
+    "communication": {
+      "title": "From spacecraft to the public archive",
+      "body": "Chandra stores measurements onboard and sends them through NASA’s Deep Space Network. The Chandra X-ray Center processes the observations for scientists and the public archive.",
+      "source": "https://chandra.harvard.edu/about/spacecraft.html"
+    }
   }
 }

@@ -1,0 +1,488 @@
+{
+  "/lro/images/preview.jpg": {
+    "thumbnail": "/lro/images/preview.thumb.webp",
+    "display": "/lro/images/preview.display.webp",
+    "thumbnailWidth": 540,
+    "displayWidth": 1041,
+    "width": 1041,
+    "height": 1041
+  },
+  "/lro/images/earthrise.jpg": {
+    "thumbnail": "/lro/images/earthrise.thumb.webp",
+    "display": "/lro/images/earthrise.display.webp",
+    "thumbnailWidth": 540,
+    "displayWidth": 1100,
+    "width": 1100,
+    "height": 1100
+  },
+  "/change4/images/preview.jpg": {
+    "thumbnail": "/change4/images/preview.thumb.webp",
+    "display": "/change4/images/preview.display.webp",
+    "thumbnailWidth": 540,
+    "displayWidth": 1024,
+    "width": 1024,
+    "height": 1024
+  },
+  "/change4/images/landing.jpg": {
+    "thumbnail": "/change4/images/landing.thumb.webp",
+    "display": "/change4/images/landing.display.webp",
+    "thumbnailWidth": 540,
+    "displayWidth": 1024,
+    "width": 1024,
+    "height": 1024
+  },
+  "/juno/c1.jpg": {
+    "thumbnail": "/juno/c1.thumb.webp",
+    "display": "/juno/c1.display.webp",
+    "width": 1440,
+    "height": 1080
+  },
+  "/juno/c2.jpg": {
+    "thumbnail": "/juno/c2.thumb.webp",
+    "display": "/juno/c2.display.webp",
+    "width": 2064,
+    "height": 1548
+  },
+  "/juno/c3.jpg": {
+    "thumbnail": "/juno/c3.thumb.webp",
+    "display": "/juno/c3.display.webp",
+    "width": 1620,
+    "height": 1215
+  },
+  "/juno/c4.jpg": {
+    "thumbnail": "/juno/c4.thumb.webp",
+    "display": "/juno/c4.display.webp",
+    "width": 1496,
+    "height": 1122
+  },
+  "/juno/images/clouds.jpg": {
+    "thumbnail": "/juno/images/clouds.thumb.webp",
+    "display": "/juno/images/clouds.display.webp",
+    "width": 640,
+    "height": 474
+  },
+  "/juno/images/io.jpg": {
+    "thumbnail": "/juno/images/io.thumb.webp",
+    "display": "/juno/images/io.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/juno/images/juno_probe.jpg": {
+    "thumbnail": "/juno/images/juno_probe.thumb.webp",
+    "display": "/juno/images/juno_probe.display.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "/juno/images/preview.jpg": {
+    "thumbnail": "/juno/images/preview.thumb.webp",
+    "display": "/juno/images/preview.display.webp",
+    "width": 1200,
+    "height": 504
+  },
+  "/juno/images/red_spot.jpg": {
+    "thumbnail": "/juno/images/red_spot.thumb.webp",
+    "display": "/juno/images/red_spot.display.webp",
+    "width": 1280,
+    "height": 1137
+  },
+  "/juno/images/spacecraft.jpg": {
+    "thumbnail": "/juno/images/spacecraft.thumb.webp",
+    "display": "/juno/images/spacecraft.display.webp",
+    "width": 1280,
+    "height": 1066
+  },
+  "/chandra/images/bullet_cluster.jpg": {
+    "thumbnail": "/chandra/images/bullet_cluster.thumb.webp",
+    "display": "/chandra/images/bullet_cluster.display.webp",
+    "width": 720,
+    "height": 520
+  },
+  "/chandra/images/cassiopeia.jpg": {
+    "thumbnail": "/chandra/images/cassiopeia.thumb.webp",
+    "display": "/chandra/images/cassiopeia.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/chandra/images/chandra_probe.jpg": {
+    "thumbnail": "/chandra/images/chandra_probe.thumb.webp",
+    "display": "/chandra/images/chandra_probe.display.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "/chandra/images/crab.jpg": {
+    "thumbnail": "/chandra/images/crab.thumb.webp",
+    "display": "/chandra/images/crab.display.webp",
+    "width": 1214,
+    "height": 1280
+  },
+  "/chandra/images/preview.jpg": {
+    "thumbnail": "/chandra/images/preview.thumb.webp",
+    "display": "/chandra/images/preview.display.webp",
+    "width": 1195,
+    "height": 1200
+  },
+  "/chandra/images/spacecraft.jpg": {
+    "thumbnail": "/chandra/images/spacecraft.thumb.webp",
+    "display": "/chandra/images/spacecraft.display.webp",
+    "width": 1280,
+    "height": 1024
+  },
+  "/tess/images/first_light.jpg": {
+    "thumbnail": "/tess/images/first_light.thumb.webp",
+    "display": "/tess/images/first_light.display.webp",
+    "width": 1280,
+    "height": 1264
+  },
+  "/tess/images/preview.jpg": {
+    "thumbnail": "/tess/images/preview.thumb.webp",
+    "display": "/tess/images/preview.display.webp",
+    "width": 1200,
+    "height": 800
+  },
+  "/tess/images/tess_probe.jpg": {
+    "thumbnail": "/tess/images/tess_probe.thumb.webp",
+    "display": "/tess/images/tess_probe.display.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "/tess/images/toi1338.jpg": {
+    "thumbnail": "/tess/images/toi1338.thumb.webp",
+    "display": "/tess/images/toi1338.display.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/tess/images/toi700.jpg": {
+    "thumbnail": "/tess/images/toi700.thumb.webp",
+    "display": "/tess/images/toi700.display.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/messenger/images/caloris.jpg": {
+    "thumbnail": "/messenger/images/caloris.thumb.webp",
+    "display": "/messenger/images/caloris.display.webp",
+    "width": 1280,
+    "height": 864
+  },
+  "/messenger/images/hollows.jpg": {
+    "thumbnail": "/messenger/images/hollows.thumb.webp",
+    "display": "/messenger/images/hollows.display.webp",
+    "width": 1279,
+    "height": 1188
+  },
+  "/messenger/images/ice.jpg": {
+    "thumbnail": "/messenger/images/ice.thumb.webp",
+    "display": "/messenger/images/ice.display.webp",
+    "width": 593,
+    "height": 1280
+  },
+  "/messenger/images/mercury.jpg": {
+    "thumbnail": "/messenger/images/mercury.thumb.webp",
+    "display": "/messenger/images/mercury.display.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/messenger/images/north_pole_radar.jpg": {
+    "thumbnail": "/messenger/images/north_pole_radar.thumb.webp",
+    "display": "/messenger/images/north_pole_radar.display.webp",
+    "width": 1536,
+    "height": 836
+  },
+  "/messenger/images/pantheon.jpg": {
+    "thumbnail": "/messenger/images/pantheon.thumb.webp",
+    "display": "/messenger/images/pantheon.display.webp",
+    "width": 1280,
+    "height": 864
+  },
+  "/messenger/images/preview.jpg": {
+    "thumbnail": "/messenger/images/preview.thumb.webp",
+    "display": "/messenger/images/preview.display.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "/magellan/images/baltis.jpg": {
+    "thumbnail": "/magellan/images/baltis.thumb.webp",
+    "display": "/magellan/images/baltis.display.webp",
+    "width": 1280,
+    "height": 1024
+  },
+  "/magellan/images/golubkina.jpg": {
+    "thumbnail": "/magellan/images/golubkina.thumb.webp",
+    "display": "/magellan/images/golubkina.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/magellan/images/maat.jpg": {
+    "thumbnail": "/magellan/images/maat.thumb.webp",
+    "display": "/magellan/images/maat.display.webp",
+    "width": 1280,
+    "height": 960
+  },
+  "/magellan/images/pancake.jpg": {
+    "thumbnail": "/magellan/images/pancake.thumb.webp",
+    "display": "/magellan/images/pancake.display.webp",
+    "width": 1280,
+    "height": 818
+  },
+  "/magellan/images/preview.jpg": {
+    "thumbnail": "/magellan/images/preview.thumb.webp",
+    "display": "/magellan/images/preview.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/magellan/images/venus.jpg": {
+    "thumbnail": "/magellan/images/venus.thumb.webp",
+    "display": "/magellan/images/venus.display.webp",
+    "width": 1250,
+    "height": 1000
+  },
+  "/bepicolombo/images/mercury.jpg": {
+    "thumbnail": "/bepicolombo/images/mercury.thumb.webp",
+    "display": "/bepicolombo/images/mercury.display.webp",
+    "width": 800,
+    "height": 600
+  },
+  "/bepicolombo/images/preview.jpg": {
+    "thumbnail": "/bepicolombo/images/preview.thumb.webp",
+    "display": "/bepicolombo/images/preview.display.webp",
+    "width": 2000,
+    "height": 1420
+  },
+  "/bepicolombo/images/stack.jpg": {
+    "thumbnail": "/bepicolombo/images/stack.thumb.webp",
+    "display": "/bepicolombo/images/stack.display.webp",
+    "width": 1750,
+    "height": 1750
+  },
+  "/bepicolombo/images/venus.jpg": {
+    "thumbnail": "/bepicolombo/images/venus.thumb.webp",
+    "display": "/bepicolombo/images/venus.display.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "/hayabusa2/images/preview.jpg": {
+    "thumbnail": "/hayabusa2/images/preview.thumb.webp",
+    "display": "/hayabusa2/images/preview.display.webp",
+    "width": 3840,
+    "height": 2160
+  },
+  "/hayabusa2/images/ryugu.jpg": {
+    "thumbnail": "/hayabusa2/images/ryugu.thumb.webp",
+    "display": "/hayabusa2/images/ryugu.display.webp",
+    "width": 3648,
+    "height": 2736
+  },
+  "/hayabusa2/images/ryugu_onc.jpg": {
+    "thumbnail": "/hayabusa2/images/ryugu_onc.thumb.webp",
+    "display": "/hayabusa2/images/ryugu_onc.display.webp",
+    "width": 670,
+    "height": 306
+  },
+  "/hayabusa2/images/sample.jpg": {
+    "thumbnail": "/hayabusa2/images/sample.thumb.webp",
+    "display": "/hayabusa2/images/sample.display.webp",
+    "width": 1280,
+    "height": 1253
+  },
+  "/hayabusa2/images/sample_nasa.jpg": {
+    "thumbnail": "/hayabusa2/images/sample_nasa.thumb.webp",
+    "display": "/hayabusa2/images/sample_nasa.display.webp",
+    "width": 736,
+    "height": 510
+  },
+  "/hayabusa2/images/touchdown.jpg": {
+    "thumbnail": "/hayabusa2/images/touchdown.thumb.webp",
+    "display": "/hayabusa2/images/touchdown.display.webp",
+    "width": 4607,
+    "height": 3455
+  },
+  "/swift/images/afterglow.jpg": {
+    "thumbnail": "/swift/images/afterglow.thumb.webp",
+    "display": "/swift/images/afterglow.display.webp",
+    "width": 1082,
+    "height": 542
+  },
+  "/swift/images/bat.jpg": {
+    "thumbnail": "/swift/images/bat.thumb.webp",
+    "display": "/swift/images/bat.display.webp",
+    "width": 1280,
+    "height": 879
+  },
+  "/swift/images/grb.jpg": {
+    "thumbnail": "/swift/images/grb.thumb.webp",
+    "display": "/swift/images/grb.display.webp",
+    "width": 985,
+    "height": 981
+  },
+  "/swift/images/preview.jpg": {
+    "thumbnail": "/swift/images/preview.thumb.webp",
+    "display": "/swift/images/preview.display.webp",
+    "width": 1280,
+    "height": 914
+  },
+  "/euclid/images/cosmicweb.jpg": {
+    "thumbnail": "/euclid/images/cosmicweb.thumb.webp",
+    "display": "/euclid/images/cosmicweb.display.webp",
+    "width": 1080,
+    "height": 1080
+  },
+  "/euclid/images/horsehead.jpg": {
+    "thumbnail": "/euclid/images/horsehead.thumb.webp",
+    "display": "/euclid/images/horsehead.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/euclid/images/mosaic.jpg": {
+    "thumbnail": "/euclid/images/mosaic.thumb.webp",
+    "display": "/euclid/images/mosaic.display.webp",
+    "width": 1280,
+    "height": 404
+  },
+  "/euclid/images/perseus.jpg": {
+    "thumbnail": "/euclid/images/perseus.thumb.webp",
+    "display": "/euclid/images/perseus.display.webp",
+    "width": 1800,
+    "height": 1800
+  },
+  "/euclid/images/perseus_esa.jpg": {
+    "thumbnail": "/euclid/images/perseus_esa.thumb.webp",
+    "display": "/euclid/images/perseus_esa.display.webp",
+    "width": 1800,
+    "height": 1800
+  },
+  "/euclid/images/preview.jpg": {
+    "thumbnail": "/euclid/images/preview.thumb.webp",
+    "display": "/euclid/images/preview.display.webp",
+    "width": 3840,
+    "height": 2160
+  },
+  "/fermi/images/all_sky_gamma.jpg": {
+    "thumbnail": "/fermi/images/all_sky_gamma.thumb.webp",
+    "display": "/fermi/images/all_sky_gamma.display.webp",
+    "width": 1920,
+    "height": 1145
+  },
+  "/fermi/images/crab_pulsar_flare.jpg": {
+    "thumbnail": "/fermi/images/crab_pulsar_flare.thumb.webp",
+    "display": "/fermi/images/crab_pulsar_flare.display.webp",
+    "width": 1920,
+    "height": 1470
+  },
+  "/fermi/images/fermi_bubbles.jpg": {
+    "thumbnail": "/fermi/images/fermi_bubbles.thumb.webp",
+    "display": "/fermi/images/fermi_bubbles.display.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "/fermi/images/gw170817_grb.jpg": {
+    "thumbnail": "/fermi/images/gw170817_grb.thumb.webp",
+    "display": "/fermi/images/gw170817_grb.display.webp",
+    "width": 2048,
+    "height": 718
+  },
+  "/fermi/images/preview.jpg": {
+    "thumbnail": "/fermi/images/preview.thumb.webp",
+    "display": "/fermi/images/preview.display.webp",
+    "width": 1920,
+    "height": 1244
+  },
+  "/fermi/images/preview.png": {
+    "thumbnail": "/fermi/images/preview.thumb.webp",
+    "display": "/fermi/images/preview.display.webp",
+    "width": 1920,
+    "height": 1244
+  },
+  "/fermi/images/spacecraft_render.jpg": {
+    "thumbnail": "/fermi/images/spacecraft_render.thumb.webp",
+    "display": "/fermi/images/spacecraft_render.display.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/soho/images/blasting_cme.jpg": {
+    "thumbnail": "/soho/images/blasting_cme.thumb.webp",
+    "display": "/soho/images/blasting_cme.display.webp",
+    "width": 1920,
+    "height": 1700
+  },
+  "/soho/images/cme_halo.jpg": {
+    "thumbnail": "/soho/images/cme_halo.thumb.webp",
+    "display": "/soho/images/cme_halo.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/soho/images/eit_flare.jpg": {
+    "thumbnail": "/soho/images/eit_flare.thumb.webp",
+    "display": "/soho/images/eit_flare.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/soho/images/preview.jpg": {
+    "thumbnail": "/soho/images/preview.thumb.webp",
+    "display": "/soho/images/preview.display.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/soho/images/preview.png": {
+    "thumbnail": "/soho/images/preview.thumb.webp",
+    "display": "/soho/images/preview.display.webp",
+    "width": 1920,
+    "height": 1080
+  },
+  "/parker/images/parker_probe.jpg": {
+    "thumbnail": "/parker/images/parker_probe.thumb.webp",
+    "display": "/parker/images/parker_probe.display.webp",
+    "width": 1024,
+    "height": 1024
+  },
+  "/parker/images/parker_corona_hd.jpg": {
+    "thumbnail": "/parker/images/parker_corona_hd.thumb.webp",
+    "display": "/parker/images/parker_corona_hd.display.webp",
+    "width": 2800,
+    "height": 2800
+  },
+  "/parker/images/launch.jpg": {
+    "thumbnail": "/parker/images/launch.thumb.webp",
+    "display": "/parker/images/launch.display.webp",
+    "width": 1280,
+    "height": 825
+  },
+  "/parker/images/encapsulation.jpg": {
+    "thumbnail": "/parker/images/encapsulation.thumb.webp",
+    "display": "/parker/images/encapsulation.display.webp",
+    "width": 853,
+    "height": 1280
+  },
+  "/parker/images/shield_installation.jpg": {
+    "thumbnail": "/parker/images/shield_installation.thumb.webp",
+    "display": "/parker/images/shield_installation.display.webp",
+    "width": 1041,
+    "height": 1188
+  },
+  "/euclid/images/deepfield.jpg": {
+    "thumbnail": "/euclid/images/deepfield.thumb.webp",
+    "display": "/euclid/images/deepfield.display.webp",
+    "width": 1280,
+    "height": 1280
+  },
+  "/euclid/images/step_stare.jpg": {
+    "thumbnail": "/euclid/images/step_stare.thumb.webp",
+    "display": "/euclid/images/step_stare.display.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "/swift/images/orbit.jpg": {
+    "thumbnail": "/swift/images/orbit.thumb.webp",
+    "display": "/swift/images/orbit.display.webp",
+    "width": 2100,
+    "height": 1500
+  },
+  "/swift/images/tde.jpg": {
+    "thumbnail": "/swift/images/tde.thumb.webp",
+    "display": "/swift/images/tde.display.webp",
+    "width": 4000,
+    "height": 2250
+  },
+  "/swift/images/kilonova.jpg": {
+    "display": "/swift/images/kilonova.display.webp",
+    "thumb": "/swift/images/kilonova.thumb.webp"
+  }
+}

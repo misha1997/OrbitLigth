@@ -521,10 +521,10 @@ export default function ParkerSignalsVault() {
       </div>
 
       {/* Signal Selection Cards */}
-      <div
+      <div className="mission-grid"
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          "--mission-columns": "repeat(auto-fit, minmax(260px, 1fr))",
           gap: 14,
           marginBottom: 28,
         }}
@@ -666,10 +666,10 @@ export default function ParkerSignalsVault() {
         </div>
 
         {/* Telemetry Metrics Grid */}
-        <div
+        <div className="mission-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+            "--mission-columns": "repeat(auto-fit, minmax(200px, 1fr))",
             gap: 12,
             padding: 16,
             borderRadius: 14,

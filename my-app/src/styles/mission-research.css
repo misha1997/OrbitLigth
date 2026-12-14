@@ -1,0 +1,231 @@
+.mission-research {
+  width: min(calc(100% - 32px), 1120px);
+  margin-inline: auto;
+}
+
+.mission-research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.mission-research a {
+  color: var(--teal, #65dae9);
+  text-underline-offset: 4px;
+}
+
+.mission-research {
+  margin-block: 40px;
+  padding: clamp(16px, 3vw, 30px);
+  border: 1px solid var(--border, #343a4d);
+  border-radius: 16px;
+  background: var(--surface, #101522);
+  color: var(--text, #e9eef6);
+  scroll-margin-top: 96px;
+}
+
+.mission-research h2 {
+  margin: 0 0 12px;
+  line-height: 1.2;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.mission-research p {
+  max-width: 75ch;
+  line-height: 1.6;
+}
+
+.mission-research-details {
+  margin-block: 14px;
+}
+
+.mission-research-details > summary {
+  min-height: 44px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, #343a4d);
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mission-research-links {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.mission-research-form,
+.mission-research-metrics,
+.mission-archive-results {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  align-items: end;
+}
+
+.mission-archive-body {
+  padding-block: 16px 4px;
+}
+
+.mission-research-form label,
+.mission-light-curve label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mission-research-form input,
+.mission-research-form select {
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  min-height: 44px;
+  border: 1px solid var(--border, #343a4d);
+  border-radius: 8px;
+  background: var(--surface, #101522);
+  color: inherit;
+  font: inherit;
+}
+
+.mission-research-form button {
+  min-height: 44px;
+  justify-self: start;
+}
+
+.mission-research button[aria-pressed="true"] {
+  border-color: var(--teal, #65dae9);
+  color: var(--teal, #65dae9);
+}
+
+.mission-archive-results {
+  align-items: stretch;
+  margin-top: 16px;
+}
+
+.mission-archive-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border, #343a4d);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.mission-archive-card h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mission-archive-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.mission-archive-id {
+  font: .75rem var(--font-mono, monospace);
+}
+
+.mission-research-metrics div {
+  padding: 12px;
+  border-inline-start: 2px solid var(--teal, #65dae9);
+}
+
+.mission-research-metrics dd {
+  margin: 6px 0 0;
+  font-weight: 600;
+}
+
+.mission-light-curve {
+  max-width: 780px;
+  margin: 16px 0;
+}
+
+.mission-light-curve svg {
+  display: block;
+  width: 100%;
+  color: var(--text, #e9eef6);
+}
+
+.mission-light-curve text {
+  fill: currentColor;
+  font-size: 12px;
+}
+
+.mission-curve-grid {
+  stroke: currentColor;
+  opacity: .2;
+}
+
+.mission-curve-point {
+  color: var(--teal, #65dae9);
+}
+
+.mission-curve-point line {
+  stroke: currentColor;
+  opacity: .65;
+}
+
+.mission-curve-point circle {
+  fill: currentColor;
+}
+
+.mission-track-plot { display: block; width: min(100%, 680px); margin-top: 14px; }
+.mission-track-plot text { font-size: 12px; fill: currentColor; }
+.mission-track-line { fill: none; stroke: var(--teal, #65dae9); stroke-width: 1.8; }
+.mission-track-point { fill: var(--gold, #f7ca73); }
+.mission-track-slider { display: grid; max-width: 680px; gap: 6px; margin-block: 10px; }
+
+.mission-light-curve figcaption {
+  display: grid;
+  gap: 8px;
+}
+
+.mission-research-credit,
+.mission-research-video figcaption {
+  color: var(--text-muted, #b2bed3);
+  font-size: .85rem;
+}
+
+.mission-research-video {
+  max-width: 470px;
+  margin: 24px 0 0;
+}
+
+.mission-research-video > a,
+.mission-research-video-trigger {
+  display: grid;
+  gap: 8px;
+}
+
+.mission-research-video-trigger { background: transparent; color: inherit; border: 0; padding: 0; text-align: start; cursor: pointer; }
+.mission-research-video video { width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; }
+
+.mission-research-video img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.mission-science-figure {
+  max-width: 800px;
+  margin: 16px 0 24px;
+}
+
+.mission-science-figure > img {
+  width: auto;
+  max-width: 100%;
+  max-height: 460px;
+  display: block;
+  border-radius: 8px;
+}
+
+.mission-science-closeup { max-width: 440px; }
+.mission-evidence-crop { position: relative; overflow: hidden; border-radius: 8px; }
+.mission-evidence-crop img { position: absolute; max-width: none; height: auto; }
+

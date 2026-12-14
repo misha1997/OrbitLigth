@@ -769,7 +769,7 @@ export default function NewHorizonsTrajectory() {
               }}
             >
               <span className="nh-dot" style={{ width: 6, height: 6 }} />
-              LIVE TELEMETRY COORDS
+              SIMULATED COORDINATES
             </span>
             <span
               style={{

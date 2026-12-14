@@ -3,7 +3,9 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import i18next from "../../i18n";
 import MissionDetail from "./MissionDetail";
+import Spitzer from "../../pages/Spitzer";
 import { MISSIONS } from "../../lib/missions";
+import { MISSION_DETAILS } from "../../lib/missionDetails";
 import { pathFor, nameFromPath, switchLangPath, SITE_URL } from "../../lib/seo";
 
 let mockLang = "en";
@@ -21,11 +23,11 @@ beforeEach(() => {
 
 const mount = (mission) => render(
   <MemoryRouter initialEntries={[pathFor(mission, mockLang)]}>
-    <MissionDetail mission={mission} />
+    {mission === "spitzer" ? <Spitzer /> : <MissionDetail mission={mission} />}
   </MemoryRouter>
 );
 
-test.each(["newhorizons", "juno", "chandra", "tess", "europaclipper", "perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn"].flatMap((mission) => ["uk", "en"].map((lang) => [mission, lang])))
+test.each(["newhorizons", "juno", "chandra", "tess", "europaclipper", "perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn", "messenger", "magellan", "bepicolombo", "hayabusa2", "swift", "euclid"].flatMap((mission) => ["uk", "en"].map((lang) => [mission, lang])))
 ("%s renders translated content and SEO in %s, with working catalogue routes", async (mission, lang) => {
   mockLang = lang;
   i18next.changeLanguage(lang);
@@ -35,13 +37,32 @@ test.each(["newhorizons", "juno", "chandra", "tess", "europaclipper", "persevera
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(content.name);
   expect(container).not.toHaveTextContent("missionDetail.");
   expect(container.querySelector("#quiz")).not.toBeInTheDocument();
+  if (mission === "spitzer") {
+    const navigation = container.querySelector(".mission-page-nav");
+    const targets = [...navigation.querySelectorAll('a[href^="#"]')].map(link => link.hash);
+    expect(targets).toEqual(expect.arrayContaining(["#trajectory", "#infrared", "#instruments", "#questions", "#mission-data", "#news"]));
+    targets.forEach(target => expect(container.querySelectorAll(target)).toHaveLength(1));
+    const parts = container.querySelectorAll(".mission-anatomy-marker");
+    expect(parts).toHaveLength(4);
+    fireEvent.click(parts[1]);
+    expect(parts[1]).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelectorAll("#gallery .mission-gallery-card--panorama img")).toHaveLength(1);
+    expect(container.querySelectorAll("#timeline .mission-record-card")).toHaveLength(content.timeline.length);
+    expect(container.querySelectorAll("#sources .mission-record-card")).toHaveLength(MISSION_DETAILS.spitzer.sources.length);
+    expect(container.querySelector("#questions .mission-faq-card")).toBeInTheDocument();
+    const instrument = within(container.querySelector("#instruments")).getByRole("button", { name: "IRS" });
+    fireEvent.click(instrument);
+    expect(instrument).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector("#instruments article h3")).toHaveTextContent("IRS");
+  }
   for (const link of container.querySelectorAll(".mission-section-nav a")) {
     expect(container.querySelector(link.getAttribute("href"))).toBeInTheDocument();
   }
-  expect(screen.getAllByRole("button", { name: new RegExp(i18next.t("missionDetail.ui.enlarge")) })).toHaveLength(3);
-  expect(container.querySelectorAll("#timeline li")).toHaveLength(4);
-  expect(container.querySelectorAll("#instruments article")).toHaveLength(4);
-  const backLinks = screen.getAllByRole("link", { name: new RegExp(i18next.t("missionDetail.ui.back")) });
+  if (mission === "spitzer") expect(within(container.querySelector("#gallery")).getAllByRole("button")).toHaveLength(MISSION_DETAILS[mission].gallery.length);
+  else expect(screen.getAllByRole("button", { name: new RegExp(i18next.t("missionDetail.ui.enlarge")) })).toHaveLength(MISSION_DETAILS[mission].gallery.length);
+  expect(container.querySelectorAll("#timeline li")).toHaveLength(i18next.t(`missionDetail.${mission}.timeline`, { returnObjects: true }).length);
+  expect(container.querySelectorAll("#instruments article")).toHaveLength(mission === "spitzer" ? 1 : 4);
+  const backLinks = mission === "spitzer" ? [container.querySelector(".mission-page-nav-back")] : screen.getAllByRole("link", { name: new RegExp(i18next.t("missionDetail.ui.back")) });
   backLinks.forEach((link) => expect(link).toHaveAttribute("href", pathFor("missions", lang)));
   expect(document.title).toBe(i18next.t(`title.${mission}`));
   expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute("href", SITE_URL + pathFor(mission, lang));

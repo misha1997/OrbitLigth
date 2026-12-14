@@ -1,0 +1,261 @@
+/* Fermi Gamma-ray Space Telescope Stylesheet (NEOwatch Design System)
+ * Fonts: --font-display ('Unbounded'), --font-body ('Inter'), --font-mono ('IBM Plex Mono')
+ * Palette: High-Energy Violet (#C084FC), Electric Indigo (#8B5CF6), Cosmic Cyan (#06B6D4), Deep Space (#060714)
+ * Strict 1240px alignment standard matching Parker, SOHO & SDO
+ */
+
+:root {
+  --fermi-accent: #C084FC;
+  --fermi-accent-glow: rgba(192, 132, 252, 0.35);
+  --fermi-accent-subtle: rgba(192, 132, 252, 0.08);
+  --fermi-gamma: #8B5CF6;
+  --fermi-gamma-glow: rgba(139, 92, 246, 0.38);
+  --fermi-cyan: #06B6D4;
+  --fermi-border: rgba(192, 132, 252, 0.22);
+  --fermi-bg-panel: rgba(12, 14, 32, 0.78);
+}
+
+.fermi-page {
+  --psp-accent: #C084FC;
+  --psp-accent-glow: rgba(192, 132, 252, 0.35);
+  --psp-accent-subtle: rgba(192, 132, 252, 0.08);
+  position: relative;
+  background-color: var(--bg, #060714);
+  color: var(--text, #EDEEF5);
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+.fermi-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Glass Panels */
+.fermi-glass-panel {
+  background: var(--fermi-bg-panel);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--fermi-border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fermi-glass-panel:hover {
+  border-color: rgba(192, 132, 252, 0.45);
+  box-shadow: 0 8px 32px var(--fermi-accent-subtle);
+}
+
+/* Hero Section Customizations */
+.fermi-hero {
+  position: relative;
+  padding: 48px 0 64px 0;
+  overflow: hidden;
+}
+
+.fermi-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.fermi-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(139, 92, 246, 0.16);
+  border: 1px solid rgba(192, 132, 252, 0.32);
+  color: var(--fermi-accent);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fermi-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fermi-accent);
+}
+
+.fermi-dot.pulse {
+  box-shadow: 0 0 10px var(--fermi-accent);
+  animation: fermiPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fermiPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.fermi-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin: 0 0 18px 0;
+}
+
+.fermi-hero-sub {
+  font-size: clamp(14px, 1.8vw, 17px);
+  line-height: 1.65;
+  color: #cbd5e1;
+  max-width: 640px;
+  margin: 0 0 28px 0;
+}
+
+/* Metric Grid */
+.fermi-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.fermi-metric-card {
+  background: rgba(10, 12, 26, 0.75);
+  border: 1px solid var(--fermi-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.fermi-metric-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-dim, #94a3b8);
+  margin-bottom: 4px;
+}
+
+.fermi-metric-val {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.fermi-metric-val span {
+  font-size: 12px;
+  color: var(--text-dim, #94a3b8);
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+/* Hero Action Buttons */
+.fermi-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fermi-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #8B5CF6 0%, #6366F1 100%);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.45);
+  transition: all 0.2s ease;
+}
+
+.fermi-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.6);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.fermi-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fermi-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-color: rgba(192, 132, 252, 0.4);
+}
+
+/* FAQ Accordion Styling */
+.fermi-faq-item {
+  background: rgba(10, 12, 26, 0.7);
+  border: 1px solid rgba(192, 132, 252, 0.18);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.fermi-faq-item:hover {
+  border-color: rgba(192, 132, 252, 0.4);
+}
+
+.fermi-faq-trigger {
+  width: 100%;
+  padding: 18px 22px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  justifyContent: space-between;
+  align-items: center;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+.fermi-faq-body {
+  padding: 0 22px 18px 22px;
+  color: #94a3b8;
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .fermi-wrap {
+    padding: 0 16px;
+  }
+}
+.fermi-light-curve { min-width: 0; }
+.fermi-light-curve svg { display: block; width: 100%; max-height: 350px; color: var(--text-dim); margin: 12px 0; }
+.fermi-light-curve svg text { fill: currentColor; font-size: 12px; font-family: var(--font-mono); }
+.fermi-light-curve label { display: block; font-size: 13px; }
+.fermi-light-curve input { width: 100%; min-height: 28px; accent-color: var(--mission-accent); }
+.fermi-curve-reading strong { color: var(--mission-accent); }
+.fermi-archive-tiles { margin-top: 18px; }
+@media (max-width: 600px) {
+  .fermi-light-curve svg text { font-size: 19px; }
+}

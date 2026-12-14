@@ -1,0 +1,13 @@
+$kind: http-request
+name: Unknown ephemeris mission
+order: 2000
+method: GET
+url: '{{baseUrl}}/api/missions/unregistered/ephemeris'
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |
+      pm.test("An unregistered target is rejected", () => {
+        pm.response.to.have.status(404);
+        pm.expect(pm.response.json().detail).to.eql("Unknown mission");
+      });

@@ -1,22 +1,20 @@
-// Hubble Space Telescope page: hero with a live auto-rotating 3D preview
-// (fullscreen free-orbit viewer on click), orbit/mission stats, a real-image
-// gallery reused from the existing /api/mast/hubble-jwst endpoint (filtered
-// to HST), instrument cards, and fun facts. Mirrors Iss.js's section
-// structure and lightbox pattern (Escape/arrow-key nav + scroll lock, same
-// as Galaxy.js/RoverPhotos.js).
-import { lazy, Suspense, useEffect, useState } from "react";
+import MissionGallery from "../components/missions/MissionGallery";
+import MissionSectionHeader from "../components/missions/MissionSectionHeader";
+import "../styles/mission-design.css";
+import MissionPageNav from "../components/missions/MissionPageNav";
+import MissionFlight from "../components/missions/MissionFlight";
+import { MissionAnatomySection, MissionGuide, MissionChronology, MissionGuideSources, MissionDataLinks } from "../components/missions/MissionFieldGuide";
+import MissionNews from "../components/missions/MissionNews";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSeo } from "../hooks/useSeo";
-import "../styles/gallery.css"; // For .photo-modal
 import "../styles/telescope3d.css"; // For .tele3d-hero-* (hero 3D preview + loading placeholder)
 import SectionHead from "../components/primitives/SectionHead";
-import MissionReadingGuide from "../components/missions/MissionReadingGuide";
 import FeatureRow from "../components/primitives/FeatureRow";
 import LocalizedLink from "../components/primitives/LocalizedLink";
 import { useApi } from "../hooks/useApi";
 import { getMastHubbleJwst } from "../lib/api";
 import RecentlyObserved from "../components/hubble/RecentlyObserved";
-import HubbleOrbitDiagram from "./HubbleOrbitDiagram";
 
 // three.js/@react-three/fiber/drei are heavy — lazy-load so the base page
 // bundle stays light (same reasoning as Iss.js's IssStationHeroPreview).
@@ -52,42 +50,34 @@ const ICONIC = [
 ];
 
 export default function Hubble() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   useSeo();
   const [show3D, setShow3D] = useState(false);
-  const [modalIdx, setModalIdx] = useState(null);
 
   const { data: mastData, loading: mastLoading, error: mastError, refetch: retryPhotos } = useApi(getMastHubbleJwst);
   const photos = ((mastData || []).filter((p) => p.collection === "HST")).slice(0, 12);
 
-  useEffect(() => {
-    if (modalIdx === null) return;
-    const onKey = (e) => {
-      if (e.key === "Escape") setModalIdx(null);
-      else if (e.key === "ArrowLeft") setModalIdx((i) => (i === null ? null : (i - 1 + photos.length) % photos.length));
-      else if (e.key === "ArrowRight") setModalIdx((i) => (i === null ? null : (i + 1) % photos.length));
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [modalIdx, photos.length]);
-
-  const modal = modalIdx !== null ? photos[modalIdx] : null;
-
   return (
-    <>
-      <section className="hero">
-        <div className="wrap hero-grid">
+    <div className="active-mission mission-page" style={{ "--active-mission-accent": "#E8B94D", "--psp-accent": "#E8B94D" }}>
+      <section className="hero mission-hero" id="hero">
+        <div className="psp-wrap mission-hero-grid">
           <div style={{ maxWidth: 680 }}>
-            <div className="eyebrow"><span className="dot live" /> {t("hubble.hero.eyebrow")}</div>
-            <h1 className="hero-title" dangerouslySetInnerHTML={{ __html: t("hubble.hero.title") }} />
-            <p className="hero-sub">{t("hubble.hero.sub")}</p>
-            <div className="hero-actions">
-              <a href="#gallery" className="btn primary">{t("hubble.hero.galleryCta")}</a>
-              <a href="#facts" className="btn ghost">{t("hubble.hero.factsCta")}</a>
+            <div className="mission-section-badge"><span className="dot live" /> {t("hubble.hero.eyebrow")}</div>
+            <h1 className="mission-hero-title" dangerouslySetInnerHTML={{ __html: t("hubble.hero.title") }} />
+            <p className="mission-hero-description">{t("hubble.hero.sub")}</p>
+
+            <div className="mission-hero-facts mission-hero-facts--four" id="facts" aria-label={t("hubble.s1.title")}>
+              {[["launch", t("hubble.card.launchValue")], ["orbit", "LEO"], ["mirror", "2.4", true], ["observations", "1.6+", true]].map(([fact, value, hasUnit]) => (
+                <div className="mission-hero-fact" key={fact}>
+                  <span className="mission-fact-label">{t(`hubble.card.${fact}`)}</span>
+                  <strong className="mission-fact-value">{value}{hasUnit && <> <span>{t(`hubble.card.${fact}Unit`)}</span></>}</strong>
+                  <small>{t(`hubble.card.${fact}Foot`)}</small>
+                </div>
+              ))}
+            </div>
+            <div className="mission-hero-actions">
+              <a href="#gallery" className="mission-btn-primary">{t("hubble.hero.galleryCta")}</a>
+              <a href="#flight-path" className="mission-btn-secondary">{i18n.language === "uk" ? "3D-траєкторія" : "3D trajectory"} →</a>
             </div>
           </div>
           <Suspense fallback={<div className="tele3d-hero-placeholder"><span className="tele3d-spinner" /></div>}>
@@ -95,48 +85,14 @@ export default function Hubble() {
           </Suspense>
         </div>
       </section>
-
-      <section className="section" id="facts" style={{ paddingTop: 24 }}>
-        <div className="wrap">
-          <SectionHead eyebrow={t("hubble.s1.eyebrow")} title={t("hubble.s1.title")} />
-          <div className="grid cols-4">
-            <div className="card">
-              <div className="k">{t("hubble.card.launch")}</div>
-              <div className="v">{t("hubble.card.launchValue")}</div>
-              <div className="foot">{t("hubble.card.launchFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("hubble.card.orbit")}</div>
-              <div className="v">LEO</div>
-              <div className="foot">{t("hubble.card.orbitFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("hubble.card.mirror")}</div>
-              <div className="v">2.4<span className="unit">{t("hubble.card.mirrorUnit")}</span></div>
-              <div className="foot">{t("hubble.card.mirrorFoot")}</div>
-            </div>
-            <div className="card">
-              <div className="k">{t("hubble.card.observations")}</div>
-              <div className="v">1.6+<span className="unit">{t("hubble.card.observationsUnit")}</span></div>
-              <div className="foot">{t("hubble.card.observationsFoot")}</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <MissionPageNav mission="hubble" />
+      <MissionFlight mission="hubble" aliases={["orbit"]} />
 
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <SectionHead eyebrow={t("hubble.recentlyObserved.eyebrow")} title={t("hubble.recentlyObserved.title")} />
           <p className="section-sub">{t("hubble.recentlyObserved.sub")}</p>
           <RecentlyObserved />
-        </div>
-      </section>
-
-      <section className="section" id="orbit" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <SectionHead eyebrow={t("hubble.orbit.eyebrow") || "Орбітальна траєкторія"} title={t("hubble.orbit.title") || "Низька навколоземна орбіта"} />
-          <p className="section-sub">{t("hubble.orbit.sub") || "Габбл обертається навколо Землі на висоті приблизно 535 км. Така висота дозволяє йому уникати впливу земної атмосфери, забезпечуючи кришталево чисті знімки."}</p>
-          <HubbleOrbitDiagram />
         </div>
       </section>
 
@@ -169,47 +125,22 @@ export default function Hubble() {
         </div>
       </section>
 
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <SectionHead eyebrow={t("hubble.iconic.eyebrow")} title={t("hubble.iconic.title")} />
-          <div className="grid cols-3">
-            {ICONIC.map((g) => (
-              <div className="iconic-img-card" key={g.key}>
-                <div className="photo" style={{ backgroundImage: `url(${g.image})` }}>
-                  <span className="tag">{g.tag}</span>
-                </div>
-                <div className="body">
-                  <h4>{t(`hubble.iconic.${g.key}_title`)}</h4>
-                  <p>{t(`hubble.iconic.${g.key}_body`)}</p>
-                </div>
-              </div>
-            ))}
+      <section id="gallery" className="section mission-section">
+        <div className="psp-wrap">
+          <MissionGallery title={t("hubble.iconic.title")} showDescriptions items={ICONIC.map(item => ({
+            id: item.key, src: item.image, date: item.tag,
+            title: t(`hubble.iconic.${item.key}_title`), desc: t(`hubble.iconic.${item.key}_body`),
+          }))} />
+          <div className="mission-gallery-archive">
+            <MissionSectionHeader eyebrow={t("hubble.gallery.eyebrow")} title={t("hubble.gallery.title")} description={t("hubble.gallery.sub")} />
+            {mastLoading && !mastData && <p className="section-sub">{t("hubble.gallery.loading")}</p>}
+            {!mastLoading && photos.length === 0 && <p className="section-sub">{t("hubble.gallery.empty")}</p>}
+            {mastError && <button type="button" className="mission-btn-secondary" onClick={retryPhotos}>{t("news.retry")}</button>}
+            {photos.length > 0 && <MissionGallery showHeading={false} items={photos.map(photo => ({
+              src: photo.jpeg_url, source: photo.jpeg_url, title: photo.target,
+              desc: photo.coords, credit: [photo.instrument, photo.date].filter(Boolean).join(" · "),
+            }))} labels={{ close: t("hubble.gallery.close"), next: t("hubble.gallery.next"), previous: t("hubble.gallery.prev") }} />}
           </div>
-        </div>
-      </section>
-
-      <section className="section" id="gallery" style={{ paddingTop: 0 }}>
-        <div className="wrap">
-          <SectionHead eyebrow={t("hubble.gallery.eyebrow")} title={t("hubble.gallery.title")} />
-          <p className="section-sub">{t("hubble.gallery.sub")}</p>
-          {mastLoading && !mastData && <p className="section-sub">{t("hubble.gallery.loading")}</p>}
-          {!mastLoading && photos.length === 0 && <p className="section-sub">{t("hubble.gallery.empty")}</p>}
-          {mastError && <button type="button" className="btn ghost" onClick={retryPhotos}>{t("news.retry")}</button>}
-          {photos.length > 0 && (
-            <div className="grid cols-3">
-              {photos.map((p, i) => (
-                <div key={i} className="card" onClick={() => setModalIdx(i)} role="button" tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setModalIdx(i); } }}
-                  style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column", cursor: "zoom-in" }}>
-                  <img src={p.jpeg_url} alt={p.target} style={{ width: "100%", height: 200, objectFit: "cover", display: "block" }} loading="lazy" />
-                  <div style={{ padding: 16, fontSize: "0.9rem", color: "var(--text-dim)" }}>
-                    <strong style={{ color: "var(--text)" }}>{p.target}</strong><br />{p.instrument}
-                    <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, marginTop: 6 }}>{p.date}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
       </section>
 
@@ -288,7 +219,7 @@ export default function Hubble() {
         </div>
       </section>
 
-      <MissionReadingGuide mission="hubble" />
+      <MissionGuide mission="hubble" />
 
       {show3D && (
         <Suspense fallback={null}>
@@ -296,32 +227,11 @@ export default function Hubble() {
         </Suspense>
       )}
 
-      {modal && (
-        <div className="photo-modal open" onClick={() => setModalIdx(null)}>
-          <div className="photo-modal-inner" onClick={(e) => e.stopPropagation()}>
-            <div className="photo-modal-img" style={{ backgroundImage: `url("${modal.jpeg_url}")` }}>
-              <button className="photo-modal-close" onClick={() => setModalIdx(null)} aria-label={t("hubble.gallery.close")}>✕</button>
-              {photos.length > 1 && (
-                <>
-                  <button className="photo-modal-nav prev" aria-label={t("hubble.gallery.prev")}
-                    onClick={() => setModalIdx((i) => (i - 1 + photos.length) % photos.length)}>‹</button>
-                  <button className="photo-modal-nav next" aria-label={t("hubble.gallery.next")}
-                    onClick={() => setModalIdx((i) => (i + 1) % photos.length)}>›</button>
-                </>
-              )}
-            </div>
-            <div className="photo-modal-info">
-              <h3>{modal.target}</h3>
-              <p>{modal.instrument} · {modal.date}</p>
-              <p>{modal.coords}</p>
-              <a className="section-link" style={{ marginTop: "auto", paddingTop: 18 }}
-                href={modal.jpeg_url} target="_blank" rel="noopener noreferrer">
-                {t("hubble.gallery.openFull")} ↗
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+      <MissionAnatomySection mission="hubble" />
+      <MissionChronology mission="hubble" />
+      <MissionGuideSources mission="hubble" />
+      <MissionDataLinks mission="hubble" />
+      <MissionNews mission="hubble" />
+    </div>
   );
 }

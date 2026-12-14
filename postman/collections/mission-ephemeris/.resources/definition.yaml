@@ -1,0 +1,5 @@
+$kind: collection
+name: Mission ephemeris
+description: Checks the public contract for a lunar orbiter, including provider availability.
+variables:
+  baseUrl: 'http://127.0.0.1:8051'

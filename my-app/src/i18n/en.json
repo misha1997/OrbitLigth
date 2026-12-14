@@ -127,7 +127,8 @@
     "uranus": "Uranus",
     "neptune": "Neptune",
     "soon": "soon",
-    "news": "Space news"
+    "news": "Space news",
+    "soho": "SOHO"
   },
   "navigation": {
     "primary": "Main navigation",
@@ -228,6 +229,9 @@
     "hubble": "Hubble Space Telescope — OrbitLight",
     "jwst": "James Webb Space Telescope — OrbitLight",
     "roman": "Roman Space Telescope — mission status — OrbitLight",
+    "fermi": "Fermi Gamma-ray Space Telescope — OrbitLight",
+    "lro": "Lunar Reconnaissance Orbiter — OrbitLight",
+    "change4": "Chang’e 4 and Yutu-2 — OrbitLight",
     "meteors": "Meteor showers — OrbitLight",
     "asteroids": "Asteroids — OrbitLight",
     "events": "Astronomical events — OrbitLight",
@@ -266,7 +270,15 @@
     "galileo": "Galileo — Jupiter and Its Moons | OrbitLight",
     "curiosity": "Curiosity — Reading the Rocks of Mars | OrbitLight",
     "rosetta": "Rosetta — Comet 67P and Philae | OrbitLight",
-    "dawn": "Dawn — Vesta and Ceres | OrbitLight"
+    "dawn": "Dawn — Vesta and Ceres | OrbitLight",
+    "messenger": "MESSENGER — Orbiting Mercury | OrbitLight",
+    "magellan": "Magellan — Radar Mapping of Venus | OrbitLight",
+    "bepicolombo": "BepiColombo — ESA & JAXA Joint Mission to Mercury | OrbitLight",
+    "hayabusa2": "Hayabusa2 — Asteroid Ryugu Sample Return Mission | OrbitLight",
+    "swift": "Swift — Neil Gehrels Gamma-Ray Burst Observatory | OrbitLight",
+    "euclid": "Euclid — ESA Dark Universe Space Telescope | OrbitLight",
+    "soho": "SOHO — Solar and Heliospheric Observatory ESA/NASA | OrbitLight",
+    "sdo": "SDO — Solar Dynamics Observatory NASA (4K EUV) | OrbitLight"
   },
   "seo": {
     "desc": {
@@ -286,7 +298,10 @@
       "missions": "Every major space probe and telescope, one gallery: Voyager, Hubble, JWST, Roman and more, past and present.",
       "hubble": "The Hubble Space Telescope: 3D model, latest images from the MAST archive, orbit, instruments and mission facts since 1990.",
       "jwst": "The James Webb Space Telescope: 3D model, latest infrared images from the MAST archive, 18-segment mirror, sunshield, and the Sun-Earth L2 point.",
-      "roman": "Nancy Grace Roman Space Telescope: science commissioning status checked 30 October 2026, WFI surveys, coronagraph, target L2 orbit and launch archive.",
+      "roman": "Explore Nancy Grace Roman’s commissioning near L2, infrared survey instruments, spacecraft diagram, timeline and orbit.",
+      "fermi": "Explore NASA’s Fermi space telescope, its gamma-ray instruments, science results, orbit and mission archive.",
+      "lro": "Explore NASA’s Lunar Reconnaissance Orbiter, its lunar mapping instruments, orbit, images and science data.",
+      "change4": "Explore the first soft landing on the lunar far side, the Yutu-2 rover, its instruments and the mission’s findings.",
       "meteors": "Meteor showers: full calendar, peak dates, ZHR, radiants and best viewing times all year round — alerts the day before each peak on OrbitLight.",
       "asteroids": "Asteroids: upcoming Earth close approaches, LD distances, hazardous objects and a live NASA NEO catalogue of near-Earth objects updated daily.",
       "events": "Astronomy events: solar and lunar eclipses, planetary conjunctions, Moon phases, retrograde stations and a weekly event calendar on OrbitLight.",
@@ -325,7 +340,15 @@
       "galileo": "Explore Galileo with NASA 3D, an interactive evidence explorer, Jupiter’s atmospheric probe, Europa, Ganymede, Io, archival images and a quiz.",
       "curiosity": "Discover Curiosity: a NASA 3D rover, Gale Crater, ancient habitability, organic chemistry, an interactive evidence explorer and Mars imagery.",
       "rosetta": "Explore Rosetta and Philae: a NASA 3D model, interactive comet diagram, scientific evidence, ESA images, instruments and a mission quiz.",
-      "dawn": "Explore Dawn with a 3D spacecraft, interactive Vesta and Ceres diagrams, ion propulsion, evidence about bright deposits, NASA images and a quiz."
+      "dawn": "Explore Dawn with a 3D spacecraft, interactive Vesta and Ceres diagrams, ion propulsion, evidence about bright deposits, NASA images and a quiz.",
+      "messenger": "Explore MESSENGER at Mercury with polar ice evidence, MDIS maps, the spacecraft’s final orbits and a fullscreen 3D model.",
+      "magellan": "Explore Magellan at Venus with radar, elevation and gravity maps, a comparison of Maat Mons observations and NASA PDS data.",
+      "bepicolombo": "Follow BepiColombo to Mercury with JPL ephemerides, 3D configurations of MPO, Mio and MTM, and published M-CAM images.",
+      "hayabusa2": "Follow Hayabusa2 from Ryugu to Torifune and planned flyby target 2015 BM510. Explore samples, images, spectra and the spacecraft in 3D.",
+      "swift": "Explore the Swift Observatory archive, 2004–2026, with gamma-ray burst light curves, its historical orbit and a 3D model of BAT, XRT and UVOT.",
+      "euclid": "Explore ESA's Euclid mission: interactive 3D model, 600-megapixel VIS camera, NISP infrared spectrometer, weak gravitational lensing, and 3D mapping of the cosmic web at Sun-Earth L2.",
+      "soho": "SOHO Mission: Real-time solar coronagraph LASCO C2/C3 imagery, EIT extreme ultraviolet, interactive 3D spacecraft model, Sun-Earth L1 halo orbit telemetry, and 5,000+ sungrazing comets.",
+      "sdo": "NASA SDO Mission: 4K full-disk solar corona AIA imagery, HMI vector magnetograms, Multi-Wavelength Slicer, interactive 3D model, and GEO telemetry."
     }
   },
   "lang": {
@@ -2526,7 +2549,8 @@
     "status": {
       "active": "Active",
       "ended": "Mission ended",
-      "upcoming": "Upcoming"
+      "upcoming": "Upcoming",
+      "unconfirmed": "Status unconfirmed"
     },
     "open": "Open page",
     "comingSoon": "Detailed page coming soon",
@@ -2576,7 +2600,7 @@
       "voyager": "Twin probes launched in 1977, now the only human-made objects in interstellar space and still phoning home after nearly five decades.",
       "hubble": "In orbit since 1990, still delivering some of astronomy's sharpest visible-light images after more than three decades.",
       "jwst": "The largest telescope ever launched, watching the universe in infrared from a million miles beyond Earth.",
-      "roman": "NASA’s new observatory is cruising to L2 and commissioning its instruments for dark energy and exoplanet surveys.",
+      "roman": "NASA’s infrared observatory is commissioning near L2 for surveys of dark energy and exoplanets.",
       "newhorizons": "Flew past Pluto in 2015 and is now exploring the Kuiper Belt at the edge of the solar system.",
       "parker": "Flies closer to the Sun than any spacecraft before it, diving repeatedly through the solar corona.",
       "juno": "Orbiting Jupiter since 2016, mapping its interior and photographing its storms up close.",
@@ -2599,7 +2623,7 @@
       "magellan": "NASA mission that performed the first global radar mapping of Venus.",
       "bepicolombo": "A joint European-Japanese mission for comprehensive study of Mercury.",
       "hayabusa2": "Japanese mission that successfully returned samples from asteroid Ryugu.",
-      "swift": "NASA space observatory dedicated to the study of gamma-ray bursts, active since 2004.",
+      "swift": "NASA observatory that studied gamma-ray bursts and their afterglows from 2004 to 2026.",
       "euclid": "ESA space telescope designed to explore the evolution of the dark Universe.",
       "soho": "Joint ESA/NASA mission that provides near-continuous observations of the Sun.",
       "sdo": "Solar Dynamics Observatory capturing ultra-high definition images of the Sun every few seconds.",

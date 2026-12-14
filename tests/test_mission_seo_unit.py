@@ -11,7 +11,7 @@ class MissionSeoTests(unittest.TestCase):
     def test_new_missions_have_matching_client_routes_and_bilingual_metadata(self):
         client = (Path(__file__).resolve().parents[1] / "my-app/src/lib/seo.js").read_text(encoding="utf-8")
         sitemap = seo.build_sitemap_pages_xml()
-        for mission in ("newhorizons", "juno", "chandra", "tess", "europaclipper", "perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn"):
+        for mission in ("newhorizons", "juno", "chandra", "tess", "europaclipper", "perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn", "messenger", "magellan", "bepicolombo", "hayabusa2", "swift", "euclid", "soho", "sdo", "fermi", "lro", "change4"):
             match = re.search(rf'{mission}:\s*\{{ uk: "([^"]+)",\s*en: "([^"]+)"', client)
             self.assertIsNotNone(match)
             for lang, slug in zip(("uk", "en"), match.groups()):
@@ -64,7 +64,7 @@ class MissionSeoTests(unittest.TestCase):
         self.assertEqual(keys(small_worlds[0]), keys(small_worlds[1]))
         explorers = [{**old, **new} for old, new in zip(explorers, small_worlds)]
         for dictionary in explorers:
-            for mission in ("perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn"):
+            for mission in ("perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn", "messenger", "magellan", "bepicolombo", "hayabusa2", "swift", "euclid"):
                 content = dictionary[mission]
                 self.assertEqual(len(content["instruments"]), len(content["instrumentDetails"]))
                 self.assertEqual(len(content["exploration"]["stops"]), 4)
@@ -75,7 +75,7 @@ class MissionSeoTests(unittest.TestCase):
                         self.assertEqual(len(case["readings"]), len(content["evidence"]["steps"]))
                         self.assertEqual(len(case["headings"]), len(case["readings"]))
                 self.assertNotIn("quiz", content)
-        for mission in ("perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn"):
+        for mission in ("perseverance", "cassini", "osirisrex", "gaia", "kepler", "spitzer", "pioneer10", "pioneer11", "galileo", "curiosity", "rosetta", "dawn", "messenger", "magellan", "bepicolombo", "hayabusa2", "swift", "euclid"):
             model = root / f"public/{mission}/models/{mission}.glb"
             with model.open("rb") as stream:
                 self.assertEqual(stream.read(4), b"glTF")

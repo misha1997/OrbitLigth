@@ -1,27 +1,38 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSeo } from "../../hooks/useSeo";
-import SectionHead from "../primitives/SectionHead";
 import LocalizedLink from "../primitives/LocalizedLink";
 import { MISSION_DETAILS } from "../../lib/missionDetails";
 import { useApi } from "../../hooks/useApi";
 import MissionOrbitExplorer from "./MissionOrbitExplorer";
+import MissionFlight from "./MissionFlight";
 import { MissionTelemetry, MissionContact, SignalCalculator } from "./MissionLiveData";
 import MissionNews from "./MissionNews";
+import MissionRoverImages from "./MissionRoverImages";
 import MissionDiscovery from "./MissionDiscovery";
 import GaiaParallaxLab from "./GaiaParallaxLab";
 import KeplerTransitLab from "./KeplerTransitLab";
-import SpitzerInfraredLab from "./SpitzerInfraredLab";
 import PioneerFlybyLab from "./PioneerFlybyLab";
 import MissionEvidenceExplorer from "./MissionEvidenceExplorer";
+import MissionPageNav from "./MissionPageNav";
+import MissionAnatomy from "./MissionAnatomy";
+import MissionHero from "./MissionHero";
+import MissionTimeline from "./MissionTimeline";
+import MissionFaq from "./MissionFaq";
+import MissionGallery from "./MissionGallery";
+import MissionBibliography, { missionSourceFromLink } from "./MissionBibliography";
+import MissionSectionHeader from "./MissionSectionHeader";
+import { MissionDataLinks } from "./MissionFieldGuide";
+import { MISSION_PAGE_SECTIONS } from "../../lib/activeMissionSections";
+import { ORBIT_MISSIONS } from "../../lib/missionOrbitData";
 import "../../styles/mission-detail.css";
-import "../../styles/telescope3d.css";
+import "../../styles/mission-design.css";
+import "../../styles/parker.css";
 
-const MissionModelViewer = lazy(() => import("./MissionModelViewer"));
+const ARCHIVE_EPHEMERIS = { data: null };
 
 export default function MissionDetail({ mission }) {
   return MISSION_DETAILS[mission].experience
-    ? <MissionDetailContent key={mission} mission={mission} ephemeris={{ data: null }} />
+    ? <MissionDetailContent key={mission} mission={mission} ephemeris={ARCHIVE_EPHEMERIS} />
     : <TrackedMissionDetail key={mission} mission={mission} />;
 }
 
@@ -31,207 +42,101 @@ function TrackedMissionDetail({ mission }) {
 }
 
 function MissionDetailContent({ mission, ephemeris }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   useSeo();
   const data = MISSION_DETAILS[mission];
   const content = t(`missionDetail.${mission}`, { returnObjects: true });
   const ui = t("missionDetail.ui", { returnObjects: true });
-  const hasFocusedExplorer = Boolean(content.parallax || content.transit || content.infrared || content.flyby || content.evidence);
-  const [photoIndex, setPhotoIndex] = useState(null);
-  const dialog = useRef(null);
-  const isPhotoOpen = photoIndex !== null;
-
-  useEffect(() => {
-    if (!isPhotoOpen) return;
-    const modal = dialog.current;
-    const previousOverflow = document.body.style.overflow;
-    modal.showModal();
-    document.body.style.overflow = "hidden";
-    return () => {
-      modal.close();
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isPhotoOpen]);
-
-  const changePhoto = (direction) => setPhotoIndex((index) =>
-    index === null ? null : (index + direction + data.gallery.length) % data.gallery.length
-  );
+  const flightId = ORBIT_MISSIONS[mission] && MISSION_PAGE_SECTIONS[mission]?.flight;
+  const surfaceMission = mission === "perseverance" || mission === "curiosity";
+  const experiment = [
+    ["parallax", content.parallax], ["transit", content.transit],
+    ["flyby", content.flyby], ["evidence", content.evidence],
+  ].find(([, item]) => item);
+  const explorationLink = experiment
+    ? { href: `#${experiment[0]}`, label: experiment[1].nav }
+    : { href: "#trajectory", label: content.exploration?.nav || ui.trajectory };
+  const links = [
+    ["instruments", ui.instruments], [explorationLink.href.slice(1), explorationLink.label],
+    ["questions", content.guideTitle || ui.questions], ["timeline", ui.timeline], ["gallery", ui.gallery],
+    surfaceMission ? ["mission-data", i18n.language === "uk" ? "Дані місії" : "Mission data"] : null,
+    !data.experience ? ["live", ui.live.title] : null,
+    !content.evidence ? ["science", content.scienceTitle || ui.science] : null,
+    ["communication", ui.communication], ["news", ui.news.title], ["sources", ui.sources],
+  ].filter(Boolean);
+  const gallery = data.gallery.map((photo, index) => ({
+    ...photo, ...content.gallery[index], desc: content.gallery[index].body,
+  }));
+  const events = content.timeline.map(event => ({
+    id: event.date, date: event.date, year: event.date.slice(0, 4), displayDate: event.displayDate,
+    title: event.title, description: event.body,
+  }));
+  const sources = data.sources.map(source => missionSourceFromLink(source.label, source.url));
 
   return (
-    <div className={`mission-detail mission-detail--${mission}`} style={{ "--mission-accent": data.accent }}>
-      <section className="hero">
-        <div className="wrap">
-          <LocalizedLink to="missions" className="section-link mission-back">← {ui.back}</LocalizedLink>
-          <div className="hero-grid">
-            <div>
-              <div className="eyebrow">{content.eyebrow}</div>
-              <h1 className="hero-title">{content.name}<br /><span className="accent">{content.tagline}</span></h1>
-              <p className="hero-sub">{content.intro}</p>
-              {content.status && <p className="mission-status-note"><strong>{content.status.title}</strong>{content.status.body}</p>}
-              <div className="hero-actions">
-                <a href="#facts" className="btn primary">{ui.facts}</a>
-                <a href="#gallery" className="btn ghost">{ui.gallery}</a>
-              </div>
-            </div>
-            <Suspense fallback={<div className="tele3d-hero-placeholder" role="status" aria-label={ui.model.loading}><span className="tele3d-spinner" /></div>}>
-              <div><MissionModelViewer key={mission} model={data.model} name={content.name} stats={content.stats} ui={content.modelNote ? { ...ui.model, subtitle: content.modelNote } : ui.model} fallbackImage={data.hero} fallbackAlt={content.heroAlt} />
-              {content.modelNote && <p className="mission-orbit-note">{content.modelNote}</p>}</div>
-            </Suspense>
-          </div>
-        </div>
-      </section>
-
-      <nav className="wrap mission-section-nav" aria-label={ui.sections}>
-        {[
-          ...(!data.experience ? [["live", ui.live.title]] : []),
-          ...(!hasFocusedExplorer ? [["trajectory", content.exploration?.nav || ui.trajectory]] : []),
-          ...(content.parallax ? [["parallax", content.parallax.nav]] : []),
-          ...(content.transit ? [["transit", content.transit.nav]] : []),
-          ...(content.infrared ? [["infrared", content.infrared.nav]] : []),
-          ...(content.flyby ? [["flyby", content.flyby.nav]] : []),
-          ...(content.evidence ? [["evidence", content.evidence.nav]] : []),
-          ["timeline", ui.timeline], ...(!content.evidence ? [["science", content.scienceTitle || ui.science]] : []),
-          ["instruments", ui.instruments], ["communication", ui.communication],
-          ...(!data.experience ? [["news", ui.news.title]] : []),
-          ["questions", ui.questions], ["sources", ui.sources],
-        ].map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-      </nav>
-
-      <section className="section" id="facts">
-        <div className="wrap">
-          <SectionHead eyebrow={ui.overview} title={ui.facts} />
-          <div className="grid cols-4">
-            {content.stats.map((stat) => (
-              <div className="card" key={stat.label}>
-                <div className="k">{stat.label}</div>
-                <div className="v mission-stat">{stat.value}</div>
-                <div className="foot">{stat.note}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+    <div className={`mission-page psp-page mission-detail--${mission}`} style={{ "--psp-accent": data.accent }}>
+      <MissionHero content={content} model={data.model} image={data.hero}
+        primary={explorationLink} secondary={{ href: "#gallery", label: ui.gallery }} />
+      <MissionPageNav mission={mission} sectionLinks={links} backLabel={ui.back} />
 
       {!data.experience && <MissionTelemetry mission={mission} {...ephemeris} />}
-
-      {!hasFocusedExplorer && (content.exploration ? <MissionDiscovery mission={mission} content={content.exploration} /> : <section className="section" id="trajectory">
-        <div className="wrap">
-          <SectionHead eyebrow={ui.trajectory} title={content.orbit.title} sub={content.orbit.body} />
-          <MissionOrbitExplorer mission={mission} {...ephemeris} content={content} accent={data.accent} />
-        </div>
-      </section>)}
+      {flightId ? <MissionFlight mission={mission} id={flightId} ephemeris={ephemeris} orbit={content.orbit} />
+        : !experiment && (content.exploration ? <MissionDiscovery mission={mission} content={content.exploration} /> : <section className="section mission-section" id="trajectory">
+          <div className="wrap">
+            <MissionSectionHeader eyebrow={ui.trajectory} title={content.orbit.title} description={content.orbit.body} />
+            <MissionOrbitExplorer mission={mission} {...ephemeris} content={content} accent={data.accent} />
+          </div>
+        </section>)}
 
       {content.parallax && <GaiaParallaxLab content={content.parallax} />}
       {content.transit && <KeplerTransitLab content={content.transit} />}
-      {content.infrared && <SpitzerInfraredLab content={content.infrared} />}
       {content.flyby && <PioneerFlybyLab mission={mission} content={content.flyby} />}
       {content.evidence && <MissionEvidenceExplorer mission={mission} content={content.evidence} photos={data.gallery} captions={content.gallery} additional={(data.additionalScience || []).map(index => content.science[index])} />}
 
-      <section className="section" id="timeline">
-        <div className="wrap">
-          <SectionHead eyebrow={ui.history} title={ui.timeline} />
-          <ol className="mission-timeline">
-            {content.timeline.map((event) => (
-              <li key={event.date}>
-                <time dateTime={event.date}>{event.displayDate}</time>
-                <h3>{event.title}</h3>
-                <p>{event.body}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="section mission-section" id="instruments"><div className="wrap">
+        <MissionSectionHeader eyebrow={ui.technology} title={ui.instruments} description={content.instrumentIntro} />
+        <MissionAnatomy mission={mission} />
+        <div className="mission-record-grid">
+          {content.instruments.map((instrument, index) => <article className="mission-record-card mission-instrument" key={instrument.name}>
+            <h3>{instrument.name}</h3><p>{instrument.body}</p>
+            <details><summary>{ui.howItWorks}</summary><p>{content.instrumentDetails[index]}</p></details>
+          </article>)}
         </div>
-      </section>
+      </div></section>
 
-      {!content.evidence && <section className="section" id="science"><div className="wrap">
-        <SectionHead eyebrow={content.scienceEyebrow || ui.discoveries} title={content.scienceTitle || ui.science} sub={content.scienceIntro} />
-        <div className="grid cols-3">{content.science.map((item, index) => <article className="card mission-science" key={item.title}><span className="mission-science-number">0{index + 1}</span><h3>{item.title}</h3><p>{item.body}</p><a href={item.source} target="_blank" rel="noopener noreferrer" className="section-link">{ui.readResearch} ↗</a></article>)}</div>
+      <section className="section mission-section" id="gallery"><div className="wrap">
+        <MissionGallery items={gallery} title={content.galleryTitle} description={content.galleryIntro} labels={ui} showDescriptions />
+        {surfaceMission && <MissionRoverImages mission={mission} />}
+      </div></section>
+
+      {surfaceMission && <MissionDataLinks mission={mission} />}
+      <section className="section mission-section" id="communication"><div className="wrap">
+        <MissionSectionHeader eyebrow={ui.contact.eyebrow} title={ui.communication} />
+        <div className="mission-two-columns mission-layout-top">
+          {content.communication ? <article className="mission-record-card">
+            <header>{content.communication.eyebrow}</header><h3>{content.communication.title}</h3>
+            <p>{content.communication.body}</p><p>{content.communication.note}</p>
+            <footer><a href={content.communication.source} target="_blank" rel="noopener noreferrer">{ui.readResearch} ↗</a></footer>
+          </article> : <MissionContact mission={mission} />}
+          <details className="mission-record-card mission-optional-tool"><summary>{ui.signal.title}</summary>
+            <SignalCalculator key={mission} mission={mission} data={ephemeris.data} />
+          </details>
+        </div>
+      </div></section>
+
+      <MissionTimeline eyebrow={ui.history} title={ui.timeline} events={events} />
+      {!content.evidence && <section className="section mission-section" id="science"><div className="wrap">
+        <MissionSectionHeader eyebrow={content.scienceEyebrow || ui.discoveries} title={content.scienceTitle || ui.science} description={content.scienceIntro} />
+        <div className="mission-record-grid">
+          {content.science.map(item => <article className="mission-record-card" key={item.title}>
+            <h3>{item.title}</h3><p>{item.body}</p><footer><a href={item.source} target="_blank" rel="noopener noreferrer">{ui.readResearch} ↗</a></footer>
+          </article>)}
+        </div>
       </div></section>}
-
-      <section className="section" id="instruments">
-        <div className="wrap">
-          <SectionHead eyebrow={ui.technology} title={ui.instruments} sub={content.instrumentIntro} />
-          <div className="grid cols-4">
-            {content.instruments.map((instrument, index) => (
-              <article className="card mission-instrument" key={instrument.name}>
-                <h3>{instrument.name}</h3>
-                <p>{instrument.body}</p>
-                <details><summary>{ui.howItWorks}</summary><p>{content.instrumentDetails[index]}</p></details>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="communication"><div className="wrap">
-        <SectionHead eyebrow={ui.contact.eyebrow} title={ui.communication} />
-        <div className="mission-two-columns">
-          {content.communication ? <article className="card"><div className="eyebrow">{content.communication.eyebrow}</div><h3>{content.communication.title}</h3><p>{content.communication.body}</p><p>{content.communication.note}</p><a className="section-link" href={content.communication.source} target="_blank" rel="noopener noreferrer">{ui.readResearch} ↗</a></article> : <MissionContact mission={mission} />}
-          <details className="card mission-optional-tool"><summary>{ui.signal.title}</summary><SignalCalculator key={mission} mission={mission} data={ephemeris.data} /></details>
-        </div>
-      </div></section>
-
-      <section className="section" id="questions"><div className="wrap">
-        <SectionHead title={ui.questions} />
-        <div className="mission-faq">{content.faq.map(item => <details key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
-      </div></section>
-
-      <section className="section" id="gallery">
-        <div className="wrap">
-          <SectionHead eyebrow={ui.discoveries} title={content.galleryTitle} sub={content.galleryIntro} />
-          <div className="grid cols-3">
-            {data.gallery.map((photo, index) => (
-              <article className="iconic-img-card mission-gallery-card" key={photo.image}>
-                <button type="button" className="photo mission-photo-button" onClick={() => setPhotoIndex(index)} aria-label={`${ui.enlarge}: ${content.gallery[index].title}`}>
-                  <img src={photo.image} alt={content.gallery[index].alt} width="640" height="480" loading="lazy" decoding="async" />
-                  <span className="tag">{photo.year}</span>
-                </button>
-                <div className="body">
-                  <h4>{content.gallery[index].title}</h4>
-                  <p>{content.gallery[index].body}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {!data.experience && <MissionNews mission={mission} />}
-
-      <section className="section mission-sources" id="sources">
-        <div className="wrap">
-          <SectionHead title={ui.sources} sub={content.sourceNote || ui.sourceNote} />
-          <ul>
-            {data.sources.map((source) => <li key={source.url}><a className="section-link" href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}
-          </ul>
-          <LocalizedLink to="missions" className="btn ghost">← {ui.back}</LocalizedLink>
-        </div>
-      </section>
-
-      {photoIndex !== null && (
-        <dialog ref={dialog} className="mission-lightbox" aria-label={content.gallery[photoIndex].title}
-          onCancel={() => setPhotoIndex(null)} onClose={() => setPhotoIndex(null)}
-          onClick={(event) => { if (event.target === event.currentTarget) setPhotoIndex(null); }}
-          onKeyDown={(event) => {
-            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-              event.preventDefault();
-              changePhoto(event.key === "ArrowLeft" ? -1 : 1);
-            }
-          }}>
-          <div className="mission-lightbox-content">
-            <button type="button" className="btn ghost mission-lightbox-close" onClick={() => setPhotoIndex(null)} aria-label={ui.close}>✕</button>
-            <img src={data.gallery[photoIndex].image} alt={content.gallery[photoIndex].alt} />
-            <h2>{content.gallery[photoIndex].title}</h2>
-            <p className="mission-lightbox-description">{content.gallery[photoIndex].body}</p>
-            <p className="mission-credit">{data.gallery[photoIndex].credit}</p>
-            <a href={data.gallery[photoIndex].source} className="section-link" target="_blank" rel="noopener noreferrer">{ui.imageSource} ↗</a>
-            <div className="mission-lightbox-nav">
-              <button type="button" className="btn ghost" onClick={() => changePhoto(-1)} aria-label={ui.previous}>←</button>
-              <span aria-live="polite">{photoIndex + 1} / {data.gallery.length}</span>
-              <button type="button" className="btn ghost" onClick={() => changePhoto(1)} aria-label={ui.next}>→</button>
-            </div>
-          </div>
-        </dialog>
-      )}
+      <MissionFaq title={content.guideTitle || ui.questions} questions={content.faq} source={data.sources[0].url} sourceLabel={data.sources[0].label} />
+      <MissionNews mission={mission} />
+      <MissionBibliography title={ui.sources} description={content.sourceNote || ui.sourceNote} sources={sources}
+        footer={<LocalizedLink to="missions" className="mission-btn-secondary">← {ui.back}</LocalizedLink>} />
     </div>
   );
 }

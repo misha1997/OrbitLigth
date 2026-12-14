@@ -1,0 +1,484 @@
+{
+  "swift": {
+    "name": "Neil Gehrels Swift Observatory",
+    "overview": {
+      "uk": "Обсерваторія NASA поєднувала огляд неба в гамма-діапазоні зі швидким наведенням рентгенівського й ультрафіолетово-оптичного телескопів. Після завершення спостережень у жовтні 2026 року апарат увійшов в атмосферу Землі 4 листопада 2026 року.",
+      "en": "NASA’s Swift observatory paired a wide-field gamma-ray detector with rapidly pointed X-ray and ultraviolet/optical telescopes. Science operations ended in October 2026 and the spacecraft re-entered Earth’s atmosphere on 4 November 2026.",
+      "url": "https://science.nasa.gov/blogs/swift/2026/11/02/nasas-swift-observatory-to-re-enter-atmosphere/"
+    },
+    "source": {
+      "uk": "Архів місії NASA",
+      "en": "NASA mission archive",
+      "url": "https://science.nasa.gov/mission/swift/"
+    },
+    "position": {
+      "uk": "Історичні орбітальні FITS і службові параметри сеансів",
+      "en": "Historical orbit FITS and spacecraft engineering files",
+      "url": "https://swift.gsfc.nasa.gov/archive/archiveguide1/node5.html"
+    },
+    "video": {
+      "uk": "GRB 221009A — анімація джета і спостереження",
+      "en": "GRB 221009A — jet animation and observations",
+      "url": "https://svs.gsfc.nasa.gov/14227/",
+      "credit": "NASA Goddard Scientific Visualization Studio",
+      "poster": "/swift/images/grb-221009a-xrt.webp",
+      "media": "https://svs.gsfc.nasa.gov/vis/a010000/a014200/a014227/Gamma_Ray_Burst_Two_Component_Jet_Stream_1920x1080.mp4"
+    },
+    "timeline": [
+      {
+        "date": "2004-11-20",
+        "uk": "Запуск Delta II з мису Канаверал",
+        "en": "Delta II launch from Cape Canaveral"
+      },
+      {
+        "date": "2005-05-09",
+        "uk": "Рентгенівське післясвітіння короткого сплеску GRB 050509B",
+        "en": "X-ray afterglow of the short burst GRB 050509B"
+      },
+      {
+        "date": "2009-04-23",
+        "uk": "Спостереження далекого сплеску GRB 090423",
+        "en": "Observations of the distant burst GRB 090423"
+      },
+      {
+        "date": "2018-01-10",
+        "uk": "Обсерваторію названо на честь Ніла Герелса",
+        "en": "Observatory renamed in honour of Neil Gehrels"
+      },
+      {
+        "date": "2026-10",
+        "uk": "Завершення операцій після зниження орбіти",
+        "en": "Operations conclude after orbital decay"
+      },
+      {
+        "date": "2026-11-04",
+        "uk": "Вхід в атмосферу над Північною Суматрою, 12:39 UTC",
+        "en": "Atmospheric re-entry over North Sumatra, 12:39 UTC"
+      }
+    ]
+  },
+  "hayabusa2": {
+    "name": "Hayabusa2",
+    "overview": {
+      "uk": "JAXA доставила на Землю 5,4 г матеріалу вуглецевого астероїда Рюґу. Після відділення капсули зонд продовжив політ, 5 липня 2026 року пройшов приблизно за 400 м від поверхні Торіфуне та прямує до наступних зближень із Землею.",
+      "en": "JAXA returned 5.4 g of material from the carbonaceous asteroid Ryugu. After releasing its sample capsule, the spacecraft continued its mission and passed about 400 m above Torifune’s surface on 5 July 2026.",
+      "url": "https://www.hayabusa2.jaxa.jp/topics/20260705_flyby/"
+    },
+    "source": {
+      "uk": "Огляд місії ISAS/JAXA",
+      "en": "ISAS/JAXA mission overview",
+      "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/current/hayabusa2.html"
+    },
+    "position": {
+      "uk": "Траєкторія й орієнтація у WebGeocalc / DARTS",
+      "en": "Trajectory and attitude in WebGeocalc / DARTS",
+      "url": "https://data.darts.isas.jaxa.jp/pub/hayabusa2/tools/index.html.en"
+    },
+    "video": {
+      "uk": "Другий відбір зразка очима CAM-H",
+      "en": "Second touchdown through the CAM-H camera",
+      "url": "https://www.hayabusa2.jaxa.jp/en/topics/20190726e_TD2_images/",
+      "credit": "JAXA",
+      "poster": "/hayabusa2/images/touchdown.display.webp",
+      "media": "https://www.hayabusa2.jaxa.jp/en/topics/20190726e_TD2_images/img/CAMH_PPTD_Timelapse_full_x10.mp4"
+    },
+    "archive": {
+      "uk": "Дані місії DARTS",
+      "en": "DARTS mission data",
+      "url": "https://darts.isas.jaxa.jp/en/missions/hayabusa2"
+    },
+    "datasets": [
+      {
+        "key": "onc",
+        "uk": "ONC · калібровані знімки",
+        "en": "ONC · calibrated images",
+        "id": "urn:jaxa:darts:hyb2_onc:data_calibrated"
+      },
+      {
+        "key": "onc-raw",
+        "uk": "ONC · сирі знімки",
+        "en": "ONC · raw images",
+        "id": "urn:jaxa:darts:hyb2_onc:data_raw"
+      },
+      {
+        "key": "nirs3",
+        "uk": "NIRS3 · спектри",
+        "en": "NIRS3 · spectra",
+        "id": "urn:jaxa:darts:hyb2_nirs3:data_calibrated"
+      }
+    ],
+    "links": [
+      {
+        "uk": "Карта знімків JADE2",
+        "en": "JADE2 observation map",
+        "url": "https://jade2.darts.isas.jaxa.jp/"
+      },
+      {
+        "uk": "Каталог лабораторних зразків Рюґу",
+        "en": "Ryugu laboratory sample catalogue",
+        "url": "https://darts.isas.jaxa.jp/curation/hayabusa2/"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2014-12-03",
+        "uk": "Запуск H-IIA з Танеґасіми",
+        "en": "H-IIA launch from Tanegashima"
+      },
+      {
+        "date": "2018-06-27",
+        "uk": "Прибуття до Рюґу",
+        "en": "Arrival at Ryugu"
+      },
+      {
+        "date": "2018-09",
+        "uk": "Розгортання роверів MINERVA-II1",
+        "en": "MINERVA-II1 rover deployment"
+      },
+      {
+        "date": "2018-10-03",
+        "uk": "Відокремлення посадкового апарата MASCOT",
+        "en": "Release of the MASCOT lander"
+      },
+      {
+        "date": "2019-02-22",
+        "uk": "Перший відбір матеріалу з поверхні",
+        "en": "First surface sample collection"
+      },
+      {
+        "date": "2019-04-05",
+        "uk": "Імпактор SCI утворив штучний кратер",
+        "en": "SCI impactor excavates an artificial crater"
+      },
+      {
+        "date": "2019-07-11",
+        "uk": "Другий відбір, біля кратера SCI",
+        "en": "Second touchdown near the SCI crater"
+      },
+      {
+        "date": "2020-12-06",
+        "uk": "Капсула зі зразками приземлилася в Австралії",
+        "en": "Sample capsule lands in Australia"
+      },
+      {
+        "date": "2026-07-05",
+        "uk": "Підтверджений проліт Торіфуне",
+        "en": "Confirmed Torifune flyby"
+      },
+      {
+        "date": "2026-11-17",
+        "uk": "JAXA оголосила зміну цілі продовженої місії",
+        "en": "JAXA announces a revised target for the extension"
+      },
+      {
+        "date": "2028-04",
+        "uk": "Проліт астероїда 2015 BM510",
+        "en": "Flyby of asteroid 2015 BM510",
+        "planned": true
+      }
+    ]
+  },
+  "bepicolombo": {
+    "name": "BepiColombo",
+    "overview": {
+      "uk": "ESA і JAXA відправили до Меркурія два орбітери. MPO досліджуватиме поверхню й надра, а Mio — магнітосферу. Після відділення перелітного модуля 3 вересня зв’язка MPO і Mio вийшла на орбіту Меркурія 21 листопада 2026 року.",
+      "en": "ESA and JAXA sent two orbiters to Mercury. MPO will investigate the surface and interior, while Mio will study the magnetosphere. After the transfer module separated on 3 September, the joined spacecraft entered Mercury orbit on 21 November 2026.",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+    },
+    "source": {
+      "uk": "Огляд місії ESA",
+      "en": "ESA mission overview",
+      "url": "https://www.esa.int/missions/about-us/directorates/science/bepicolombo/bepicolombo"
+    },
+    "position": {
+      "uk": "Положення за моделлю ESA",
+      "en": "ESA trajectory viewer",
+      "url": "https://bepicolombo.esac.esa.int/itl-viewer/where/"
+    },
+    "video": {
+      "uk": "Третій проліт Меркурія в кадрах M-CAM 3",
+      "en": "The third Mercury flyby in M-CAM 3 images",
+      "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/bepicolombo-s-third-mercury-flyby-the-movie",
+      "credit": "ESA/BepiColombo/MTM",
+      "poster": "/bepicolombo/images/mercury.display.webp"
+    },
+    "archive": {
+      "uk": "Планетний архів ESA",
+      "en": "ESA Planetary Science Archive",
+      "url": "https://psa.esa.int/"
+    },
+    "datasets": [
+      {
+        "key": "mcam",
+        "uk": "MTM · камери M-CAM",
+        "en": "MTM · M-CAM images",
+        "id": "urn:esa:psa:bc_mtm_mcam:data_raw"
+      },
+      {
+        "key": "mcam-preview",
+        "uk": "MTM · прев’ю M-CAM",
+        "en": "MTM · M-CAM previews",
+        "id": "urn:esa:psa:bc_mtm_mcam:browse"
+      }
+    ],
+    "links": [
+      {
+        "uk": "Попередній перегляд даних і графік сеансів ESA",
+        "en": "ESA Quick Look and ground-station schedule",
+        "url": "https://bepicolombo.esac.esa.int/bscs-qla/home"
+      },
+      {
+        "uk": "Mio та його прилади · JAXA",
+        "en": "Mio and its instruments · JAXA",
+        "url": "https://www.isas.jaxa.jp/en/missions/spacecraft/current/mmo.html"
+      },
+      {
+        "uk": "Кадри шостого прольоту Меркурія",
+        "en": "Images from the sixth Mercury flyby",
+        "url": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/top-three-images-from-bepicolombo-s-sixth-mercury-flyby"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2018-10-20",
+        "uk": "Запуск Ariane 5 з Куру",
+        "en": "Ariane 5 launch from Kourou"
+      },
+      {
+        "date": "2020-04-10",
+        "uk": "Гравітаційний маневр біля Землі",
+        "en": "Earth gravity assist"
+      },
+      {
+        "date": "2020–2021",
+        "uk": "Два прольоти Венери",
+        "en": "Two Venus flybys"
+      },
+      {
+        "date": "2021–2025",
+        "uk": "Шість прольотів Меркурія",
+        "en": "Six Mercury flybys"
+      },
+      {
+        "date": "2026-09-03",
+        "uk": "Відділення перелітного модуля MTM",
+        "en": "Mercury Transfer Module separates"
+      },
+      {
+        "date": "2026-11-21",
+        "uk": "Захоплення зв’язки на орбіту Меркурія",
+        "en": "Capture of the composite spacecraft into Mercury orbit"
+      },
+      {
+        "date": "2026-12-09/10",
+        "uk": "Розділення MPO та Mio",
+        "en": "MPO and Mio separation",
+        "planned": true
+      },
+      {
+        "date": "2027-04",
+        "uk": "Початок наукової фази",
+        "en": "Start of the science phase",
+        "planned": true
+      }
+    ]
+  },
+  "magellan": {
+    "name": "Magellan",
+    "overview": {
+      "uk": "Magellan картографував близько 98% поверхні Венери радаром із синтезованою апертурою. Аерогальмування допомогло змінити орбіту для гравітаційних вимірювань. У жовтні 1994 року апарат завершив місію спуском в атмосферу Венери.",
+      "en": "Magellan mapped about 98% of Venus with synthetic aperture radar. Aerobraking reshaped the orbit for gravity measurements. The mission ended with a descent into the Venusian atmosphere in October 1994.",
+      "url": "https://science.nasa.gov/mission/magellan/"
+    },
+    "source": {
+      "uk": "Історія польоту NASA",
+      "en": "NASA flight history",
+      "url": "https://www.nasa.gov/history/35-years-ago-sts-30-launches-magellan-to-venus/"
+    },
+    "position": {
+      "uk": "Історичні ядра SPICE для орбіти Венери",
+      "en": "Historical SPICE kernels for Venus orbits",
+      "url": "https://pds.nasa.gov/ds-view/pds/viewCollection.jsp?identifier=urn%3Anasa%3Apds%3Amagellan_rss_raw%3Aspice_kernels"
+    },
+    "video": {
+      "uk": "Рельєф Венери за вимірюваннями Magellan",
+      "en": "Venus terrain from Magellan measurements",
+      "url": "https://svs.gsfc.nasa.gov/3728",
+      "credit": "NASA Goddard Scientific Visualization Studio",
+      "poster": "/magellan/images/venus-topography.webp"
+    },
+    "archive": {
+      "uk": "Архів Magellan у PDS",
+      "en": "Magellan holdings at PDS",
+      "url": "https://pds-geosciences.wustl.edu/missions/magellan/index.htm"
+    },
+    "datasets": [
+      {
+        "key": "radar",
+        "uk": "Радарні мозаїки MIDR",
+        "en": "MIDR radar mosaics",
+        "id": "urn:nasa:pds:magellan_midr:data"
+      },
+      {
+        "key": "radar-preview",
+        "uk": "Прев’ю радарних мозаїк",
+        "en": "Radar mosaic previews",
+        "id": "urn:nasa:pds:magellan_midr:browse"
+      },
+      {
+        "key": "topography",
+        "uk": "Топографія",
+        "en": "Topography",
+        "id": "urn:nasa:pds:magellan_gravity:topo"
+      },
+      {
+        "key": "gravity",
+        "uk": "Гравітаційне поле",
+        "en": "Gravity field",
+        "id": "urn:nasa:pds:magellan_gravity:gravity"
+      }
+    ],
+    "links": [
+      {
+        "uk": "Пошук за регіоном у Venus ODE",
+        "en": "Search by region in Venus ODE",
+        "url": "https://ode.rsl.wustl.edu/venus/"
+      },
+      {
+        "uk": "Маат Монс у лютому й жовтні 1991 року",
+        "en": "Maat Mons in February and October 1991",
+        "url": "https://www.jpl.nasa.gov/news/nasas-magellan-data-reveals-volcanic-activity-on-venus/"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "1989-05-04",
+        "uk": "Запуск Atlantis, місія STS-30",
+        "en": "Atlantis launch on STS-30"
+      },
+      {
+        "date": "1989-05-05",
+        "uk": "Розгортання Magellan із вантажного відсіку та розгін IUS",
+        "en": "Magellan deployment from the payload bay and IUS boost"
+      },
+      {
+        "date": "1990-08-10",
+        "uk": "Вихід на полярну орбіту Венери",
+        "en": "Insertion into a polar orbit at Venus"
+      },
+      {
+        "date": "1991-05-15",
+        "uk": "Перший цикл картографування охопив близько 84% поверхні",
+        "en": "First mapping cycle covers about 84% of Venus"
+      },
+      {
+        "date": "1992-09-13",
+        "uk": "Після третього циклу покриття сягнуло 98%",
+        "en": "Coverage reaches 98% after the third cycle"
+      },
+      {
+        "date": "1993",
+        "uk": "Аерогальмування та перехід до майже кругової орбіти",
+        "en": "Aerobraking into a nearly circular orbit"
+      },
+      {
+        "date": "1994-10",
+        "uk": "Завершення гравітаційних вимірювань і спуск в атмосферу",
+        "en": "Final gravity measurements and atmospheric descent"
+      }
+    ]
+  },
+  "messenger": {
+    "name": "MESSENGER",
+    "overview": {
+      "uk": "Перший орбітальний апарат біля Меркурія картографував поверхню, вимірював склад і магнітне поле та підтвердив наявність водяного льоду в полярних холодних пастках. 30 квітня 2015 року апарат зіткнувся з поверхнею.",
+      "en": "The first spacecraft to orbit Mercury mapped the surface, measured its composition and magnetic field, and confirmed water ice in polar cold traps. It impacted Mercury on 30 April 2015.",
+      "url": "https://science.nasa.gov/mission/messenger/"
+    },
+    "source": {
+      "uk": "Історія запуску та польоту NASA",
+      "en": "NASA launch and flight history",
+      "url": "https://www.nasa.gov/history/15-years-ago-messenger-launched-to-orbit-mercury/"
+    },
+    "position": {
+      "uk": "Реконструйована траєкторія NASA/NAIF SPICE",
+      "en": "Reconstructed NASA/NAIF SPICE trajectory",
+      "url": "https://pds.nasa.gov/ds-view/pds/viewProfile.jsp?dsid=MESS-E%2FV%2FH-SPICE-6-V1.0"
+    },
+    "video": {
+      "uk": "Проліт над Меркурієм у кадрах MDIS",
+      "en": "Mercury flyover in MDIS frames",
+      "url": "https://science.nasa.gov/photojournal/messenger-flyover-movie/",
+      "credit": "NASA / Johns Hopkins APL / Carnegie Institution of Washington",
+      "poster": "/messenger/images/mercury.display.webp"
+    },
+    "archive": {
+      "uk": "Mercury Orbital Data Explorer",
+      "en": "Mercury Orbital Data Explorer",
+      "url": "https://ode.rsl.wustl.edu/mercury/"
+    },
+    "datasets": [
+      {
+        "key": "mdis",
+        "uk": "MDIS · карти та мозаїки",
+        "en": "MDIS · maps and mosaics",
+        "id": "urn:nasa:pds:messenger_mdis_4001:bdr_rdr"
+      },
+      {
+        "key": "mla",
+        "uk": "MLA · сирі вимірювання",
+        "en": "MLA · raw measurements",
+        "id": "urn:nasa:pds:mess_mla_raw:data_edr"
+      }
+    ],
+    "links": [
+      {
+        "uk": "Нейтронний і гамма-спектрометри в PDS",
+        "en": "Neutron and gamma-ray spectrometers at PDS",
+        "url": "https://pds-geosciences.wustl.edu/missions/messenger/grns.htm"
+      },
+      {
+        "uk": "Радар, висоти, тінь і температура · NASA WIDE",
+        "en": "Radar, topography, shadow and temperature · NASA WIDE",
+        "url": "https://science.nasa.gov/photojournal/water-ice-data-exploration-wide-tool/"
+      }
+    ],
+    "timeline": [
+      {
+        "date": "2004-08-03",
+        "uk": "Запуск Delta II за UTC (2 серпня за місцевим часом)",
+        "en": "Delta II launch in UTC (2 August local time)"
+      },
+      {
+        "date": "2005–2007",
+        "uk": "Один проліт Землі та два прольоти Венери",
+        "en": "One Earth flyby and two Venus flybys"
+      },
+      {
+        "date": "2008–2009",
+        "uk": "Три прольоти Меркурія",
+        "en": "Three Mercury flybys"
+      },
+      {
+        "date": "2011-03-18",
+        "uk": "Перший вихід апарата на орбіту Меркурія",
+        "en": "First spacecraft to enter Mercury orbit"
+      },
+      {
+        "date": "2012",
+        "uk": "Підтвердження водяного льоду в полярних кратерах",
+        "en": "Confirmation of water ice in polar craters"
+      },
+      {
+        "date": "2014–2015",
+        "uk": "Вимірювання з дедалі нижчих орбіт",
+        "en": "Measurements from progressively lower orbits"
+      },
+      {
+        "date": "2015-04-30",
+        "uk": "Удар о 19:26:01 UTC, 54,4398° пн. ш. і 210,1205° сх. д.",
+        "en": "Impact at 19:26:01 UTC, 54.4398° N and 210.1205° E"
+      }
+    ]
+  }
+}

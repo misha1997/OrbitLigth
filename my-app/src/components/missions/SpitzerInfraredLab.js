@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import SectionHead from "../primitives/SectionHead";
+import MissionSectionHeader from "./MissionSectionHeader";
 import { normalizedPlanck, spitzerChannelAvailable, SPITZER_IMAGING_CHANNELS, wienPeakMicrons } from "../../lib/blackbodyModel";
 import "../../styles/spitzer-infrared.css";
 
@@ -16,10 +16,10 @@ export default function SpitzerInfraredLab({ content }) {
     const wavelength = 0.3 * (200 / 0.3) ** (index / 480);
     return `${index ? "L" : "M"}${x(wavelength).toFixed(2)},${(280 - normalizedPlanck(wavelength, temperature) * 205).toFixed(2)}`;
   }).join(" ");
-  return <section className="section" id="infrared"><div className="wrap">
-    <SectionHead eyebrow={content.eyebrow} title={content.title} sub={content.intro} />
-    <div className="mission-two-columns">
-      <figure className="spitzer-spectrum-figure">
+  return <section className="section mission-section" id="infrared"><div className="wrap">
+    <MissionSectionHeader eyebrow={content.eyebrow} title={content.title} description={content.intro} />
+    <div className="spitzer-grid">
+      <figure className="mission-panel spitzer-spectrum-figure">
         <svg viewBox="0 0 700 430" role="img" aria-label={content.diagram}>
           <rect x={x(0.38)} y="55" width={x(0.75) - x(0.38)} height="225" fill="#b1b4d91c" />
           <text x="65" y="30" fill="#c5bfd0" fontSize="14">{content.radiance}</text>
@@ -39,12 +39,12 @@ export default function SpitzerInfraredLab({ content }) {
         </svg>
         <figcaption>{content.note}</figcaption>
       </figure>
-      <article className="card spitzer-spectrum-controls">
+      <article className="mission-panel spitzer-spectrum-controls">
         <label htmlFor="spitzer-temperature">{content.temperature}: <strong>{format(temperature, 0)} K</strong></label>
         <input id="spitzer-temperature" type="range" min="50" max="1500" step="10" value={temperature} onChange={event => setTemperature(Number(event.target.value))} />
-        <div className="mission-orbit-range"><span>50 K</span><span>1 500 K</span></div>
+        <div className="spitzer-spectrum-range"><span>50 K</span><span>1 500 K</span></div>
         <div className="spitzer-spectrum-results" aria-live="polite"><span>{content.peak}</span><strong>{format(peak)} {content.microns}</strong></div>
-        <div className="mission-destination-buttons" role="group" aria-label={content.mode}>
+        <div className="mission-record-filters" role="group" aria-label={content.mode}>
           {["cold", "warm"].map(value => <button type="button" key={value} aria-pressed={mode === value} onClick={() => setMode(value)}>{content[value]}</button>)}
         </div>
         <p className="spitzer-spectrum-availability" role="status">{mode === "cold" ? content.coldAvailability : content.warmAvailability}</p>
@@ -54,7 +54,7 @@ export default function SpitzerInfraredLab({ content }) {
           </li>)}
         </ul>
         <p>{content.formula}</p><p>{content.explanation}</p>
-        <button type="button" className="btn ghost" onClick={() => { setTemperature(300); setMode("cold"); }}>{content.reset}</button>
+        <button type="button" className="mission-btn-secondary" onClick={() => { setTemperature(300); setMode("cold"); }}>{content.reset}</button>
       </article>
     </div>
   </div></section>;

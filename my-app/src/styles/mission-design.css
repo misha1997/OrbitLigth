@@ -1,0 +1,221 @@
+/* Mission page layout follows Fermi. Mission-specific styles own the diagrams,
+   instruments and accent colours; these roles own the shared page appearance. */
+@import "./mission-shared.css";
+div.mission-page {
+  --mission-accent: var(--psp-accent, #e8834d);
+  --mission-button-text: var(--bg);
+  background: none;
+}
+.mission-page.juno-page { --mission-accent: var(--juno-accent); }
+.mission-page.chandra-page { --mission-accent: var(--chandra-accent); }
+.mission-page.tess-page { --mission-accent: var(--tess-accent); }
+.mission-page.msgr-page { --mission-accent: var(--msgr-accent); }
+.mission-page.mgn-page { --mission-accent: var(--mgn-accent); }
+.mission-page.bepi-page { --mission-accent: var(--bepi-accent); }
+.mission-page.hyb2-page { --mission-accent: var(--hyb2-accent); }
+.mission-page.swift-page { --mission-accent: var(--swift-accent); --mission-button-text: #fff; }
+.mission-page.ecl-page { --mission-accent: var(--ecl-accent); --mission-button-text: #fff; }
+.mission-page.soho-page { --mission-accent: var(--soho-accent, #FCD34D); --mission-button-text: #090A14; }
+.mission-page.sdo-page { --mission-accent: var(--sdo-accent, #F59E0B); }
+.mission-page.fermi-page { --mission-accent: var(--fermi-accent, #C084FC); }
+.mission-page > .mission-hero { padding: 32px 0 36px; }
+.mission-page > .mission-section { padding: 32px 0 64px; }
+.mission-page .mission-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 0;
+}
+.mission-page .mission-hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(34px, 4.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -.01em;
+  margin: 10px 0 16px;
+  color: var(--text);
+}
+.mission-page .mission-hero-title > span {
+  color: var(--mission-accent);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  text-shadow: none;
+}
+.mission-page .mission-hero-description {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 520px;
+  margin: 0 0 24px;
+}
+.mission-page .mission-badge,
+.mission-page .mission-section-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  max-width: 100%;
+  white-space: normal;
+}
+.mission-page .mission-section-badge {
+  color: var(--mission-accent);
+  border: 1px solid color-mix(in srgb, var(--mission-accent) 28%, transparent);
+  background: color-mix(in srgb, var(--mission-accent) 8%, transparent);
+  margin-bottom: 12px;
+  box-shadow: none;
+}
+.mission-page .mission-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin: 0 0 24px;
+}
+.mission-page .mission-hero-fact {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  transform: none;
+}
+.mission-page .mission-fact-label {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+}
+.mission-page .mission-fact-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+.mission-page .mission-fact-value span { font-size: .85rem; font-weight: 400; color: var(--text-dim); }
+.mission-page .mission-hero-fact small { color: var(--text-dim); font: 11px/1.5 var(--font-mono); margin-top: 4px; }
+.mission-page p.mission-status-note { padding: 0; border: 0; background: none; margin: 0; max-width: 60ch; color: var(--text-dim); font: 13px/1.65 var(--font-body); }
+.mission-page .mission-status-note strong { display: inline; color: var(--mission-accent); }
+@media (min-width: 769px) {
+  .mission-page .mission-hero-facts--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.mission-page .mission-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 24px; }
+.mission-page .mission-hero-model { min-width: 0; }
+.mission-page .mission-hero-model .tele3d-hero-wrap { margin: 0; }
+.mission-page .mission-btn-primary,
+.mission-page .mission-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  max-width: 100%;
+  text-align: left;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.mission-page .mission-btn-primary { color: var(--mission-button-text); background: var(--mission-accent); border: 1px solid var(--mission-accent); }
+.mission-page .mission-btn-primary:hover { color: var(--mission-button-text); transform: translateY(-1px); box-shadow: 0 6px 24px color-mix(in srgb, var(--mission-accent) 35%, transparent); }
+.mission-page .mission-btn-secondary { color: var(--text); background: rgba(237,238,245,.03); border: 1px solid var(--border); }
+.mission-page .mission-btn-secondary:hover { color: var(--text); background: rgba(237,238,245,.07); border-color: rgba(237,238,245,.2); box-shadow: none; }
+.mission-page .mission-section-head { margin-bottom: 28px; }
+.mission-page .mission-section-head > div { flex-wrap: wrap; }
+.mission-page .mission-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  letter-spacing: -.01em;
+  margin: 10px 0 12px;
+}
+.mission-page .mission-section-description {
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  max-width: 640px;
+  margin: 0;
+}
+.mission-page .mission-gallery-archive { margin-top: 40px; }
+.mission-lightbox-details { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 12px 0; }
+.mission-lightbox-details dt { color: var(--text-dim); font-size: 12px; }
+.mission-lightbox-details dd { margin: 4px 0 0; color: var(--text); }
+.mission-page .mission-panel,
+.mission-page .mission-faq-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+}
+.mission-page .mission-module { padding: 0; }
+.mission-page .mission-layout-top { align-items: start; }
+.mission-page .mission-reference-note {
+  padding: 12px 18px;
+  margin: 0 0 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.mission-page .mission-reference-note a { color: var(--mission-accent); white-space: normal; }
+.mission-page .mission-faq-card { padding: 0; overflow: hidden; margin-bottom: 12px; }
+.mission-page .mission-faq-list { display: grid; gap: 12px; }
+.mission-page .mission-faq-list .mission-faq-card { margin-bottom: 0; }
+.mission-page .mission-faq-card summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; cursor: pointer; font-size: 15px; font-weight: 600; }
+.mission-page .mission-faq-card > p { padding: 0 22px 20px; margin: 0; color: var(--text-dim); font-size: 14px; line-height: 1.7; }
+.mission-page .mission-gallery-grid { gap: 16px; }
+.mission-page .mission-gallery-card { border-radius: 14px; }
+.mission-page .mission-gallery-card:hover { border-color: var(--mission-accent); }
+.mission-page .mission-stations,
+.mission-page .mission-source-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0 0 24px; }
+.mission-page .mission-stations li,
+.mission-page .mission-source-list a { display: block; padding: 20px 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); font-size: 13px; line-height: 1.6; }
+.mission-page .mission-source-list a { color: var(--text); height: 100%; text-decoration: none; }
+.mission-page .mission-source-list a:hover { border-color: var(--mission-accent); }
+.mission-page .mission-communications-calculator { padding: 24px; }
+.mission-page .mission-communications-calculator h3 { font-family: var(--font-display); font-size: 18px; margin: 0 0 12px; }
+.mission-page .mission-communications-calculator p { font-size: 14px; line-height: 1.65; color: var(--text-dim); }
+.mission-page .mission-communications-calculator label,
+.mission-page .mission-communications-calculator dt { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); }
+.mission-page .mission-communications-calculator input { accent-color: var(--mission-accent); margin: 16px 0; }
+.mission-page .mission-communications-calculator dd { font-family: var(--font-mono); font-size: 18px; margin: 8px 0 0; }
+/* Some sections own a wrap already; avoid a second 20px inset. */
+.mission-page [class$="-wrap"] :is(.mission-gallery, .mission-communications, .mission-sources) { padding-inline: 0; }
+@media (max-width: 1024px) {
+  .mission-page .mission-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .mission-page .mission-hero-model { width: 100%; max-width: 540px; justify-self: center; }
+}
+@media (max-width: 768px) {
+  .mission-page .mission-hero-facts { grid-template-columns: minmax(0, 1fr); }
+  .mission-page .mission-grid { grid-template-columns: minmax(0, 1fr); }
+  .mission-page .mission-grid--matrix { grid-template-columns: var(--mission-columns); }
+  .mission-page .mission-communications-calculator { padding: 20px; }
+}

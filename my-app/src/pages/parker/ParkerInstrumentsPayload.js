@@ -19,7 +19,7 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
       "Measures electric and magnetic fields, radio emissions, plasma waves, and electron density. Four deployable niobium C-103 alloy whip antennas protrude past the TPS heat shield directly into coronal plasma above 1,400°C, supplemented by dual fluxgate magnetometers and a search-coil sensor.",
     spec1KUk: "СПЕКТРАЛЬНИЙ ДІАПАЗОН:",
     spec1KEn: "SPECTRAL BAND:",
-    spec1V: "DC — 20 МГц",
+    spec1V: "DC — 20 MHz",
     spec1SubUk: "Радіо та плазмові хвилі",
     spec1SubEn: "Radio & plasma waves",
     spec2KUk: "ДИНАМІЧНИЙ ДІАПАЗОН:",
@@ -34,7 +34,7 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
     spec3SubEn: "Burst-mode shock fronts",
     spec4KUk: "МАСА НАВАНТАЖЕННЯ:",
     spec4KEn: "PAYLOAD MASS:",
-    spec4V: "12.8 кг",
+    spec4V: "12.8 kg",
     spec4SubUk: "Антени + DSP процесори",
     spec4SubEn: "Antennas + DSP package",
     breakthroughUk:
@@ -42,9 +42,9 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
     breakthroughEn:
       "Discovered magnetic switchbacks — rapid 180° flips in the coronal magnetic field that act as cosmic slingshots, accelerating solar wind plasma from 300 to over 600 km/s in seconds.",
     statusUk: "СТАТУС: ПОТІК АКТИВНИЙ / 100% КАЛІБРОВАНО",
-    statusEn: "STATUS: ACTIVE TELEMETRY / 100% CALIBRATED",
+    statusEn: "FIELDS INSTRUMENT REFERENCE",
     contractor: "UC Berkeley Space Sciences Lab",
-    rangeInfo: "DC — 20 МГц",
+    rangeInfo: "DC — 20 MHz",
   },
   {
     key: "tps",
@@ -88,7 +88,7 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
     statusUk: "СТАТУС: ТІНЬОВИЙ БАР'ЄР 100% НОМІНАЛ",
     statusEn: "STATUS: SHADOW BARRIER 100% NOMINAL",
     contractor: "Johns Hopkins APL",
-    rangeInfo: "до +1,377°C",
+    rangeInfo: "≤ 1,377 °C",
   },
   {
     key: "wispr",
@@ -117,7 +117,7 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
     spec2SubEn: "Rad-hard active pixel",
     spec3KUk: "ОПТИЧНИЙ СПЕКТР:",
     spec3KEn: "WAVELENGTH BAND:",
-    spec3V: "400 — 700 нм",
+    spec3V: "400 — 700 nm",
     spec3SubUk: "Видиме біле світло",
     spec3SubEn: "Visible white light",
     spec4KUk: "СПОЖИВАННЯ ПОТУЖНОСТІ:",
@@ -132,7 +132,7 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
     statusUk: "СТАТУС: ОПТИЧНА ФІКСАЦІЯ АКТИВНА",
     statusEn: "STATUS: OPTICAL CAPTURE ACTIVE",
     contractor: "Naval Research Laboratory",
-    rangeInfo: "400 — 700 нм",
+    rangeInfo: "400 — 700 nm",
   },
   {
     key: "sweap",
@@ -151,7 +151,7 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
       "Counts electrons, protons, and alpha particles to determine bulk plasma velocity, density, and temperature. Features the Solar Probe Cup (SPC), a tungsten Faraday cup peering past the heat shield directly into raw solar wind.",
     spec1KUk: "ДІАПАЗОН ЕНЕРГІЙ:",
     spec1KEn: "ENERGY RANGE:",
-    spec1V: "50 еВ — 100 кеВ",
+    spec1V: "50 eV — 100 keV",
     spec1SubUk: "Іони та електрони",
     spec1SubEn: "Ions & electrons",
     spec2KUk: "МАТЕРІАЛ ЧАШІ SPC:",
@@ -176,7 +176,7 @@ export const INSTRUMENTS_PAYLOAD_DATA = [
     statusUk: "СТАТУС: ПЛАЗМОВИЙ ПОТІК 100% НОМІНАЛ",
     statusEn: "STATUS: PLASMA STREAM 100% NOMINAL",
     contractor: "Smithsonian Astrophysical Observatory",
-    rangeInfo: "50 еВ — 100 кеВ",
+    rangeInfo: "50 eV — 100 keV",
   },
   {
     key: "isois",
@@ -278,7 +278,7 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
     INSTRUMENTS_PAYLOAD_DATA[0];
 
   return (
-    <div className="psp-wrap" id="instruments">
+    <div className="psp-wrap">
       {/* Category Tracker & Header with Metrics Pills */}
       <div
         className="psp-section-head"
@@ -321,15 +321,15 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ background: "rgba(10, 8, 18, 0.7)", padding: "8px 14px", borderRadius: 10, border: "1px solid var(--border)", display: "flex", justifyContent: "space-between", gap: 16, fontSize: 11, fontFamily: "var(--font-mono)" }}>
             <span style={{ color: "var(--text-dim)" }}>DRY / LAUNCH MASS:</span>
-            <span style={{ color: "var(--gold)", fontWeight: 700 }}>555 / 685 кг</span>
+            <span style={{ color: "var(--gold)", fontWeight: 700 }}>555 / 685 {isUk ? "кг" : "kg"}</span>
           </div>
           <div style={{ background: "rgba(10, 8, 18, 0.7)", padding: "8px 14px", borderRadius: 10, border: "1px solid var(--border)", display: "flex", justifyContent: "space-between", gap: 16, fontSize: 11, fontFamily: "var(--font-mono)" }}>
             <span style={{ color: "var(--text-dim)" }}>POWER & COOLING:</span>
-            <span style={{ color: "var(--psp-cyan)", fontWeight: 700 }}>~388 W • H₂O (3.7 л)</span>
+            <span style={{ color: "var(--psp-cyan)", fontWeight: 700 }}>~388 W • H₂O (3.7 {isUk ? "л" : "L"})</span>
           </div>
           <div style={{ background: "rgba(10, 8, 18, 0.7)", padding: "8px 14px", borderRadius: 10, border: "1px solid var(--border)", display: "flex", justifyContent: "space-between", gap: 16, fontSize: 11, fontFamily: "var(--font-mono)" }}>
             <span style={{ color: "var(--text-dim)" }}>HEAT SHIELD (TPS):</span>
-            <span style={{ color: "#ffffff", fontWeight: 700 }}>11.4 см C-C • Ø 2.3 м</span>
+            <span style={{ color: "#ffffff", fontWeight: 700 }}>11.4 {isUk ? "см" : "cm"} C-C • Ø 2.3 m</span>
           </div>
         </div>
       </div>
@@ -369,7 +369,7 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
       </div>
 
       {/* Main 2-Column Interactive HUD Display & Dossier Viewport */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 28, alignItems: "stretch", marginBottom: 32 }}>
+      <div className="mission-grid" style={{ display: "grid", "--mission-columns": "1.1fr 0.9fr", gap: 28, alignItems: "stretch", marginBottom: 32 }}>
         {/* Left: Schematic Frame with Crosshairs, Vignette & Pins */}
         <div className="psp-glass-panel" style={{ padding: 22, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
           {/* Top HUD Header */}
@@ -471,7 +471,7 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
           </div>
 
           {/* Bottom Telemetry HUD Bar */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10, marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--border)", fontSize: 10, fontFamily: "var(--font-mono)" }}>
+          <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(3, 1fr)", gap: 10, marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--border)", fontSize: 10, fontFamily: "var(--font-mono)" }}>
             <div style={{ background: "var(--panel)", padding: 8, borderRadius: 8, border: "1px solid var(--border)" }}>
               <span style={{ color: "var(--text-dim)", display: "block" }}>ORIENTATION:</span>
               <span style={{ color: "var(--gold)", fontWeight: 700 }}>Solar-Pointing -12°</span>
@@ -508,7 +508,7 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
             </p>
 
             {/* 2x2 Metric Data Grid */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 10, borderTop: "1px solid var(--border)", paddingTop: 14, marginBottom: 16 }}>
+            <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(2, 1fr)", gap: 10, borderTop: "1px solid var(--border)", paddingTop: 14, marginBottom: 16 }}>
               <div style={{ background: "var(--panel)", padding: 10, borderRadius: 10, border: "1px solid var(--border)" }}>
                 <div style={{ fontSize: 9, fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}>
                   {isUk ? current.spec1KUk : current.spec1KEn}
@@ -609,7 +609,7 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
           </span>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
+        <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(auto-fit, minmax(220px, 1fr))", gap: 14 }}>
           {INSTRUMENTS_PAYLOAD_DATA.slice(0, 4).map((item) => (
             <div
               key={item.key}
@@ -655,7 +655,7 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 10, borderBottom: "1px solid var(--border)", marginBottom: 14, flexWrap: "wrap", gap: 8, fontSize: 11, fontFamily: "var(--font-mono)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--text)", fontWeight: 700 }}>
             <span className="psp-dot pulse cyan" />
-            <span>SOLAR ARRAY POWER & THERMAL ALLOCATION • ~388 W ПОВНЕ ЕНЕРГОЗАБЕЗПЕЧЕННЯ</span>
+            <span>{isUk ? "РОЗПОДІЛ ПОТУЖНОСТІ · ~388 Вт" : "SOLAR ARRAY POWER ALLOCATION · ~388 W"}</span>
           </div>
           <span style={{ color: "var(--text-dim)" }}>
             {isUk ? "Перигелій: крила сховані на 95% під тінь TPS" : "Perihelion: wings 95% retracted in shadow"}
@@ -672,7 +672,7 @@ export default function ParkerInstrumentsPayload({ onOpen3D }) {
         </div>
 
         {/* Legend */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 10, fontSize: 11, fontFamily: "var(--font-mono)" }}>
+        <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(auto-fit, minmax(160px, 1fr))", gap: 10, fontSize: 11, fontFamily: "var(--font-mono)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ width: 10, height: 10, borderRadius: 2, background: "var(--gold)", flexShrink: 0 }} />
             <span style={{ color: "var(--text-dim)" }}>{isUk ? "Наукові прилади:" : "Payload:"} <strong style={{ color: "#fff" }}>115 W (30%)</strong></span>

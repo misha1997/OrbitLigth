@@ -86,9 +86,9 @@ export default function ParkerTpsThermal() {
   if (depth <= 0.05) {
     matName = isUk ? "Кераміка Al₂O₃" : "Al₂O₃ Ceramic";
     matRole = isUk ? "Відбивний екран (99%)" : "Reflective Facecoat (99%)";
-    matDensity = "3.95 г/см³";
+    matDensity = isUk ? "3,95 г/см³" : "3.95 g/cm³";
     matPorosity = isUk ? "Порожнечі: 0%" : "Void: 0%";
-    matConductivity = "25.0 Вт/(м·К)";
+    matConductivity = isUk ? "25,0 Вт/(м·К)" : "25.0 W/(m·K)";
   } else if (depth <= 0.2) {
     matName = isUk ? "Пластина C-C" : "C-C Face Sheet";
     matRole = isUk ? "Фронтальна матриця" : "Frontal Substrate";
@@ -114,7 +114,7 @@ export default function ParkerTpsThermal() {
   const markerY = 15 + Math.pow(depth / 11.4, 0.6) * 95;
 
   return (
-    <div className="psp-wrap" id="tps-thermal">
+    <div className="psp-wrap">
       {/* Header Block */}
       <div className="psp-section-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: 16 }}>
         <div>
@@ -156,7 +156,7 @@ export default function ParkerTpsThermal() {
       </div>
 
       {/* Main Interactive Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "1.1fr 0.9fr", gap: 32, alignItems: "start", marginBottom: 32 }}>
+      <div className="mission-grid" style={{ display: "grid", "--mission-columns": "1.1fr 0.9fr", gap: 32, alignItems: "start", marginBottom: 32 }}>
         {/* Left Side: Layer Stack */}
         <div className="psp-glass-panel" style={{ padding: 28 }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", paddingBottom: 16, borderBottom: "1px solid var(--border)", marginBottom: 20 }}>
@@ -237,9 +237,9 @@ export default function ParkerTpsThermal() {
               style={{ width: "100%", accentColor: "var(--psp-accent)", cursor: "pointer" }}
             />
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--text-dim)", marginTop: 6 }}>
-              <span>0.0 см (Лицьовий бік)</span>
-              <span>5.7 см (Серцевина піни)</span>
-              <span>11.4 см (Тіньовий борт)</span>
+              <span>{isUk ? "0,0 см (лицьовий бік)" : "0.0 cm (sunward side)"}</span>
+              <span>{isUk ? "5,7 см (серцевина піни)" : "5.7 cm (foam core)"}</span>
+              <span>{isUk ? "11,4 см (тіньовий бік)" : "11.4 cm (shaded side)"}</span>
             </div>
           </div>
         </div>
@@ -248,7 +248,7 @@ export default function ParkerTpsThermal() {
         <div className="psp-glass-panel" style={{ padding: 28 }}>
           <div style={{ borderBottom: "1px solid var(--border)", paddingBottom: 16, marginBottom: 20 }}>
             <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: "var(--psp-accent)", textTransform: "uppercase" }}>
-              {isUk ? "ДАТЧИК ТЕМПЕРАТУРИ В РЕАЛЬНОМУ ЧАСІ" : "REAL-TIME TEMPERATURE TELEMETRY"}
+              {isUk ? "РОЗРАХУНКОВА ТЕМПЕРАТУРА" : "MODELLED TEMPERATURE"}
             </span>
             <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginTop: 6 }}>
               <span style={{ fontFamily: "var(--font-display)", fontSize: "2.6rem", fontWeight: 800, color: currentTempC > 800 ? "var(--psp-flare)" : currentTempC > 200 ? "var(--gold)" : "var(--psp-cyan)" }}>
@@ -295,7 +295,7 @@ export default function ParkerTpsThermal() {
           </div>
 
           {/* Material Physical Specs */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 12 }}>
+          <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(2, 1fr)", gap: 12 }}>
             <div style={{ background: "rgba(10, 8, 18, 0.6)", padding: 12, borderRadius: 10, border: "1px solid var(--border)" }}>
               <div style={{ fontSize: 9, fontFamily: "var(--font-mono)", color: "var(--text-dim)" }}>
                 {isUk ? "МАТЕРІАЛ ШАРУ" : "LAYER MATERIAL"}
@@ -396,7 +396,7 @@ export default function ParkerTpsThermal() {
             <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 11, fontFamily: "var(--font-mono)", color: "var(--psp-cyan)", marginBottom: 4 }}>
               <span className="psp-dot pulse cyan" />
               <span style={{ fontWeight: 700, letterSpacing: "0.08em" }}>
-                LIVE TPS SENSORS ARRAY // 10 HZ CALIBRATED
+                {isUk ? "МОДЕЛЬ ТЕПЛОВОГО ЩИТА TPS" : "TPS HEAT SHIELD MODEL"}
               </span>
             </div>
             <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
@@ -408,11 +408,11 @@ export default function ParkerTpsThermal() {
           <div style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: "var(--text-dim)", display: "flex", gap: 12 }}>
             <span>{isUk ? "Семплування: 10 Hz" : "Sampling: 10 Hz"}</span>
             <span>•</span>
-            <span style={{ color: "var(--psp-cyan)" }}>DSN HORIZONS CALIBRATED</span>
+            <span style={{ color: "var(--psp-cyan)" }}>{isUk ? "НАВЧАЛЬНА МОДЕЛЬ" : "EDUCATIONAL MODEL"}</span>
           </div>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: 14 }}>
+        <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(auto-fit, minmax(160px, 1fr))", gap: 14 }}>
           {[
             {
               id: "TC-01",

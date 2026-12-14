@@ -1,0 +1,385 @@
+/* ==========================================================================
+   BepiColombo Mission Stylesheet (ESA / JAXA Joint Mission to Mercury)
+   ========================================================================== */
+
+:root {
+  --bepi-accent: #38BDF8;
+  --bepi-accent-glow: rgba(56, 189, 248, 0.28);
+  --bepi-accent-subtle: rgba(56, 189, 248, 0.1);
+  --bepi-cyan: #00F0FF;
+  --bepi-cyan-glow: rgba(0, 240, 255, 0.25);
+  --bepi-gold: #FCD34D;
+  --bepi-gold-glow: rgba(252, 211, 77, 0.25);
+  --bepi-heat: #FF6B4A;
+  --bepi-heat-glow: rgba(255, 107, 74, 0.3);
+  --bepi-plasma: #818CF8;
+  --bepi-ion: #38BDF8;
+}
+
+@keyframes bepiPulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.5); opacity: 0.35; }
+}
+
+@keyframes bepiIonGlow {
+  0%, 100% { opacity: 0.6; filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.6)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.9)); }
+}
+
+.bepi-page {
+  position: relative;
+  width: 100%;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.14), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 40%, rgba(252, 211, 77, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 30% at 15% 75%, rgba(129, 140, 248, 0.08), transparent 50%);
+}
+
+.bepi-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.bepi-glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bepi-glass-panel:hover {
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.bepi-glass-panel-glow {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.12);
+}
+
+.bepi-glass-pill {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bepi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bepi-badge-accent {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--bepi-accent);
+}
+
+.bepi-badge-gold {
+  background: rgba(252, 211, 77, 0.1);
+  border: 1px solid rgba(252, 211, 77, 0.3);
+  color: var(--bepi-gold);
+}
+
+.bepi-badge-cyan {
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  color: var(--bepi-cyan);
+}
+
+.bepi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.bepi-dot.pulse {
+  animation: bepiPulseDot 2s infinite ease-in-out;
+}
+
+.bepi-dot.accent { background: var(--bepi-accent); box-shadow: 0 0 8px var(--bepi-accent); }
+.bepi-dot.cyan { background: var(--bepi-cyan); box-shadow: 0 0 8px var(--bepi-cyan); }
+.bepi-dot.gold { background: var(--bepi-gold); box-shadow: 0 0 8px var(--bepi-gold); }
+.bepi-dot.heat { background: var(--bepi-heat); box-shadow: 0 0 8px var(--bepi-heat); }
+
+.bepi-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 16px;
+  margin-bottom: 28px;
+  border-radius: 10px;
+  background: rgba(18, 20, 42, 0.65);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.bepi-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bepi-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 960px) {
+  .bepi-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.bepi-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: #FFFFFF;
+}
+
+.bepi-hero-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 0 0 24px;
+}
+
+.bepi-telemetry-cluster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .bepi-telemetry-cluster {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bepi-telemetry-item {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  background: rgba(18, 20, 42, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.bepi-telemetry-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.bepi-telemetry-v {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.bepi-telemetry-v span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+.bepi-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.bepi-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  color: #06111e;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.3);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.bepi-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.45);
+}
+
+.bepi-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(18, 20, 42, 0.8);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.bepi-btn-secondary:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.bepi-milestones-bar {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: rgba(18, 20, 42, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.bepi-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .bepi-milestone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .bepi-milestone-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bepi-milestone-card {
+  padding: 14px;
+  background: rgba(18, 20, 42, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.bepi-milestone-card:hover {
+  border-color: rgba(56, 189, 248, 0.35);
+  transform: translateY(-2px);
+}
+
+.bepi-milestone-card.active {
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.06);
+}
+
+.bepi-section-head {
+  margin-bottom: 28px;
+}
+
+.bepi-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+  color: #FFFFFF;
+}
+
+.bepi-section-sub {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-width: 780px;
+  margin: 0;
+}
+
+.bepi-faq-card {
+  background: rgba(18, 20, 42, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.bepi-faq-card[open] {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(18, 20, 42, 0.85);
+}
+
+.bepi-faq-card summary {
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bepi-faq-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.bepi-faq-card p {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-dim);
+}

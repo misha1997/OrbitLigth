@@ -80,7 +80,7 @@ export default function ParkerDsnBay() {
       </div>
 
       {/* DSN Stations Grid */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
+      <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
         {DSN_STATIONS.map((station) => (
           <div key={station.id} className="psp-glass-panel" style={{ padding: 24, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
             <div>

@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import LocalizedLink from "../components/primitives/LocalizedLink";
+import MissionCardPreview from "../components/missions/MissionCardPreview";
 import { MISSIONS } from "../lib/missions";
 import { getMissionPreviews } from "../lib/api";
 import { useSeo } from "../hooks/useSeo";
@@ -44,13 +45,7 @@ export default function Missions() {
               const img = previews[m.key]?.image_url || m.img;
               const body = (
                 <>
-                  <div className="mission-visual-wrap">
-                    {img ? (
-                      <img className="mission-photo" src={img} alt={t(m.labelKey)} loading="lazy" decoding="async" />
-                    ) : (
-                      <span className="mission-icon" style={{ color: m.accent }}>{m.icon}</span>
-                    )}
-                  </div>
+                  <MissionCardPreview src={img} alt={t(m.labelKey)} icon={m.icon} accent={m.accent} />
                   <div>
                     <div className="mission-card-head">
                       <h3>{t(m.labelKey)}</h3>

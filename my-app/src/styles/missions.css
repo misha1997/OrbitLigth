@@ -93,7 +93,8 @@
   background: rgba(79, 209, 197, .08);
 }
 
-.mission-badge.status-ended {
+.mission-badge.status-ended,
+.mission-badge.status-unconfirmed {
   color: var(--text-dim);
   border: 1px solid var(--border);
   background: rgba(237, 238, 245, .03);

@@ -9,6 +9,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from datetime import date
+
+import requests
 
 from fastapi import APIRouter, Query, Request, HTTPException, Path
 from fastapi.responses import JSONResponse
@@ -399,6 +402,12 @@ async def mission_previews():
     return await data.get_mission_previews_api()
 
 
+@router.get("/missions/soho/live")
+async def soho_live():
+    """Live SOHO LASCO coronagraph & EIT extreme UV solar imagery and L1 telemetry."""
+    return await asyncio.to_thread(data.get_soho_live)
+
+
 @router.get("/missions/{mission}/ephemeris")
 async def mission_ephemeris(mission: str):
     """Cached geometric states, not spacecraft engineering telemetry."""
@@ -406,6 +415,41 @@ async def mission_ephemeris(mission: str):
     if mission not in MISSIONS:
         raise HTTPException(status_code=404, detail="Unknown mission")
     return await asyncio.to_thread(get_mission_ephemeris, mission)
+
+
+@router.get("/missions/swift/light-curve")
+async def swift_light_curve(event: str = Query("090423", pattern=r"^\d{6}[A-Z]?$")):
+    """The calibrated UKSSDC XRT count-rate series and its source products."""
+    from services.mission_archive import swift_curve
+
+    try:
+        result = await asyncio.to_thread(swift_curve, event)
+    except (requests.RequestException, ValueError) as exc:
+        raise HTTPException(status_code=503, detail="UKSSDC temporarily unavailable") from exc
+    if not result.get("target_id"):
+        raise HTTPException(status_code=404, detail="Burst not found in the UKSSDC index")
+    return result
+
+
+@router.get("/missions/{mission}/archive")
+async def mission_archive(
+    mission: str,
+    dataset: str = Query(..., max_length=24),
+    product: str = Query("", max_length=180, pattern=r"^[A-Za-z0-9_.:+-]*$"),
+    observed: date | None = Query(None, description="UTC observation start date"),
+    after: str = Query("", max_length=40, pattern=r"^[0-9T:Z.\-]*$"),
+):
+    """Search a public PDS4 collection by identifier or observation date."""
+    from services.mission_archive import COLLECTIONS, pds_products
+
+    if dataset not in COLLECTIONS.get(mission, {}):
+        raise HTTPException(status_code=404, detail="Unknown mission collection")
+    try:
+        return await asyncio.to_thread(
+            pds_products, mission, dataset, product, observed.isoformat() if observed else "", after,
+        )
+    except (requests.RequestException, ValueError, TypeError, KeyError, AttributeError) as exc:
+        raise HTTPException(status_code=503, detail="Planetary archive temporarily unavailable") from exc
 
 
 @router.get("/comets")

@@ -8,7 +8,7 @@
       { "label": "Launch", "value": "25 Aug 2003", "note": "Delta II · Cape Canaveral" },
       { "label": "Primary mirror", "value": "0.85 m", "note": "Beryllium optics designed for low temperatures" },
       { "label": "Science instruments", "value": "3", "note": "IRAC · IRS · MIPS" },
-      { "label": "Cold-phase coverage", "value": "3.6–160 µm", "note": "Across the instruments’ imaging and spectral capabilities" }
+      { "label": "Imaging channels", "value": "3.6–160 µm", "note": "Nominal wavelengths for IRAC and MIPS in the cold phase" }
     ],
     "exploration": {
       "nav": "Explore the infrared", "eyebrow": "Four windows on Spitzer’s science", "title": "What does invisible light reveal?",
@@ -47,7 +47,7 @@
       { "title": "Measuring alien worlds", "body": "Watching planets transit or disappear behind their stars helped separate tiny planetary signals from starlight. Spitzer’s long observations were important in establishing the TRAPPIST-1 system.", "source": "https://science.nasa.gov/missions/spitzer/10-things-spitzer-taught-us-about-exoplanets/" },
       { "title": "A rich afterlife for stellar material", "body": "In the Helix Nebula, infrared images reveal gas and dust associated with a dying star. Assigned image colours distinguish wavelength bands and physical components that our eyes cannot see directly.", "source": "https://science.nasa.gov/photojournal/comets-kick-up-dust-in-helix-nebula/" }
     ],
-    "instrumentIntro": "Spitzer had three science instruments. The fourth card describes the cooling system that supported them, rather than another science payload.",
+    "instrumentIntro": "Select a part of the telescope to see how its optics, cooling, power and control systems worked together.",
     "instruments": [
       { "name": "IRAC", "body": "The Infrared Array Camera imaged at 3.6, 4.5, 5.8 and 8 µm during the cold mission." },
       { "name": "IRS", "body": "The Infrared Spectrograph separated mid-infrared light into spectra to investigate physical conditions and composition." },
@@ -62,6 +62,7 @@
     ],
     "communication": { "eyebrow": "An observatory moving away from Earth", "title": "Infrared measurements, radio messages", "body": "Spitzer orbited the Sun in an Earth-trailing orbit. It returned observations through NASA’s Deep Space Network; distance and spacecraft orientation increasingly constrained operations near the mission’s end.", "note": "The calculator uses an example Earth–spacecraft distance. Spitzer is decommissioned; this is not a live location, contact or infrared observing measurement.", "source": "https://www.nasa.gov/news-release/nasas-spitzer-space-telescope-ends-mission-of-astronomical-discovery/" },
     
+    "guideTitle": "Spitzer science guide",
     "faq": [
       { "question": "Is Spitzer still observing?", "answer": "No. The mission ended on 30 January 2020. Later publications and images can use its stored measurements, so a new release date does not imply new spacecraft observations." },
       { "question": "Was the warm mission at room temperature?", "answer": "No. Warm refers to a change from the colder helium-cooled phase. The telescope was still around 28.6 K, approximately −245 °C, kept cold through passive cooling." },
@@ -73,6 +74,13 @@
       { "title": "Orion: a shared infrared view", "alt": "Combined Spitzer and Herschel infrared view of star-forming clouds in Orion", "body": "Released in 2012, this image combines Spitzer and ESA’s Herschel observations. Different infrared bands reveal young stars and their dusty surroundings." },
       { "title": "TRAPPIST-1: seven imagined worlds", "alt": "Artist’s lineup of the seven Earth-size planets of TRAPPIST-1", "body": "This 2017 artist’s concept is based on knowledge available at the time. The depicted oceans, clouds and surface appearances are imagined, not resolved observations." }
     ],
-    "sourceNote": "Mission history, instrument facts, the 3D model and imagery are based on NASA/JPL and archive materials with original credits. The chapter diagram and blackbody experiment use synthetic examples, not a fit to a Spitzer observation."
+    "sourceDescriptions": [
+      "NASA JPL’s mission overview covers the observatory, its flight and major discoveries.",
+      "The mission press kit lists instrument passbands and the key spacecraft specifications.",
+      "NASA’s account of the last day of operations and the scientific legacy of Spitzer.",
+      "NASA’s overview of results from transit and eclipse observations of planets beyond the Solar System.",
+      "The observatory handbook describes the optics, thermal design and instrument capabilities."
+    ],
+    "sourceNote": "NASA and JPL document the mission, instruments and discoveries. JPL Horizons provides the historical position samples, and the infrared experiment uses an ideal blackbody model."
   }
 }

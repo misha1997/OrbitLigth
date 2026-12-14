@@ -1,0 +1,50 @@
+.mission-page { min-width: 0; overflow-wrap: anywhere; }
+.mission-gallery, .mission-communications, .mission-sources { max-width: 1180px; margin-inline: auto; padding-inline: 20px; }
+.mission-page *, .mission-dialog * { box-sizing: border-box; min-width: 0; }
+.mission-page img, .mission-page canvas, .mission-page svg { max-width: 100%; }
+.mission-page .mission-grid { display: grid; grid-template-columns: var(--mission-columns); min-width: 0; }
+.mission-page .mission-grid > * { min-width: 0; }
+.mission-page input[type="range"] { max-width: 100%; }
+.mission-page button, .mission-dialog button { touch-action: manipulation; }
+.mission-page :is(button, a, input, summary):focus-visible, .mission-dialog :is(button, a, input):focus-visible {
+  outline: 2px solid #67e8f9; outline-offset: 4px;
+}
+.mission-dialog { position: fixed; inset: 0; margin: auto; border: 1px solid var(--border); padding: 24px;
+  width: min(960px, calc(100% - 24px)); max-width: none; max-height: calc(100dvh - 24px);
+  color: var(--text); background: #090d1a; border-radius: 16px; overflow: auto; }
+.mission-dialog::backdrop { background: #030712e8; }
+.mission-dialog.mission-model-fullscreen { width: 100%; height: 100dvh; max-height: none; padding: 0; border: 0; margin: 0; }
+.mission-model-dialog { width: 100%; height: 100dvh; max-height: none; margin: 0; border: 0; border-radius: 0;
+  display: flex; flex-direction: column; gap: 16px; }
+.mission-model-dialog .tele3d-canvas-wrap { position: relative; inset: auto; flex: 1; min-height: 200px; }
+.mission-lightbox-header { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.mission-lightbox-header h3 { margin: 0 0 16px; }
+.mission-dialog button { border: 1px solid var(--border); color: var(--text); background: #192239; border-radius: 8px; padding: 10px 14px; cursor: pointer; }
+.mission-lightbox img { display: block; max-width: 100%; max-height: 60dvh; width: auto; height: auto; margin: auto; object-fit: contain; }
+.mission-lightbox-controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; }
+.mission-gallery h2 { font-size: clamp(24px, 3vw, 32px); }
+.mission-gallery > p { color: var(--text-dim); max-width: 760px; }
+.mission-gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
+.mission-gallery-card { text-align: left; background: var(--panel); color: var(--text); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden; padding: 0; cursor: pointer; font: inherit; }
+.mission-gallery-card img { display: block; width: 100%; height: 200px; object-fit: cover; }
+.mission-gallery-caption { padding: 16px; display: grid; gap: 8px; }
+.mission-gallery-caption > span { font-size: 12px; color: var(--text-dim); }
+.mission-gallery-card--panorama { grid-column: 1 / -1; }
+.mission-gallery-card--panorama img { height: auto; aspect-ratio: 2 / 1; object-fit: contain; background: #000; }
+@media (min-width: 750px) {
+  .mission-gallery-grid--panoramic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mission-gallery-card--panorama { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: center; }
+}
+.mission-reference-note { color: var(--text-dim); font-size: 13px; line-height: 1.6; margin: 12px 0 24px; }
+.mission-dialog-loading { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; background: #05060df2; color: var(--text); }
+@media (max-width: 760px) {
+  .mission-page .mission-grid { grid-template-columns: minmax(0, 1fr); }
+  .mission-page .mission-grid--matrix { grid-template-columns: var(--mission-columns); }
+  .mission-page [class$="-3d-header"] { flex-wrap: wrap; gap: 12px; }
+  .mission-page [class$="-hero-metrics"] { grid-template-columns: 1fr; }
+  .mission-dialog { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mission-page *, .mission-dialog * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

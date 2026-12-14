@@ -7,7 +7,12 @@
     "status": {
       "title": "Final commissioning phase",
       "sub": "NASA reports successful observatory and primary-instrument checkout. The current work characterises performance through test observations before routine science.",
-      "updated": "Checked 30 October 2026 · latest NASA status report: 22 October",
+      "updated": "NASA update · 1 December 2026",
+      "firstImages": {
+        "date": "1 December 2026",
+        "title": "NASA announces the first images",
+        "body": "NASA scheduled the release for 7 December 2026, during AGU26. Commissioning continues through December, with formal science operations planned for 1 January 2027."
+      },
       "commissioning": {
         "date": "22 October 2026",
         "title": "Science commissioning begins",
@@ -92,7 +97,7 @@
       "note": "These are ground preparation photographs, not Roman’s astronomical observations."
     },
     "orbit": {
-      "sub": "Roman is travelling toward Sun–Earth L2, around 1.5 million km from Earth. NASA’s 14 September trajectory update targets orbital insertion in early December 2026."
+      "sub": "Roman completed the transfer to the Sun–Earth L2 region, about 1.5 million km from Earth. This model shows the planned shape of its orbital path."
     },
     "news": {
       "error": "Mission news is temporarily unavailable. The dated NASA status reports above remain available."

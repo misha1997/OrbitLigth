@@ -1,0 +1,427 @@
+/* ==========================================================================
+   MESSENGER Mission Stylesheet (Mercury Surface, Space Environment,
+   Geochemistry, and Ranging)
+   NEOwatch Design System:
+   - Fonts: --font-display ('Unbounded'), --font-body ('Inter'), --font-mono ('IBM Plex Mono')
+   - Colors: --bg (#090A14), --panel (rgba(18, 20, 42, 0.7)), --panel-solid (#0f1123),
+             --border (rgba(255, 255, 255, 0.08)), --text (#EDEEF5), --text-dim (#8B90AC),
+             --gold (#E8B94D), --teal (#4FD1C5), --coral (#FF6B4A)
+   - Mission Accent: #38BDF8 (Ice-Cyan) & #F59E0B (Solar Flare Gold at 0.31 AU)
+   ========================================================================== */
+
+:root {
+  --msgr-accent: #38BDF8;
+  --msgr-accent-glow: rgba(56, 189, 248, 0.28);
+  --msgr-accent-subtle: rgba(56, 189, 248, 0.1);
+  --msgr-cyan: #00F0FF;
+  --msgr-cyan-glow: rgba(0, 240, 255, 0.25);
+  --msgr-gold: #F59E0B;
+  --msgr-gold-glow: rgba(245, 158, 11, 0.25);
+  --msgr-heat: #FF6B4A;
+  --msgr-heat-glow: rgba(255, 107, 74, 0.3);
+  --msgr-ice: #22D3EE;
+  --msgr-ice-glow: rgba(34, 211, 238, 0.3);
+  --msgr-iron: #94A3B8;
+  --msgr-teal: #4FD1C5;
+}
+
+/* Animations */
+@keyframes msgrFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(0.4deg); }
+}
+
+@keyframes msgrPulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.5); opacity: 0.35; }
+}
+
+@keyframes msgrSpinSlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes msgrLaserPulse {
+  0% { opacity: 0.2; transform: scaleY(0.7); }
+  50% { opacity: 1; transform: scaleY(1.05); }
+  100% { opacity: 0.2; transform: scaleY(0.7); }
+}
+
+/* Base Wrapper & Containers */
+.msgr-page {
+  position: relative;
+  width: 100%;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 85% 40%, rgba(245, 158, 11, 0.08), transparent 60%),
+    radial-gradient(ellipse 50% 30% at 15% 75%, rgba(34, 211, 238, 0.06), transparent 50%);
+}
+
+.msgr-wrap {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+/* Glass Panels */
+.msgr-glass-panel {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.msgr-glass-panel-glow {
+  background: var(--panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+.msgr-glass-pill {
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
+}
+
+/* Meta telemetry header bar */
+.msgr-meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 16px;
+  background: rgba(18, 20, 42, 0.55);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  margin-bottom: 24px;
+}
+
+.msgr-meta-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-dim);
+}
+
+/* Hero Section */
+.msgr-hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+  .msgr-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.msgr-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  color: #fff;
+}
+
+.msgr-hero-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 0 0 24px;
+  max-width: 620px;
+}
+
+.msgr-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.msgr-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #030816;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.msgr-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(56, 189, 248, 0.5);
+  color: #000;
+}
+
+.msgr-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(18, 20, 42, 0.7);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.msgr-btn-secondary:hover {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Telemetry Cluster */
+.msgr-telemetry-cluster {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+@media (max-width: 640px) {
+  .msgr-telemetry-cluster {
+    grid-template-columns: 1fr;
+  }
+}
+
+.msgr-telemetry-item {
+  background: rgba(18, 20, 42, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.msgr-telemetry-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.msgr-telemetry-v {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.msgr-telemetry-v span {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim);
+  margin-left: 4px;
+}
+
+/* Milestones Bar */
+.msgr-milestones-bar {
+  background: rgba(18, 20, 42, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-top: 24px;
+}
+
+.msgr-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.msgr-milestone-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.msgr-milestone-card:hover {
+  background: rgba(56, 189, 248, 0.06);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.msgr-milestone-card.active {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.05);
+}
+
+/* Headings & Badges */
+.msgr-section-head {
+  margin-bottom: 24px;
+}
+
+.msgr-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.2vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+  color: #fff;
+}
+
+.msgr-section-sub {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0;
+}
+
+.msgr-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.msgr-badge-accent {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--msgr-accent);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.msgr-badge-cyan {
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--msgr-cyan);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.msgr-badge-gold {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--msgr-gold);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.msgr-badge-heat {
+  background: rgba(255, 107, 74, 0.12);
+  color: var(--msgr-heat);
+  border: 1px solid rgba(255, 107, 74, 0.3);
+}
+
+.msgr-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.msgr-dot.pulse {
+  animation: msgrPulseDot 2s infinite ease-in-out;
+}
+
+.msgr-dot.accent { background: var(--msgr-accent); box-shadow: 0 0 8px var(--msgr-accent); }
+.msgr-dot.cyan { background: var(--msgr-cyan); box-shadow: 0 0 8px var(--msgr-cyan); }
+.msgr-dot.gold { background: var(--msgr-gold); box-shadow: 0 0 8px var(--msgr-gold); }
+.msgr-dot.heat { background: var(--msgr-heat); box-shadow: 0 0 8px var(--msgr-heat); }
+.msgr-dot.ice { background: var(--msgr-ice); box-shadow: 0 0 8px var(--msgr-ice); }
+
+/* FAQ Accordion */
+.msgr-faq-card {
+  background: rgba(18, 20, 42, 0.65);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.msgr-faq-card[open] {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(18, 20, 42, 0.85);
+}
+
+.msgr-faq-card summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+}
+
+.msgr-faq-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.msgr-faq-toggle {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--msgr-accent);
+  transition: transform 0.2s ease;
+}
+
+.msgr-faq-card[open] .msgr-faq-toggle {
+  transform: rotate(45deg);
+}
+
+.msgr-faq-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 14px 0 0;
+}

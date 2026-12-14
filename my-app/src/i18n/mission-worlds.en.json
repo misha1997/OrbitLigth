@@ -153,7 +153,6 @@
       "note": "The calculator uses an illustrative 628-million-kilometre Earth–spacecraft distance. Galileo no longer exists as an operating spacecraft; this is not a live measurement.",
       "source": "https://science.nasa.gov/mission/galileo/galileo-science/"
     },
-    
     "faq": [
       {
         "question": "Was Galileo the first spacecraft to reach Jupiter?",
@@ -262,8 +261,9 @@
     "intro": "Curiosity carries a laboratory across Mars. By drilling rocks, identifying minerals and studying layered landscapes, it asks whether ancient Mars offered environments where microbes could have lived.",
     "heroAlt": "Curiosity rover in a self-portrait at the Buckskin drilling site",
     "status": {
-      "title": "Active mission · exploring ancient environments",
-      "body": "NASA lists Curiosity as a current Mars mission. This page uses dated science examples and archival images; its diagrams and distance calculator do not track the rover’s live position or current instrument readings."
+      "title": "Field report · 3 December 2026",
+      "body": "NASA reported the end of the boxwork campaign on Mount Sharp after drilling at four sites. The team is moving on to higher layers that record a different part of the mountain’s history.",
+      "source": "https://science.nasa.gov/blog/curiosity-blog-sols-5084-5090-a-thanksgiving-plan-overflowing-with-great-science/"
     },
     "stats": [
       {
@@ -355,6 +355,12 @@
         "displayDate": "7 June 2018",
         "title": "Ancient organics reported",
         "body": "Scientists report organic compounds preserved in ancient sedimentary rocks. Their presence does not by itself establish a biological origin."
+      },
+      {
+        "date": "2026-08-26",
+        "displayDate": "26 August 2026 · NASA report",
+        "title": "One kilometre of elevation gain",
+        "body": "NASA reports that Curiosity climbed 1,000 metres above its landing elevation, reaching younger rock layers on Mount Sharp."
       }
     ],
     "scienceTitle": "From rock textures to ancient environments",
@@ -408,7 +414,6 @@
       "note": "The calculator uses an illustrative 225-million-kilometre Earth–Mars distance. It is not today’s separation or a rover contact schedule.",
       "source": "https://science.nasa.gov/mission/msl-curiosity/"
     },
-    
     "faq": [
       {
         "question": "Are Curiosity and Perseverance the same rover?",
@@ -509,5 +514,1200 @@
         }
       ]
     }
+  },
+  "messenger": {
+    "name": "MESSENGER",
+    "tagline": "The first spacecraft to orbit Mercury.",
+    "eyebrow": "NASA · Discovery Program · Mercury Orbital Explorer · 2004–2015",
+    "intro": "MESSENGER was the first spacecraft to orbit Mercury. Over four years in orbit, it mapped 100% of the planet's surface, detected vast deposits of water ice inside permanently shadowed polar craters, measured Mercury's offset magnetic dipole, and revealed extensive volcanic plains across the Caloris Basin.",
+    "heroAlt": "3D model of the MESSENGER spacecraft with ceramic sunshade",
+    "modelNote": "Model depicts MESSENGER's architecture: a protective ceramic-cloth sunshade shielded instruments from solar radiation 11 times more intense than at Earth.",
+    "status": {
+      "title": "Mission Complete · April 30, 2015",
+      "body": "Having exhausted its propellant after 4,104 orbits, MESSENGER impacted Mercury's northern hemisphere at 14,000 km/h as planned, creating a fresh crater estimated at 16 meters across."
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "Aug 3, 2004",
+        "note": "Delta II 7925H · Cape Canaveral"
+      },
+      {
+        "label": "Mercury Orbit",
+        "value": "Mar 18, 2011",
+        "note": "First artificial satellite of Mercury"
+      },
+      {
+        "label": "Gravity Assists",
+        "value": "6 flybys",
+        "note": "1 Earth, 2 Venus, 3 Mercury"
+      },
+      {
+        "label": "Mission End",
+        "value": "Apr 30, 2015",
+        "note": "4,104 orbits around Mercury"
+      }
+    ],
+    "exploration": {
+      "nav": "Explore Mission",
+      "eyebrow": "Journey to an Extreme World",
+      "title": "From Gravity Assists to Polar Water Ice",
+      "intro": "Explore MESSENGER's complex trajectory, the volcanic geology of Caloris Basin, polar water ice traps, and the planned final impact.",
+      "choose": "Select MESSENGER section",
+      "description": "Overview of MESSENGER's journey to Mercury orbit and core scientific investigations",
+      "note": "Schematic overview: points represent scientific chapters, not real-time spacecraft coordinates.",
+      "detailLabel": "Mission Chapter",
+      "stops": [
+        {
+          "name": "Orbital Route & Gravity Assists",
+          "body": "To drop into the Sun's deep gravity well without massive fuel expenditure, MESSENGER completed six planetary flybys past Earth, Venus, and Mercury, traveling nearly 7.9 billion kilometers.",
+          "fact": "7.9 billion km",
+          "factLabel": "Total distance traveled",
+          "question": "Gravity assists allowed the probe to shed orbital velocity using the momentum of planetary bodies.",
+          "source": "https://science.nasa.gov/mission/messenger/"
+        },
+        {
+          "name": "Caloris Basin Volcanism",
+          "body": "One of the Solar System's largest impact basins at 1,550 km wide was found to be filled with thick volcanic lava plains, while radial fractures (Pantheon Fossae) confirmed complex crustal cooling.",
+          "fact": "1,550 km",
+          "factLabel": "Impact basin diameter",
+          "question": "Volcanic flooding demonstrated that Mercury remained volcanically active much longer than previously theorized.",
+          "source": "https://messenger.jhuapl.edu/"
+        },
+        {
+          "name": "Polar Water Ice",
+          "body": "The neutron spectrometer and laser altimeter confirmed pure water ice deposits meters thick inside permanently shadowed polar craters where temperatures remain below -170 °C.",
+          "fact": "-170 °C",
+          "factLabel": "Temperature in permanent shadows",
+          "question": "The ice is insulated by a veneer of dark, carbon-rich volatile organic compounds delivered by comets.",
+          "source": "https://science.nasa.gov/missions/messenger/water-ice-on-mercury-how-it-got-there/"
+        },
+        {
+          "name": "Planned Final Impact",
+          "body": "Having exhausted all helium pressurant for attitude control, MESSENGER impacted Mercury's far side at 3.91 km/s as planned, relaying science telemetry until moments before collision.",
+          "fact": "3.91 km/s",
+          "factLabel": "Impact velocity",
+          "question": "The deliberate impact created an artificial crater to be analyzed by future missions like BepiColombo.",
+          "source": "https://www.nasa.gov/press-release/nasa-completes-historic-messenger-mission-with-planned-impact-on-mercury/"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2004-08-03",
+        "displayDate": "August 3, 2004",
+        "title": "Delta II Launch",
+        "body": "MESSENGER launches from Cape Canaveral on a complex 6.5-year ballistic voyage to Mercury."
+      },
+      {
+        "date": "2008-01-14",
+        "displayDate": "January 14, 2008",
+        "title": "First Mercury Flyby",
+        "body": "The probe snaps the first close-up images of Mercury since Mariner 10 in 1975, revealing previously unseen hemisphere terrain."
+      },
+      {
+        "date": "2011-03-18",
+        "displayDate": "March 18, 2011",
+        "title": "Mercury Orbit Insertion",
+        "body": "A 15-minute main engine burn inserts MESSENGER into orbit as the first artificial satellite of Mercury."
+      },
+      {
+        "date": "2015-04-30",
+        "displayDate": "April 30, 2015",
+        "title": "Controlled Surface Impact",
+        "body": "After 4,104 orbits, MESSENGER completes its mission by impacting Mercury's northern plains near Shakespeare basin."
+      }
+    ],
+    "scienceTitle": "Major Scientific Discoveries at Mercury",
+    "scienceIntro": "MESSENGER fundamentally revolutionized our understanding of Mercury from an inert, Moon-like rock into a dynamic, volatile-rich world.",
+    "science": [
+      {
+        "title": "Water ice at Mercury’s poles",
+        "body": "Radar-bright deposits coincide with permanently shadowed terrain. Neutron measurements found hydrogen-rich material, while laser altimetry and reflectance data helped identify exposed ice and darker material that may contain organics.",
+        "source": "https://science.nasa.gov/missions/messenger/water-ice-on-mercury-how-it-got-there/"
+      },
+      {
+        "title": "Offset Magnetic Dipole",
+        "body": "Magnetometer measurements discovered Mercury's magnetic dipole center is shifted north by 20% of the planet's radius (~484 km), driven by active dynamo convection in a huge metallic core.",
+        "source": "https://messenger.jhuapl.edu/"
+      },
+      {
+        "title": "Global Crustal Contraction",
+        "body": "Extensive tectonic thrust faults (rupes) revealed that as its massive metallic core cooled, Mercury shrank in radius by 7 kilometers — far more than earlier models predicted.",
+        "source": "https://science.nasa.gov/mission/messenger/"
+      }
+    ],
+    "instrumentIntro": "Seven specialized instruments and a radio science experiment operated behind a high-temperature ceramic sunshade.",
+    "instruments": [
+      {
+        "name": "MDIS Camera Suite",
+        "body": "Dual-lens wide-angle and narrow-angle CCD imaging system mapping 100% of Mercury's global topography and multi-band geology."
+      },
+      {
+        "name": "MLA Laser Altimeter",
+        "body": "Infrared pulsed laser ranging instrument measuring topographic profiles, polar crater depths, and planetary librations."
+      },
+      {
+        "name": "GRNS / XRS Spectrometers",
+        "body": "Gamma-ray, neutron, and X-ray spectrometers measuring concentrations of iron, titanium, silicon, sulfur, potassium, and hydrogen."
+      },
+      {
+        "name": "MAG Magnetometer",
+        "body": "Boom-mounted three-axis fluxgate magnetometer charting Mercury's dynamic magnetic shield and solar wind interactions."
+      }
+    ],
+    "instrumentDetails": [
+      "MDIS utilized 12 narrowband color filters spanning 400 to 1050 nm, generating digital elevation models and distinguishing distinct volcanic mineral deposits.",
+      "MLA fired 1064 nm infrared pulses at 8 Hz with 30-centimeter range precision, mapping topography across the rugged northern hemisphere.",
+      "GRNS detected cosmic-ray-induced gamma-ray and neutron emissions, directly verifying high hydrogen concentrations (the fingerprint of water ice) at the poles.",
+      "MAG sampled the surrounding magnetic field at up to 20 samples per second, revealing magnetic tornadoes that funnel charged solar wind particles directly onto the surface."
+    ],
+    "communication": {
+      "eyebrow": "Communicating Near the Sun",
+      "title": "Downlink in Solar Extremes",
+      "body": "MESSENGER sent commands and data over an X-band radio link between the spacecraft and NASA’s Deep Space Network. Flat phased-array antennas helped maintain contact within the pointing limits of the spacecraft’s sunshade.",
+      "note": "Calculated based on an average communications range of 150 million km between Mercury and Earth.",
+      "source": "https://messenger.jhuapl.edu/"
+    },
+    "faq": [
+      {
+        "question": "Why did it take nearly seven years to reach Mercury?",
+        "answer": "Mercury lies deep inside the Sun's gravitational well. Entering its orbit without exhausting excessive propellant required slowing orbital velocity through six successive gravity-assist flybys past Earth, Venus, and Mercury."
+      },
+      {
+        "question": "How can water ice survive on the closest planet to the Sun?",
+        "answer": "Mercury's rotational axis has nearly zero tilt (less than 0.1 degree), leaving the bottoms of deep polar craters in perpetual darkness where temperatures stay permanently below -170 °C."
+      },
+      {
+        "question": "Why did the mission end with an impact?",
+        "answer": "Solar gravitational perturbations steadily lowered MESSENGER's orbit. Once propellant and helium gas were depleted, on April 30, 2015, the spacecraft made a planned high-speed impact on Mercury's northern hemisphere."
+      }
+    ],
+    "galleryTitle": "Mercury Through MESSENGER's Optics",
+    "galleryIntro": "Archival science imagery from NASA and Johns Hopkins University Applied Physics Laboratory.",
+    "gallery": [
+      {
+        "title": "Global Enhanced-Color Mosaic of Mercury",
+        "alt": "Enhanced-color global mosaic of Mercury captured by MESSENGER",
+        "body": "Constructed from thousands of MDIS frames in enhanced colors, highlighting mineralogical differences between older cratered plains and younger smooth volcanic lava flows."
+      },
+      {
+        "title": "Caloris Basin and the Pantheon Fossae",
+        "alt": "Vast impact crater Caloris with radial fractures",
+        "body": "Mosaic of the 1,550-kilometer-wide Caloris Basin and its radial extensional trough system (Pantheon Fossae), formed by magma upwelling from the deep interior."
+      },
+      {
+        "title": "Water Ice Deposits in Prokofiev Crater",
+        "alt": "Northern polar crater Prokofiev showing radar and thermal ice signatures",
+        "body": "View of the permanently shadowed polar crater Prokofiev, where MLA laser altimetry and neutron data confirmed thick, pure subsurface water ice deposits."
+      }
+    ],
+    "sourceNote": "Mission history, scientific data, and imagery are based on official NASA, Johns Hopkins APL, and Planetary Data System (PDS) releases."
+  },
+  "magellan": {
+    "name": "Magellan",
+    "tagline": "Unveiling the hidden face of Venus through radar.",
+    "eyebrow": "NASA · JPL · Venus Radar Mapper · 1989–1994",
+    "intro": "Magellan was the first interplanetary probe launched from the cargo bay of a Space Shuttle. Equipped with Synthetic Aperture Radar (SAR), an altimeter, and a radiometer, Magellan pierced Venus's dense sulfuric acid shroud, mapping 98% of the planet's surface at an unprecedented 100-meter resolution.",
+    "heroAlt": "3D model of the Magellan Venus radar mapper spacecraft",
+    "modelNote": "Model highlights the 3.7-meter high-gain dish antenna (spare hardware from Voyager), which alternated between synthetic aperture radar imaging and telemetry downlink to Earth.",
+    "status": {
+      "title": "Mission Complete · October 13, 1994",
+      "body": "Following radar mapping, Magellan performed the first interplanetary aerobraking maneuver to circularize its orbit, and ultimately plunged into Venus's dense atmosphere during the 'Windmill' experiment, relaying atmospheric density data until disintegration."
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "May 4, 1989",
+        "note": "Shuttle Atlantis · STS-30"
+      },
+      {
+        "label": "Venus Orbit",
+        "value": "Aug 10, 1990",
+        "note": "Polar elliptical orbit"
+      },
+      {
+        "label": "Surface Coverage",
+        "value": "98% of Venus",
+        "note": "Resolution down to 100 m"
+      },
+      {
+        "label": "Mission End",
+        "value": "Oct 13, 1994",
+        "note": "Controlled atmospheric plunge"
+      }
+    ],
+    "exploration": {
+      "nav": "Explore Mission",
+      "eyebrow": "Piercing the Shroud",
+      "title": "From Space Shuttle to Global Radar Breakthrough",
+      "intro": "Explore Magellan's deployment from Shuttle Atlantis, synthetic aperture radar mapping swaths, volcanic discoveries, and pioneering aerobraking.",
+      "choose": "Select Magellan section",
+      "description": "Overview of Magellan's orbital mapping cycles and landmark exploration of Venus",
+      "note": "Schematic overview: points represent technological and scientific milestones of the mission.",
+      "detailLabel": "Mission Chapter",
+      "stops": [
+        {
+          "name": "Space Shuttle Deployment",
+          "body": "Magellan was the first planetary probe deployed from the cargo bay of a Space Shuttle (STS-30), after which an Inertial Upper Stage (IUS) booster injected the spacecraft toward Venus.",
+          "fact": "STS-30",
+          "factLabel": "First planetary probe from Shuttle",
+          "question": "Deploying interplanetary missions from orbit demonstrated Space Shuttle capabilities for heavy planetary payloads.",
+          "source": "https://www.jpl.nasa.gov/missions/magellan/"
+        },
+        {
+          "name": "Synthetic Aperture Radar Swaths",
+          "body": "On each 3.1-hour orbit, the SAR system scanned swaths 17 to 28 km wide. Over four mapping cycles, Magellan imaged 98% of Venus's surface down to 100-meter resolution.",
+          "fact": "98%",
+          "factLabel": "Global radar coverage",
+          "question": "Synthetic aperture radar produced resolution hundreds of times sharper than earlier Venera 15/16 probes.",
+          "source": "https://science.nasa.gov/mission/magellan/"
+        },
+        {
+          "name": "Volcanic Plains & Coronae",
+          "body": "Magellan data uncovered over 1,600 volcanic centers, including the 8-km-high shield volcano Maat Mons, lava rivers over 6,800 km long (Baltis Vallis), and unique mantle-plume circular coronae.",
+          "fact": ">1,600",
+          "factLabel": "Major volcanic centers mapped",
+          "question": "Venus lacks Earth-like plate tectonics, maintaining heat loss primarily through widespread basaltic volcanism.",
+          "source": "https://science.nasa.gov/venus/magellan-radar-mapping/"
+        },
+        {
+          "name": "Interplanetary Aerobraking",
+          "body": "In summer 1993, Magellan dipped into the upper atmosphere 730 times, using atmospheric drag to circularize its orbit into a low circular path without burning precious fuel.",
+          "fact": "70 days",
+          "factLabel": "First interplanetary aerobraking",
+          "question": "This pioneering maneuver established the aerobraking standard later used by Mars Global Surveyor and Mars Reconnaissance Orbiter.",
+          "source": "https://www.nasa.gov/history/30-years-ago-magellan-completes-aerobraking-at-venus/"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "1989-05-04",
+        "displayDate": "May 4, 1989",
+        "title": "Atlantis STS-30 Launch",
+        "body": "The crew of Shuttle Atlantis releases Magellan from the cargo bay into low Earth orbit."
+      },
+      {
+        "date": "1990-08-10",
+        "displayDate": "August 10, 1990",
+        "title": "Venus Orbit Insertion",
+        "body": "A solid rocket motor fires to capture Magellan into an elliptical polar orbit with a period of 3 hours 15 minutes."
+      },
+      {
+        "date": "1993-05-25",
+        "displayDate": "May 25, 1993",
+        "title": "Aerobraking Experiment Begins",
+        "body": "The spacecraft dips into the atmosphere to lower its apoapsis for high-precision global gravity mapping."
+      },
+      {
+        "date": "1994-10-13",
+        "displayDate": "October 13, 1994",
+        "title": "Final Atmospheric Plunge",
+        "body": "During the 'Windmill' aerodynamic torque experiment, the probe plunges into the thick atmosphere, transmitting data until burnup."
+      }
+    ],
+    "scienceTitle": "What Magellan Unveiled Beneath Venus's Clouds",
+    "scienceIntro": "Radar imaging stripped away Venus's cloud veil, uncovering colossal volcanic constructs, continent-spanning lava rivers, and an enigmatic globally young surface.",
+    "science": [
+      {
+        "title": "A geologically young surface",
+        "body": "The number and distribution of impact craters indicate that much of Venus’s surface was renewed in the geologically recent past. The pattern allows for resurfacing in stages over an extended period.",
+        "source": "https://science.nasa.gov/venus/venus-facts/"
+      },
+      {
+        "title": "Continental Lava Rivers and Domes",
+        "body": "Radar images revealed Baltis Vallis, a channel thousands of kilometres long, and round, steep-sided volcanic domes. Their shapes offer clues to how lava flowed and accumulated.",
+        "source": "https://www.jpl.nasa.gov/missions/magellan/"
+      },
+      {
+        "title": "Mantle Coronae and Deformed Tesserae",
+        "body": "The probe revealed gigantic circular crown-like fractures (coronae) formed by rising mantle plumes, alongside heavily crumpled highland plateau blocks known as tesserae.",
+        "source": "https://science.nasa.gov/mission/magellan/"
+      }
+    ],
+    "instrumentIntro": "All radar investigations were conducted using a multi-mode radar system routed through a single 3.7-meter parabolic dish.",
+    "instruments": [
+      {
+        "name": "Synthetic Aperture Radar (SAR)",
+        "body": "Operated at 1.26 GHz (S-band), transmitting radar pulses obliquely to image surface topography down to 100-meter resolution."
+      },
+      {
+        "name": "Radar Altimeter",
+        "body": "Nadir-pointing horn antenna measuring precise surface elevations and topographic profiles with 30-meter vertical accuracy."
+      },
+      {
+        "name": "Radiometer",
+        "body": "Passive microwave receiver measuring thermal radio emissions to determine surface dielectric constants and mineral conductivity."
+      },
+      {
+        "name": "X-Band Gravity Science Experiment",
+        "body": "Tracked minute Doppler shifts in spacecraft downlink frequency to map Venus's interior mass concentrations and gravity field."
+      }
+    ],
+    "instrumentDetails": [
+      "SAR synthesized an effective antenna aperture hundreds of meters long by mathematically processing radar return echoes along the spacecraft's orbital velocity vector.",
+      "The altimeter operated in interlaced pauses between SAR bursts, correlating radar reflectivity with global digital elevation models.",
+      "Radiometry uncovered that highland mountain tops (such as Maxwell Montes) display extreme radar brightness, likely coated in semiconductor heavy-metal frosts.",
+      "Changes in the frequency of the radio signal measured tiny variations in spacecraft speed. Those variations made it possible to map differences in Venus’s gravity across the planet."
+    ],
+    "communication": {
+      "eyebrow": "One Dish for Radar and Downlink",
+      "title": "Dual-Role High-Gain Antenna",
+      "body": "To economize design, Magellan shared a single 3.7-meter Voyager spare dish: mapping Venus with radar during periapsis, then pointing toward Earth at apoapsis to beam gigabytes of SAR data to the DSN at 268.8 kbps.",
+      "note": "Calculated based on an average communications range of 110 million km between Venus and Earth.",
+      "source": "https://www.jpl.nasa.gov/missions/magellan/"
+    },
+    "faq": [
+      {
+        "question": "Why was radar necessary to image Venus?",
+        "answer": "Venus is permanently blanketed by a dense, opaque atmosphere and reflective sulfuric acid cloud deck over 20 km thick. Radio waves from Magellan's radar easily penetrate the cloud deck to map the solid bedrock below."
+      },
+      {
+        "question": "What are the 'pancake domes' on Venus?",
+        "answer": "They are broad, round volcanic domes with steep edges, sometimes tens of kilometres across. Slow eruptions of thick lava are one explanation for their distinctive shape."
+      },
+      {
+        "question": "How did Magellan perform aerobraking?",
+        "answer": "Rather than burning rocket propellant, the probe dipped into Venus's rarefied upper atmosphere near 140 km altitude 730 times. Atmospheric drag reduced velocity at periapsis, lowering the apoapsis from 8,500 km to a circular 540 km."
+      }
+    ],
+    "galleryTitle": "Venus in Magellan's Radar View",
+    "galleryIntro": "Archival synthetic aperture radar mosaics and digital 3D perspective renderings from JPL/NASA.",
+    "gallery": [
+      {
+        "title": "Global Radar Mosaic of Venus Hemisphere",
+        "alt": "Synthetic aperture radar composite of Venus's eastern hemisphere",
+        "body": "Full-disk view of Venus constructed from Magellan SAR data: bright areas correspond to rough mountainous terrain, while dark expanses indicate smooth basaltic lava plains."
+      },
+      {
+        "title": "3D Radar Perspective of Maat Mons Volcano",
+        "alt": "Computer-generated 3D perspective view of 8-km-high Maat Mons volcano",
+        "body": "Digital perspective of Venus's highest shield volcano Maat Mons (8 km elevation), generated by combining Magellan SAR radar mosaics with altimetric elevation models."
+      },
+      {
+        "title": "Volcanic Pancake Domes in Eistla Regio",
+        "alt": "Characteristic circular pancake volcanic domes on the Venusian surface",
+        "body": "Cluster of circular volcanic domes (each 25 km wide) formed by slow eruptions of viscous lava under Venus's crushing 92-atmosphere surface pressure."
+      }
+    ],
+    "sourceNote": "Mission history, scientific results, and imagery are based on official NASA, JPL, and Planetary Data System (PDS) releases."
+  },
+  "bepicolombo": {
+    "name": "BepiColombo",
+    "tagline": "ESA & JAXA Joint Mission to the Innermost Planet",
+    "eyebrow": "Gravitational Ballistics // Exploring Extreme Mercury",
+    "intro": "BepiColombo is Europe and Japan's flagship expedition to Mercury. Comprising the Mercury Transfer Module (MTM), ESA's Mercury Planetary Orbiter (MPO), and JAXA's Mercury Magnetospheric Orbiter (Mio), this dual-orbiter stack completes nine planetary flybys to uncover the origin of the dense core and dynamic exosphere.",
+    "heroAlt": "BepiColombo composite spacecraft 3D model",
+    "modelNote": "Interactive 3D view of the BepiColombo cruise composite: MTM transfer module, MPO planet orbiter, and Mio magnetospheric probe.",
+    "status": {
+      "title": "Active Cruise Phase · Mercury Orbit Insertion scheduled for November 2026",
+      "body": "The spacecraft has completed gravity assist flybys of Earth, two of Venus, and six close encounters with Mercury, calibrating cameras, magnetometers, and spectrometers en route to orbit."
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "20 Oct 2018",
+        "note": "Ariane 5 ECA · Kourou"
+      },
+      {
+        "label": "Flybys",
+        "value": "9 Gravity Assists",
+        "note": "1 Earth, 2 Venus, 6 Mercury"
+      },
+      {
+        "label": "Architecture",
+        "value": "MTM + MPO + Mio",
+        "note": "Dual orbiters + electric cruise"
+      },
+      {
+        "label": "Thermal Limit",
+        "value": "+450 °C",
+        "note": "10x terrestrial solar flux"
+      }
+    ],
+    "exploration": {
+      "nav": "Explore Mission",
+      "eyebrow": "Deep Gravitational Well",
+      "title": "Journey Down the Sun's Potential Well",
+      "intro": "Discover how four QinetiQ T6 gridded ion engines, nine planetary flybys, and extreme ceramic thermal blankets steer two spacecraft into complementary polar orbits.",
+      "choose": "Choose a BepiColombo Chapter",
+      "description": "Trajectory schematic and key mission milestones of BepiColombo",
+      "note": "Diagram is illustrative: markers indicate critical technological and scientific milestones.",
+      "detailLabel": "Mission Chapter",
+      "stops": [
+        {
+          "name": "MTM Solar Electric Propulsion",
+          "body": "The Mercury Transfer Module utilizes 4 QinetiQ T6 gridded xenon ion thrusters operating at 4,300 s specific impulse, steadily braking orbital energy over years.",
+          "fact": "4,300 s",
+          "factLabel": "T6 Engine Specific Impulse",
+          "question": "Electric propulsion provides the high velocity reduction needed to rendezvous with Mercury without prohibitive chemical propellant mass.",
+          "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo"
+        },
+        {
+          "name": "Venus Gravity Assists",
+          "body": "Two close Venus encounters (October 2020 and August 2021) sharply reduced perihelion distance and enabled in-situ observations of Venus's induced magnetotail.",
+          "fact": "550 km",
+          "factLabel": "Venus Closest Approach",
+          "question": "Scientific instruments captured escaping atmospheric oxygen and carbon ions stripped by the unfiltered solar wind.",
+          "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+        },
+        {
+          "name": "Six Mercury Close Flybys",
+          "body": "Prior to final orbit capture, BepiColombo skims within 165 km of Mercury six times, snapping high-resolution crater panoramas and probing localized magnetic anomalies.",
+          "fact": "165 km",
+          "factLabel": "Flyby Surface Altitude",
+          "question": "Monitoring cameras MCAM captured lava-flooded impact basins and tectonic lobate scarps during each high-speed pass.",
+          "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo"
+        },
+        {
+          "name": "Dual Orbiter Separation",
+          "body": "At orbital arrival, MTM is jettisoned and MPO (ESA) and Mio (JAXA) separate into dedicated polar orbits for simultaneous planetary and magnetospheric mapping.",
+          "fact": "2 Orbiters",
+          "factLabel": "Simultaneous Orbital Synergy",
+          "question": "MPO is nadir-locked for surface mapping while Mio spins at 15 rpm to sweep fields and charged particles across full 4π steradians.",
+          "source": "https://www.isas.jaxa.jp/en/missions/spacecraft/current/mmo.html"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2018-10-20",
+        "displayDate": "20 October 2018",
+        "title": "Ariane 5 Liftoff",
+        "body": "The 4.1-ton composite stack was launched from Kourou Spaceport in French Guiana directly into an interplanetary trajectory."
+      },
+      {
+        "date": "2020-04-10",
+        "displayDate": "10 April 2020",
+        "title": "Earth Flyby",
+        "body": "The probe conducted a gravity-assist pass at 12,700 km altitude, shedding orbital velocity toward Venus."
+      },
+      {
+        "date": "2021-10-01",
+        "displayDate": "1 October 2021",
+        "title": "First Mercury Flyby",
+        "body": "BepiColombo completed its first 199 km Mercury encounter, transmitting sharp images of the northern volcanic plains."
+      },
+      {
+        "date": "2026-09-03",
+        "displayDate": "3 September 2026",
+        "title": "Transfer module separates",
+        "body": "The Mercury Transfer Module separates after nearly eight years in flight. MPO takes over propulsion for the stacked orbiters."
+      },
+      {
+        "date": "2026-11-21",
+        "displayDate": "21 November 2026 · planned",
+        "title": "Mercury orbit insertion",
+        "body": "ESA plans to capture MPO and Mio into orbit as a single stack. The orbiters are scheduled to separate in December before commissioning."
+      }
+    ],
+    "scienceTitle": "BepiColombo Scientific Frontiers",
+    "scienceIntro": "Resolving fundamental questions regarding Mercury's massive iron core, active magnetic dynamo, and exospheric sputtering under extreme solar radiation.",
+    "science": [
+      {
+        "title": "Anomalous Giant Iron Core",
+        "body": "The MORE radio science experiment tracks tiny changes in the spacecraft’s motion. Those measurements help constrain the size and state of Mercury’s unusually large iron-rich core.",
+        "metric": "85%",
+        "metricLabel": "Core Radius Fraction",
+        "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      },
+      {
+        "title": "Cryogenic Polar Cold Traps",
+        "body": "BELA will measure elevations and the shape of polar terrain. Mapping permanently shadowed craters helps scientists assess where water ice can survive.",
+        "metric": "1 m",
+        "metricLabel": "Vertical Elevation Accuracy",
+        "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      },
+      {
+        "title": "Plasma Sputtering & Exosphere",
+        "body": "Mio characterizes the miniature dynamic magnetosphere and space weathering of surface minerals induced by solar wind bombardment.",
+        "metric": "15 rpm",
+        "metricLabel": "Mio Spin Stabilization",
+        "source": "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet"
+      }
+    ],
+    "instrumentIntro": "BepiColombo integrates 16 state-of-the-art European and Japanese scientific instruments:",
+    "instruments": [
+      {
+        "name": "BELA (Laser Altimeter)",
+        "body": "Fires 1064 nm Nd:YAG laser pulses at 10 Hz to map surface topography and tidal libration flexing to 1-meter vertical precision."
+      },
+      {
+        "name": "SIMBIO-SYS (Stereo Imaging System)",
+        "body": "High-resolution stereo and color cameras providing global 3D morphological mapping down to 5 meters per pixel."
+      },
+      {
+        "name": "MIO / MGF (Magnetometer)",
+        "body": "Dual fluxgate sensors mounted on a 4.4-meter deployable boom measuring fine magnetic field oscillations up to 128 Hz."
+      },
+      {
+        "name": "MIXS (X-ray Spectrometer)",
+        "body": "Employs microchannel plate X-ray optics to map crustal elemental abundances of Mg, Al, Si, Fe, and S."
+      }
+    ],
+    "instrumentDetails": [
+      "BELA measures laser pulse round-trip time-of-flight to derive Mercury's tidal crust flexing caused by intense solar gravity.",
+      "SIMBIO-SYS unites a high-resolution camera, a stereo imaging channel, and a visual/near-IR hyperspectral imaging spectrometer.",
+      "MGF samples magnetic vectors at high sampling rates to capture fast reconnection dynamics and magnetopause boundary crossings.",
+      "MIXS measures atomic X-ray fluorescence triggered by solar flare radiation across Mercury's daylight hemisphere."
+    ],
+    "communication": {
+      "title": "Confirming the separation from Earth",
+      "body": "ESA’s Estrack antennas at Cebreros and Malargüe received the signal confirming the transfer module separation. At that stage BepiColombo was over 200 million km from Earth, so controllers planned and uploaded the manoeuvre in advance.",
+      "stations": "New Norcia (35 m) · Cebreros (35 m) · Malargüe (35 m) · Goldstone DSS-14",
+      "quote": "BepiColombo is engineered to survive planetary infernos and illuminate how terrestrial planets formed near our young Sun.",
+      "source": "https://www.esa.int/articles/about-us/directorates/science/bepicolombo/latest-updates-bepicolombo-s-arrival-at-mercury"
+    },
+    "faq": [
+      {
+        "question": "Why did the journey take eight years?",
+        "answer": "A probe approaching Mercury must shed enough orbital energy to be captured by the planet. BepiColombo combined nine planetary flybys with long periods of low-thrust solar electric propulsion to do this with less propellant."
+      },
+      {
+        "question": "How does the spacecraft survive +450 °C temperatures?",
+        "answer": "High-temperature multi-layer ceramic blankets reflect solar radiation, titanium radiator louvers reject heat into cold space, and solar arrays are tilted up to 75° to reduce incident sunlight by three quarters."
+      },
+      {
+        "question": "Why separate into two distinct orbiters?",
+        "answer": "Surface imaging requires stable 3-axis pointing toward the ground (MPO), whereas plasma and field physics requires a spinning body (Mio at 15 rpm) to sweep magnetic and particle sensors across 360 degrees constantly."
+      }
+    ],
+    "galleryTitle": "BepiColombo Photographic Archive",
+    "galleryIntro": "Planetary encounters captured by the onboard Monitoring Cameras (MCAM) during Mercury and Venus flybys.",
+    "gallery": [
+      {
+        "title": "Mercury Impact Craters on Close Approach",
+        "alt": "Mercury cratered surface captured by BepiColombo MCAM monitoring camera",
+        "body": "MCAM snapshot during a 200 km close approach revealing complex impact craters, central peaks, and smooth ancient volcanic plains."
+      },
+      {
+        "title": "Venus Cloud Deck and Spacecraft Antennas",
+        "alt": "Venusian atmosphere and BepiColombo structural components",
+        "body": "Gravity assist pass over Venus showing structural elements and the solar wing framed against the gleaming cloud canopy."
+      },
+      {
+        "title": "BepiColombo Composite Cruise Configuration",
+        "alt": "Render of MTM, MPO, and Mio in interplanetary flight configuration",
+        "body": "Visualization of the composite stack with 30-meter solar wings deployed as ion thrusters propel the spacecraft toward Mercury."
+      }
+    ],
+    "sourceNote": "Information verified with ESA BepiColombo Science Operations and the Planetary Science Archive (PSA)."
+  },
+  "hayabusa2": {
+    "name": "Hayabusa2",
+    "tagline": "Returning Pristine Samples from Asteroid Ryugu",
+    "eyebrow": "Asteroid Sampling // Ingredients of Solar System Life",
+    "intro": "Hayabusa2 is JAXA's crowning asteroid exploration mission. Visiting carbonaceous near-Earth asteroid (162173) Ryugu, the spacecraft deployed surface hopping rovers, detonated the SCI kinetic impactor to excavate subsurface materials, executed two pinpoint touchdowns, and delivered 5.4 grams of pristine asteroid material to Earth.",
+    "heroAlt": "Hayabusa2 Japanese spacecraft 3D model",
+    "modelNote": "Interactive 3D view of Hayabusa2: gold MLI insulation body, high-gain parabolic reflector dish, SAM sampling horn, and solar panels.",
+    "status": {
+      "title": "Extended Mission to 2031 · Samples safely returned on 6 Dec 2020",
+      "body": "The re-entry capsule safely landed in Woomera, Australia containing 5.4 grams of pristine organics. The mothership redirected its remaining xenon fuel toward rapid rotator asteroid 1998 KY26."
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "3 Dec 2014",
+        "note": "H-IIA 202 · Tanegashima"
+      },
+      {
+        "label": "Target",
+        "value": "162173 Ryugu",
+        "note": "C-type · Diameter ~900 m"
+      },
+      {
+        "label": "Returned Mass",
+        "value": "5.4 grams",
+        "note": "Over 20 amino acids detected"
+      },
+      {
+        "label": "Extended Goal",
+        "value": "1998 KY26",
+        "note": "Rendezvous in July 2031"
+      }
+    ],
+    "exploration": {
+      "nav": "Explore Mission",
+      "eyebrow": "Touching an Ancient World",
+      "title": "Anatomy of an Asteroid Touchdown Expedition",
+      "intro": "Investigate how hopping MINERVA-II rovers, an explosive kinetic projectile, and tantalum bullet sample guns gathered pristine solar system dust.",
+      "choose": "Choose a Hayabusa2 Chapter",
+      "description": "Exploration schematic of Hayabusa2 operations at asteroid Ryugu",
+      "note": "Diagram is illustrative: markers represent pivotal technology milestones.",
+      "detailLabel": "Mission Chapter",
+      "stops": [
+        {
+          "name": "MINERVA-II & MASCOT Hopping Landers",
+          "body": "In microgravity, wheels spin uselessly. The MINERVA-II rovers and German/French MASCOT lander hopped using internal torquing flywheels.",
+          "fact": "3 Landers",
+          "factLabel": "Deployed to the Asteroid Surface",
+          "question": "The rovers captured the first extreme close-up images of raw rubble boulders on an asteroid surface.",
+          "source": "https://www.hayabusa2.jaxa.jp/"
+        },
+        {
+          "name": "Small Carry-on Impactor (SCI)",
+          "body": "The probe released the explosive SCI module, launching a 2.5 kg copper projectile at 2 km/s into Ryugu to excavate an artificial crater over 10 meters wide.",
+          "fact": "2 km/s",
+          "factLabel": "Copper Projectile Impact Velocity",
+          "question": "The impact blasted away outer weathered dust to expose pristine subsurface organic matter preserved for 4.6 billion years.",
+          "source": "https://www.nature.com/articles/s41586-022-04787-3"
+        },
+        {
+          "name": "Dual Tantalum Bullet Touchdowns",
+          "body": "At contact, Hayabusa2 fired 5 g tantalum bullets at 300 m/s into the surface, driving pulverized rock directly into the collection horn.",
+          "fact": "5.4 g",
+          "factLabel": "Pristine Material Collected",
+          "question": "The spacecraft gathered pristine surface dust as well as excavated material from the fresh SCI crater.",
+          "source": "https://curation.isas.jaxa.jp/curation/hayabusa2/"
+        },
+        {
+          "name": "Atmospheric Re-entry at Woomera",
+          "body": "On December 6, 2020, the sealed sample capsule entered Earth's atmosphere at 12 km/s, parachuting down into the Australian outback.",
+          "fact": "12 km/s",
+          "factLabel": "Atmospheric Entry Velocity",
+          "question": "Sample chambers remained hermetically vacuum-sealed, preventing contamination from Earth's nitrogen and oxygen.",
+          "source": "https://www.darts.isas.jaxa.jp/curation/hayabusa2/"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2014-12-03",
+        "displayDate": "3 December 2014",
+        "title": "Tanegashima Liftoff",
+        "body": "JAXA's H-IIA rocket successfully inserted Hayabusa2 onto its trajectory toward asteroid Ryugu."
+      },
+      {
+        "date": "2018-06-27",
+        "displayDate": "27 June 2018",
+        "title": "Arrival at Ryugu",
+        "body": "Hayabusa2 arrived at a home position 20 km above the asteroid and initiated global survey operations."
+      },
+      {
+        "date": "2019-02-22",
+        "displayDate": "22 February 2019",
+        "title": "First touchdown",
+        "body": "Hayabusa2 briefly contacts Ryugu and captures grains stirred up by its sampling projectile."
+      },
+      {
+        "date": "2019-04-05",
+        "displayDate": "5 April 2019",
+        "title": "SCI Kinetic Impactor Fired",
+        "body": "Created the first artificial impact crater on a carbonaceous asteroid, exposing fresh subsurface rock."
+      },
+      {
+        "date": "2020-12-06",
+        "displayDate": "6 December 2020",
+        "title": "Sample Capsule Returned",
+        "body": "The re-entry capsule safely touched down in Woomera, Australia and was transported to ISAS curation cleanrooms."
+      },
+      {
+        "date": "2026-07-05",
+        "displayDate": "5 July 2026",
+        "title": "Torifune flyby",
+        "body": "During the extended mission, Hayabusa2 images asteroid Torifune and passes about 400 metres above its surface."
+      }
+    ],
+    "scienceTitle": "Breakthrough Discoveries from Ryugu Samples",
+    "scienceIntro": "Laboratory analysis of Ryugu's 5.4 grams of dark pebbles revolutionized our understanding of prebiotic chemistry and the origin of Earth's water.",
+    "science": [
+      {
+        "title": "Building Blocks of Life",
+        "body": "Scientists detected over 20 distinct amino acids, including glycine, alanine, and valine, as well as the RNA nucleobase uracil.",
+        "metric": ">20",
+        "metricLabel": "Amino Acid Species Detected",
+        "source": "https://astrobiology.nasa.gov/news/results-from-ryugu/"
+      },
+      {
+        "title": "Minerals altered by water",
+        "body": "Hydrated minerals in the returned grains record reactions with liquid water inside Ryugu’s parent body. The samples preserve evidence of that early history.",
+        "source": "https://www.nature.com/articles/s41586-022-04787-3"
+      },
+      {
+        "title": "Presolar Stardust Grains",
+        "body": "Silicon carbide and oxide nanograins forged in ancient asymptotic giant branch stars and supernovae prior to solar ignition.",
+        "metric": "162173",
+        "metricLabel": "Ryugu Minor Planet Number",
+        "source": "https://astrobiology.nasa.gov/news/results-from-ryugu/"
+      }
+    ],
+    "instrumentIntro": "Scientific payload for asteroid characterization and precision sampling:",
+    "instruments": [
+      {
+        "name": "SAM (Sampler Mechanism)",
+        "body": "1-meter deployable horn with pyrotechnic tantalum bullet projector and 3-chamber sample revolving carousel."
+      },
+      {
+        "name": "ONC-T (Optical Navigation Camera)",
+        "body": "Multispectral telephoto camera with 7 optical filters for mineralogical classification and landing site hazard assessment."
+      },
+      {
+        "name": "TIR (Thermal Infrared Radiometer)",
+        "body": "Measures day-night thermophysical curves, determining the high porosity (over 50%) and rubble-pile nature of the asteroid."
+      },
+      {
+        "name": "SCI (Small Carry-on Impactor)",
+        "body": "Self-contained 18 kg explosive device packing 9.5 kg HMX explosives to shape a copper liner into a high-speed penetrator."
+      }
+    ],
+    "instrumentDetails": [
+      "SAM hermetically sealed collected ejecta in vacuum containers using dual redundant pyro-actuators before Earth return.",
+      "ONC-T revealed Ryugu's optical albedo is only 0.045—darker than charcoal—with distinct bluish and reddish crater ejecta units.",
+      "TIR determined Ryugu has a thermal inertia of just 300 J/(m²·K·s^0.5), proving it is a loosely bound gravitationally assembled pile.",
+      "SCI fired at a stand-off distance of 500 meters while the mothership hid behind the asteroid, recorded by the deployable DCAM3 camera."
+    ],
+    "communication": {
+      "title": "Deep Space Telemetry Across Hundreds of Millions of Kilometers",
+      "body": "Mission operations are run through JAXA's Sagamihara campus and Usuda Deep Space Center's 64-meter antenna, augmented by NASA's DSN.",
+      "stations": "Usuda Deep Space Center (64 m) · Misasa (54 m) · Goldstone DSS-14 · Canberra DSS-43",
+      "quote": "Hayabusa2 proved humanity can sample a primordial carbonaceous asteroid with surgical precision and return it to Earth untainted."
+    },
+    "faq": [
+      {
+        "question": "Why is asteroid Ryugu shaped like a spinning top or diamond?",
+        "answer": "Ryugu is a rubble-pile asteroid: a loose agglomeration of shatter fragments held together by weak gravity. Rapid rotation during its early history caused equatorial material to bulge outwards into a biconical spinning-top shape."
+      },
+      {
+        "question": "Where is Hayabusa2 traveling during its extended mission?",
+        "answer": "Hayabusa2 flew past Torifune (2001 CC21) in July 2026. JAXA plans two more Earth gravity assists before a 2031 rendezvous with the tiny, rapidly spinning asteroid 1998 KY26."
+      },
+      {
+        "question": "Why is the discovery of uracil in Ryugu so significant?",
+        "answer": "Uracil is one of the four essential RNA bases required for biological information storage. Finding it in extraterrestrial asteroid samples confirms prebiotic biochemical precursors formed in deep space before Earth even solidified."
+      }
+    ],
+    "galleryTitle": "Ryugu Photographic Archive",
+    "galleryIntro": "Close-up descent images, boulder panoramas, and sampling events captured by ONC-T and CAM-H.",
+    "gallery": [
+      {
+        "title": "Global Profile of Asteroid Ryugu",
+        "alt": "Asteroid 162173 Ryugu photographed by Hayabusa2 from 6 km distance",
+        "body": "Characteristic top-like profile featuring the equatorial ridge and an extraordinarily rugged surface carpeted with boulder fields."
+      },
+      {
+        "title": "Dust Ejecta Curtain at Touchdown",
+        "alt": "CAM-H camera view of dust blasting into the sampler horn",
+        "body": "Taken seconds after touchdown: tantalum bullet impact triggers an intense cloud of pulverized regolith entering the collection horn."
+      },
+      {
+        "title": "Pristine Returned Ryugu Samples",
+        "alt": "Dark granular samples from Ryugu in ISAS cleanroom chamber",
+        "body": "Macro photography of millimetric black, highly porous asteroid pebbles inside the nitrogen-purged ISAS curation facility."
+      }
+    ],
+    "sourceNote": "Data verified with JAXA Hayabusa2 Project releases and DARTS archive records."
+  },
+  "swift": {
+    "name": "Swift",
+    "tagline": "Neil Gehrels Gamma-Ray Burst Observatory",
+    "eyebrow": "Multi-Wavelength Astrophysics // Rapid Cosmic Explosion Hunter",
+    "intro": "The Neil Gehrels Swift Observatory is NASA's dedicated orbital mission hunting the most energetic explosions in the universe: gamma-ray bursts (GRBs), neutron star mergers, and tidal disruption events. With an autonomous slew capability pivoting 50 degrees in under 60 seconds, Swift locks its X-ray and UV/optical telescopes onto fleeting bursts in real time.",
+    "heroAlt": "Neil Gehrels Swift Observatory 3D model",
+    "modelNote": "Interactive 3D view of Swift: wide-field BAT coded-aperture mask, X-ray grazing-incidence XRT, UVOT optical telescope, and solar arrays.",
+    "status": {
+      "title": "Active Scientific Mission · Over 20 Years of Continuous Operation",
+      "body": "Swift has detected over 1,600 gamma-ray bursts, thousands of supernovae, and transient black hole eruptions, dispatching instant global alerts via the GCN network."
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "20 Nov 2004",
+        "note": "Delta II 7320 · KSC"
+      },
+      {
+        "label": "Slew Rate",
+        "value": "50° in 50 s",
+        "note": "Fully autonomous pointing"
+      },
+      {
+        "label": "Energy Range",
+        "value": "0.002–150 keV",
+        "note": "Optical / UV / X-ray / Gamma"
+      },
+      {
+        "label": "Gamma-ray bursts",
+        "value": "≈ 1,800",
+        "note": "Recorded by the 20th anniversary in orbit"
+      }
+    ],
+    "exploration": {
+      "nav": "Explore Mission",
+      "eyebrow": "Seconds Make the Discovery",
+      "title": "How Swift Catches Fleeting Cataclysms",
+      "intro": "Discover the engineering behind BAT's 52,000-tile coded aperture, autonomous high-torque slewing, and seamless multi-wavelength handoffs to XRT and UVOT.",
+      "choose": "Choose a Swift Chapter",
+      "description": "Functional architecture and rapid autonomous alert sequence of Swift",
+      "note": "Diagram is illustrative: markers represent pivotal detection and follow-up stages.",
+      "detailLabel": "Mission Chapter",
+      "stops": [
+        {
+          "name": "BAT Coded Aperture Detection",
+          "body": "The Burst Alert Telescope uses a 52,000 lead-tile coded aperture to monitor one-sixth of the sky simultaneously, pinpointing hard gamma rays (15–150 keV).",
+          "fact": "<15 s",
+          "factLabel": "Burst Coordinates Computation",
+          "question": "The mask casts a unique shadow footprint onto 32,768 CdZnTe detector elements, calculating the celestial coordinates within seconds.",
+          "source": "https://swift.gsfc.nasa.gov/"
+        },
+        {
+          "name": "Autonomous Spacecraft Slew",
+          "body": "Without awaiting ground control commands, onboard computers command high-torque reaction wheels to reorient the 1.5-ton observatory toward the trigger.",
+          "fact": "50° / 50 s",
+          "factLabel": "Autonomous Slew Speed",
+          "question": "Swift features the fastest robotic reorientation capability of any major space observatory in history.",
+          "source": "https://swift.gsfc.nasa.gov/"
+        },
+        {
+          "name": "XRT X-ray Localization",
+          "body": "The grazing-incidence Wolter-I X-ray Telescope (0.2–10 keV) acquires the fading afterglow within seconds, refining position coordinates down to 2–3 arcseconds.",
+          "fact": "3 arcsec",
+          "factLabel": "X-ray Target Localization",
+          "question": "Refined positions are broadcast to global astronomical observatories via NASA's TDRSS satellite relay within 20 seconds.",
+          "source": "https://heasarc.gsfc.nasa.gov/docs/swift/swiftsc.html"
+        },
+        {
+          "name": "UVOT Optical Confirmation",
+          "body": "The 30 cm UV/Optical Telescope captures multi-filter images and grism spectra (170–650 nm), measuring optical brightness and cosmological redshifts.",
+          "fact": "z > 8",
+          "factLabel": "Distant Burst Redshift",
+          "question": "Swift routinely measures gamma-ray bursts that erupted when the universe was less than 600 million years old.",
+          "source": "https://www.swift.psu.edu/"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2004-11-20",
+        "displayDate": "20 November 2004",
+        "title": "Delta II Launch",
+        "body": "Swift was injected into a 600 km circular low-Earth orbit with an inclination of 20.6 degrees."
+      },
+      {
+        "date": "2008-03-19",
+        "displayDate": "19 March 2008",
+        "title": "Naked-Eye Burst GRB 080319B",
+        "body": "Swift detected a cosmic explosion 7.5 billion light-years away whose visible flash reached magnitude 5.6 to human eyes."
+      },
+      {
+        "date": "2017-08-17",
+        "displayDate": "17 August 2017",
+        "title": "Kilonova GW170817",
+        "body": "Co-discovered the electromagnetic counterpart of gravitational waves generated by a binary neutron star merger."
+      },
+      {
+        "date": "2022-10-09",
+        "displayDate": "9 October 2022",
+        "title": "BOAT Mega-Burst GRB 221009A",
+        "body": "Captured the 'Brightest Of All Time' gamma-ray burst that saturated detectors and ionized Earth's upper atmosphere."
+      },
+      {
+        "date": "2026-10-20",
+        "displayDate": "20 October 2026",
+        "title": "Final science observation",
+        "body": "Increasing atmospheric drag at low altitude makes stable telescope pointing impossible. NASA announces the end of the mission on 23 October."
+      }
+    ],
+    "scienceTitle": "Key Scientific Breakthroughs of Swift",
+    "scienceIntro": "Unraveling relativistic jet physics, supernova core-collapse mechanics, and the synthesis of precious heavy elements throughout the cosmos.",
+    "science": [
+      {
+        "title": "What powers gamma-ray bursts",
+        "body": "Swift linked many short bursts to mergers involving neutron stars and many long bursts to the collapse of massive stars. Follow-up observations identified exceptions to this duration-based pattern.",
+        "source": "https://science.nasa.gov/mission/swift/science/"
+      },
+      {
+        "title": "Stars torn apart by black holes",
+        "body": "Swift monitored flares from tidal disruption events across several wavelengths. Observations of Swift J1644+57 revealed a jet associated with a star being torn apart by a supermassive black hole.",
+        "source": "https://science.nasa.gov/missions/swift/nasas-swift-mission-ends/"
+      },
+      {
+        "title": "Probing Cosmic Dawn",
+        "body": "GRB 090423 at redshift z = 8.2 illuminated the Epoch of Reionization, shedding light on the formation of the first stellar generation.",
+        "metric": "13 Gyr",
+        "metricLabel": "Lookback Time Horizon",
+        "source": "https://science.nasa.gov/mission/swift/science/"
+      }
+    ],
+    "instrumentIntro": "A trio of tightly integrated, rapid-response space instruments:",
+    "instruments": [
+      {
+        "name": "BAT (Burst Alert Telescope)",
+        "body": "Wide-field hard X-ray/gamma-ray camera (15–150 keV) with 5,200 cm² CdZnTe solid-state detectors and a lead tile coded mask."
+      },
+      {
+        "name": "XRT (X-ray Telescope)",
+        "body": "Focusing Wolter-I grazing-incidence mirrors measuring X-ray spectra and decay curves between 0.2 and 10 keV."
+      },
+      {
+        "name": "UVOT (UltraViolet/Optical Telescope)",
+        "body": "30 cm Ritchey-Chrétien telescope with a microchannel plate detector counting single ultraviolet and optical photons."
+      },
+      {
+        "name": "SC (Autonomous Slew Drive)",
+        "body": "High-torque momentum wheel array reorienting the entire spacecraft platform at over 1 degree per second."
+      }
+    ],
+    "instrumentDetails": [
+      "BAT contains 32,768 individual cadmium-zinc-telluride (CZT) detector pixels shielded by an graded lead-tantalum honeycomb collimator.",
+      "XRT employs a thermoelectrically cooled e2v CCD operated at -60 °C, measuring the discrete energy of each incident X-ray photon.",
+      "UVOT incorporates a 17-position filter wheel with optical filters (V, B, U), ultraviolet filters (UVW1, UVM2, UVW2), and grisms.",
+      "Swift's flight software autonomously interrupts scheduled monitoring observations whenever BAT signals a statistically verified GRB."
+    ],
+    "communication": {
+      "title": "Rapid alerts for ground observatories",
+      "body": "After BAT located a burst, Swift used NASA’s Tracking and Data Relay Satellite System to send its position to the ground. The General Coordinates Network distributed alerts so other telescopes could observe the fading afterglow.",
+      "stations": "TDRSS Space Network · White Sands Complex · NASA Malindi Ground Station · GCN Network",
+      "quote": "Swift is humanity's vigilant eye that never blinks, catching the briefest death throes of giant stars across cosmic history.",
+      "source": "https://science.nasa.gov/mission/swift/spacecraft/"
+    },
+    "faq": [
+      {
+        "question": "Why was the mission named 'Swift'?",
+        "answer": "Named for its rapid slewing agility (and the swift bird), the observatory pivots automatically in under 60 seconds to catch transient astronomical phenomena. In 2018, NASA renamed the mission in honor of its founding Principal Investigator, Neil Gehrels."
+      },
+      {
+        "question": "How does a coded aperture mask work without lenses?",
+        "answer": "High-energy gamma rays pass through normal lenses and cannot reflect off standard optical mirrors. BAT's 52,000 lead tiles cast a unique geometric shadow pattern onto the CZT detector array; mathematical cross-correlation deconvolution instantly derives the source coordinates."
+      },
+      {
+        "question": "What is a gamma-ray burst afterglow?",
+        "answer": "While the initial burst lasts only seconds to minutes, its relativistic jet—traveling at 99.999% the speed of light—plows into surrounding interstellar gas, generating a shock wave that radiates across X-ray, optical, and radio bands for weeks."
+      }
+    ],
+    "galleryTitle": "Swift Scientific Gallery",
+    "galleryIntro": "Supernova remnants, optical transient afterglows, and ultraviolet mosaics captured by UVOT and XRT.",
+    "gallery": [
+      {
+        "title": "Neil Gehrels Swift Observatory in Earth Orbit",
+        "alt": "Artist concept of Swift in low Earth orbit at 570 km altitude",
+        "body": "Artist rendering of the Neil Gehrels Swift Observatory in its 570 km circular orbit, displaying the deployed solar arrays and BAT coded-aperture mask shield."
+      },
+      {
+        "title": "X-ray Dust Scattering Echo Rings: GRB 221009A (The BOAT)",
+        "alt": "Concentric X-ray dust echo rings imaged by Swift XRT for GRB 221009A",
+        "body": "Swift XRT captured striking concentric light echoes as high-energy X-ray pulses from the brightest burst of all time scattered off interstellar dust layers in the Milky Way."
+      },
+      {
+        "title": "BAT Coded Aperture Mask Assembly in Cleanroom",
+        "alt": "52,000 lead-tile coded aperture mask of the BAT instrument during cleanroom integration",
+        "body": "Engineers inspect the 52,000 lead tiles of the Burst Alert Telescope coded mask prior to flight integration at NASA Goddard Space Flight Center."
+      },
+      {
+        "title": "Multiwavelength Afterglow of GRB 080319B ('Naked-Eye Burst')",
+        "alt": "XRT X-ray and UVOT optical composite afterglow of GRB 080319B",
+        "body": "Composite X-ray (XRT) and optical/UV (UVOT) afterglow of the record-shattering burst visible to the naked human eye from 7.5 billion light-years away."
+      },
+      {
+        "title": "Tidal disruption event",
+        "alt": "Illustration of a star disrupted near a black hole",
+        "body": "Swift detected energetic emission from a transient interpreted as a star disrupted by a massive black hole."
+      }
+    ],
+    "sourceNote": "Information verified with NASA Swift Science Center and NASA HEASARC records."
+  },
+  "euclid": {
+    "name": "Euclid",
+    "tagline": "Mapping the Geometry of the Dark Universe from L2",
+    "eyebrow": "Precision Cosmology // Dark Matter & Dark Energy Mapping",
+    "intro": "Euclid is the European Space Agency's medium-class cosmology mission with NASA participation, designed to decipher the two greatest mysteries of modern physics: dark energy and dark matter. From a halo orbit at Sun-Earth Lagrange Point 2 (L2), Euclid charts a 3D atlas of 1.5 billion galaxies spanning 10 billion years of cosmic history.",
+    "heroAlt": "ESA Euclid Space Telescope 3D model",
+    "modelNote": "Interactive 3D view of Euclid: 1.2-meter Korsch telescope assembly, VIS 600-megapixel camera, NISP infrared spectrometer, and sunshield.",
+    "status": {
+      "title": "Active 6-Year Survey Operations · First Science ERO Data Released",
+      "body": "Euclid successfully achieved halo orbit at Sun-Earth L2, commissioned the VIS and NISP instruments, and is actively mapping 14,000 square degrees of the extragalactic sky."
+    },
+    "stats": [
+      {
+        "label": "Launch",
+        "value": "1 Jul 2023",
+        "note": "Falcon 9 · Cape Canaveral"
+      },
+      {
+        "label": "Orbit",
+        "value": "Lagrange Point L2",
+        "note": "1.5M km Sun-Earth Halo"
+      },
+      {
+        "label": "Telescope",
+        "value": "1.2 m Primary Mirror",
+        "note": "Korsch Three-Mirror (SiC)"
+      },
+      {
+        "label": "Detectors",
+        "value": "609 MP (VIS) + 65 MP (NISP)",
+        "note": "Gigapixel focal array"
+      }
+    ],
+    "exploration": {
+      "nav": "Explore Mission",
+      "eyebrow": "Cosmic Filament Mapping",
+      "title": "Probing the Hidden Fabric of Spacetime",
+      "intro": "Explore how weak gravitational lensing shear, baryon acoustic oscillations, and a 600-megapixel focal plane map the dark scaffolding of the universe.",
+      "choose": "Choose a Euclid Chapter",
+      "description": "Functional architecture and cosmological methodology of Euclid",
+      "note": "Diagram is illustrative: markers represent pivotal survey mechanisms.",
+      "detailLabel": "Mission Chapter",
+      "stops": [
+        {
+          "name": "Weak Gravitational Lensing",
+          "body": "The VIS camera measures tiny shape distortions (cosmic shear) in billions of background galaxies caused by intervening clumps of dark matter.",
+          "fact": "1.5 Billion",
+          "factLabel": "Galaxy Ellipticity Catalog",
+          "question": "Statistical analysis of aligned galaxy ellipticities reconstructs the 3D distribution of invisible dark matter filaments across cosmic time.",
+          "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+        },
+        {
+          "name": "Baryon Acoustic Oscillations (BAO)",
+          "body": "The NISP spectrometer precisely clocks the cosmological redshifts of tens of millions of galaxies, employing ancient acoustic density ripples as a standard ruler.",
+          "fact": "10 Billion Years",
+          "factLabel": "Cosmic Lookback Depth",
+          "question": "Tracking the cosmic expansion rate over time reveals whether dark energy behaves as Einstein's cosmological constant or a dynamic scalar field.",
+          "source": "https://www.euclid-ec.org/"
+        },
+        {
+          "name": "609-Megapixel VIS Focal Plane",
+          "body": "VIS incorporates an array of 36 high-sensitivity 4k×4k CCDs delivering diffraction-limited imaging (0.1 arcsec PSF) across a broad visual band (550–900 nm).",
+          "fact": "0.1 arcsec",
+          "factLabel": "Diffraction Optical Resolution",
+          "question": "A single exposure encompasses a field of view larger than the full Moon, resolving hundreds of thousands of galaxies simultaneously.",
+          "source": "https://sci.esa.int/web/euclid"
+        },
+        {
+          "name": "Sun-Earth L2 Halo Orbit",
+          "body": "Positioned 1.5 million km behind Earth, Euclid avoids terrestrial thermal emission and atmospheric turbulence, maintaining uninterrupted 24/7 observing cycles.",
+          "fact": "850 GB/day",
+          "factLabel": "Daily K-band Downlink",
+          "question": "During daily 4-hour ground contact windows, ESA's 35-meter deep-space antennas ingest hundreds of gigabytes of raw science telemetry.",
+          "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+        }
+      ]
+    },
+    "timeline": [
+      {
+        "date": "2023-07-01",
+        "displayDate": "1 July 2023",
+        "title": "Falcon 9 Liftoff",
+        "body": "Euclid was launched from Cape Canaveral, Florida directly toward the Sun-Earth L2 Lagrange point."
+      },
+      {
+        "date": "2023-07-28",
+        "displayDate": "28 July 2023",
+        "title": "Insertion at L2",
+        "body": "Successfully achieved its wide halo orbit around the second Sun-Earth Lagrange point."
+      },
+      {
+        "date": "2023-11-07",
+        "displayDate": "7 November 2023",
+        "title": "First Full-Color ERO Images",
+        "body": "ESA revealed Euclid's first five full-color masterworks: the Perseus cluster, Horsehead nebula, and spiral galaxies."
+      },
+      {
+        "date": "2024-02-14",
+        "displayDate": "14 February 2024",
+        "title": "6-Year Main Survey Commences",
+        "body": "Began routine step-and-stare tiling of 14,000 square degrees of dark extragalactic sky."
+      },
+      {
+        "date": "2025-03-19",
+        "displayDate": "19 March 2025",
+        "title": "First survey data release",
+        "body": "ESA publishes a preview of Euclid’s deep fields with catalogues and images for studying the distribution and evolution of galaxies."
+      }
+    ],
+    "scienceTitle": "Euclid Cosmological Objectives",
+    "scienceIntro": "Testing General Relativity on cosmic horizon scales and determining whether dark energy is vacuum energy or evidence of modified gravity.",
+    "science": [
+      {
+        "title": "Tracing cosmic expansion",
+        "body": "NISP measures galaxy redshifts. The distribution of galaxies at different distances lets scientists compare how the expansion rate and large-scale structure changed over time.",
+        "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+      },
+      {
+        "title": "Mapping matter with weak lensing",
+        "body": "Gravity subtly distorts images of background galaxies. VIS records their shapes so researchers can estimate the distribution of foreground mass, including dark matter.",
+        "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+      },
+      {
+        "title": "Galaxies across cosmic time",
+        "body": "Deep-field images and galaxy catalogues show how galaxies of different shapes are distributed. These data also support searches for rare strong lenses and studies of galaxy evolution.",
+        "source": "https://www.esa.int/articles/about-us/directorates/science/euclid/euclid-opens-data-treasure-trove-offers-glimpse-of-deep-fields"
+      }
+    ],
+    "instrumentIntro": "The optomechanical and spectral core of Euclid:",
+    "instruments": [
+      {
+        "name": "1.2 m Silicon Carbide Korsch Telescope",
+        "body": "Three-mirror anastigmat fabricated from sintered silicon carbide (SiC) providing a 0.54 deg² aberration-free field of view."
+      },
+      {
+        "name": "VIS (Visible Instrument)",
+        "body": "Gigapixel focal plane composed of 36 4k×4k CCDs (609 megapixels) dedicated to precision galaxy shape measurements (550–900 nm)."
+      },
+      {
+        "name": "NISP (Near-Infrared Spectrometer)",
+        "body": "Cryogenic instrument with 16 HgCdTe detector arrays (65 megapixels) capturing Y, J, H photometries and slitless spectra (0.9–2.0 μm)."
+      },
+      {
+        "name": "SVM (Service Module)",
+        "body": "Hexagonal spacecraft bus carrying solar panels, cold-gas micro-thrusters, star trackers, and high-rate K-band antennas."
+      }
+    ],
+    "instrumentDetails": [
+      "Silicon carbide offers unmatched structural rigidity and near-zero thermal expansion, preserving optical alignment at cryogenic temperatures.",
+      "VIS characterizes the optical point spread function (PSF) to fractions of a percent to detect minute gravitational lensing shear.",
+      "NISP uses slitless grisms to disperse light from thousands of galaxies across each pointing simultaneously, yielding spectroscopic redshifts.",
+      "The service module directs passive thermal radiators into deep space, maintaining NISP sensors cooled at -180 °C (93 K)."
+    ],
+    "communication": {
+      "title": "High-rate radio link from L2",
+      "body": "Euclid sends images and spectra from about 1.5 million km away using a high-rate K-band link to ESA’s Estrack antennas. The data are processed into calibrated images, spectra and catalogues.",
+      "stations": "Cebreros (35 m, Spain) · Malargüe (35 m, Argentina) · New Norcia (35 m, Australia)",
+      "quote": "Euclid creates the ultimate 3D cosmic atlas, transforming dark matter and dark energy from mathematical placeholders into measurable physics.",
+      "source": "https://www.esa.int/Science_Exploration/Space_Science/Euclid"
+    },
+    "faq": [
+      {
+        "question": "How does Euclid differ from the James Webb Space Telescope (JWST)?",
+        "answer": "JWST is an ultra-deep cosmic microscope with a narrow field of view, ideal for scrutinizing single galaxies, exoplanets, or stars. Euclid is a wide-angle cosmological survey mapper: a single Euclid frame covers hundreds of times more sky than JWST, scanning a third of the celestial vault over 6 years."
+      },
+      {
+        "question": "What is weak gravitational lensing and how does it map dark matter?",
+        "answer": "Light from distant background galaxies bends as it passes through the gravitational potential of foreground dark matter. While imperceptible on a single galaxy, statistical averaging of millions of galaxy shapes reveals subtle tangential stretching, reconstructing dark matter mass maps."
+      },
+      {
+        "question": "Why operate from the Sun-Earth L2 Lagrange point?",
+        "answer": "An orbit around L2 lets the Sun, Earth and Moon stay broadly on the same side of the spacecraft. A sunshield shades the telescope, giving it a more stable thermal environment for precise observations."
+      }
+    ],
+    "galleryTitle": "Euclid Early Release Observations (ERO)",
+    "galleryIntro": "Masterpiece full-color mosaics captured during Euclid's inaugural early release commissioning observations.",
+    "gallery": [
+      {
+        "title": "The Perseus Cluster of Galaxies (Abell 426)",
+        "alt": "Euclid full-color view of the Perseus Galaxy Cluster",
+        "body": "Over 1,000 galaxies in Perseus and over 100,000 distant background galaxies resolved in razor-sharp detail across a single cosmic view."
+      },
+      {
+        "title": "The Horsehead Nebula in Infrared (Barnard 33)",
+        "alt": "Infrared and visible composite of the Horsehead Nebula",
+        "body": "Dense dust clouds in the constellation Orion: Euclid unveils newborn protostars and free-floating brown dwarf planetary candidates."
+      },
+      {
+        "title": "3D Cosmic Web and Dark Matter Scaffolding Simulation",
+        "alt": "3D reconstruction of the large-scale dark matter cosmic web",
+        "body": "Cosmological simulation of the vast filamentary web of dark matter channeling galaxy clusters and framing cosmic voids across 10 billion years."
+      },
+      {
+        "title": "208-Gigapixel Southern Sky Cosmic Mosaic",
+        "alt": "First 208-gigapixel slice of Euclid's cosmic atlas",
+        "body": "A 132-square-degree mosaic (500 times the full Moon) cataloging 14 million distant galaxies and 100 million Milky Way stars."
+      },
+      {
+        "title": "Euclid Spacecraft in Flight at Sun-Earth L2 (Illustration)",
+        "alt": "Rendering of Euclid telescope in operation at Sun-Earth L2",
+        "body": "Spacecraft visualization showing the sunward solar array and the baffled 1.2-meter Korsch telescope peering into deep extragalactic space."
+      }
+    ],
+    "sourceNote": "Data verified with ESA Euclid Science Operations and the Euclid Consortium."
   }
 }

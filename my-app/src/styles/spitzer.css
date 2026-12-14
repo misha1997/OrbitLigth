@@ -1,0 +1,12 @@
+.spitzer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.spitzer-page .spitzer-panel, .spitzer-page .mission-signal { padding: 22px; }
+.spitzer-page .spitzer-panel h3, .spitzer-page .mission-signal h3 { margin: 0 0 12px; font: 700 17px/1.4 var(--font-display); }
+.spitzer-page .spitzer-panel p, .spitzer-page .mission-signal p { color: var(--text-dim); font-size: 14px; line-height: 1.65; }
+.spitzer-page .mission-signal input { width: 100%; accent-color: var(--mission-accent); }
+.spitzer-page .mission-signal-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.spitzer-page .mission-signal-results div { display: grid; gap: 4px; border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.spitzer-page .mission-signal-results span { font-size: 12px; color: var(--text-dim); }
+.spitzer-page .mission-signal-results strong { font-family: var(--font-mono); color: var(--mission-accent); }
+@media (max-width: 768px) {
+  .spitzer-grid { grid-template-columns: minmax(0, 1fr); }
+}

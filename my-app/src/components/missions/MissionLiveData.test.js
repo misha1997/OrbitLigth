@@ -60,18 +60,20 @@ test("DSN shows only active signals for this mission and suppresses stale links"
 });
 
 test("time scrubber changes only the diagram and playback can be paused", async () => {
-  render(<MissionOrbitExplorer mission="juno" data={data} content={base.juno} accent="#fff" />);
+  render(<MissionOrbitExplorer mission="juno" data={data} content={base.juno} accent="#fff" eyes="sc_juno" />);
+  fireEvent.click(screen.getByRole("button", { name: "2D" }));
+  expect(screen.getByRole("img", { name: /Projection of the calculated orbit/ })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "3D" }));
   expect(await screen.findByTestId("orbit-scene")).toHaveTextContent("1");
   fireEvent.change(screen.getByRole("slider"), { target: { value: "0" } });
   expect(screen.getByTestId("orbit-scene")).toHaveTextContent("0");
   jest.useFakeTimers();
   fireEvent.click(screen.getByRole("button", { name: "Play trajectory" }));
-  act(() => jest.advanceTimersByTime(120));
+  act(() => jest.advanceTimersByTime(75));
   expect(screen.getByTestId("orbit-scene")).toHaveTextContent("1");
   fireEvent.click(screen.getByRole("button", { name: "Pause" }));
   jest.useRealTimers();
-  fireEvent.click(screen.getByRole("button", { name: "NASA Eyes" }));
-  expect(screen.getByTitle("NASA Eyes · Juno")).toHaveAttribute("src", "https://eyes.nasa.gov/apps/solar-system/");
+  expect(screen.getByRole("link", { name: /NASA Eyes/ })).toHaveAttribute("href", "https://eyes.nasa.gov/apps/solar-system/#sc_juno");
 });
 
 test.each([["tess", "tess"], ["europaclipper", "eurc"]])("%s matches NASA's lowercase DSN spacecraft code", (mission, spacecraft_code) => {

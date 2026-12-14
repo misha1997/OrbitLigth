@@ -152,7 +152,7 @@ export default function ParkerTrajectorySimulator() {
             <span>
               {isUk
                 ? "ОРБІТАЛЬНИЙ РЕЗОНАНС 7:1 // ВЕНЕРА · СЕКЦІЯ 02"
-                : "NASA JPL HORIZONS SIMULATOR // SECTION 02"}
+                : "ILLUSTRATIVE ORBIT MODEL // SECTION 02"}
             </span>
           </div>
           <h2 className="psp-section-title">
@@ -249,7 +249,7 @@ export default function ParkerTrajectorySimulator() {
         </div>
 
         {/* 4 Bottom Telemetry Readouts */}
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 14, marginTop: 20, paddingTop: 18, borderTop: "1px solid var(--border)" }}>
+        <div className="mission-grid" style={{ display: "grid", "--mission-columns": "repeat(auto-fit, minmax(200px, 1fr))", gap: 14, marginTop: 20, paddingTop: 18, borderTop: "1px solid var(--border)" }}>
           <div style={{ background: "var(--panel)", padding: 14, borderRadius: 14, border: "1px solid var(--border)" }}>
             <span style={{ fontSize: 10, fontFamily: "var(--font-mono)", color: "var(--text-dim)", textTransform: "uppercase", display: "block" }}>
               {isUk ? "ШВИДКІСТЬ У ПЕРИГЕЛІЇ" : "PERIHELION VELOCITY"}

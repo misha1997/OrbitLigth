@@ -39,6 +39,56 @@ export const MISSION_DETAILS = {
       { label: "NASA · Planetary Data System", url: "https://pds.nasa.gov/" },
     ],
   },
+  messenger: {
+    experience: "mercury-orbit-archive",
+    model: {
+      url: "/messenger/models/messenger.glb",
+      direction: [1, 0.7, 1.3],
+      credit: {
+        author: "NASA · 3D Resources",
+        source: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/MErcury%20Surface%2C%20Space%20ENvironment%2C%20GEochemistry%2C%20and%20Ranging%20(MESSENGER)",
+      },
+    },
+    accent: "#FCD34D",
+    hero: "/messenger/images/preview.jpg",
+    gallery: [
+      photo("messenger", "mercury", "NASA / Johns Hopkins APL / Carnegie Institution of Washington", nasaImage("PIA16853"), "2013"),
+      photo("messenger", "caloris", "NASA / Johns Hopkins APL / Carnegie Institution of Washington", nasaImage("PIA10398"), "2008"),
+      photo("messenger", "ice", "NASA / Johns Hopkins APL / Carnegie Institution of Washington", nasaImage("PIA16496"), "2012"),
+    ],
+    sources: [
+      { label: "NASA · MESSENGER", url: "https://science.nasa.gov/mission/messenger/" },
+      { label: "Johns Hopkins APL · MESSENGER", url: "https://messenger.jhuapl.edu/" },
+      { label: "NASA · Water ice in Mercury craters", url: "https://science.nasa.gov/missions/messenger/water-ice-on-mercury-how-it-got-there/" },
+      { label: "NASA · Mission highlights & end of mission", url: "https://www.nasa.gov/press-release/nasa-completes-historic-messenger-mission-with-planned-impact-on-mercury/" },
+      { label: "NASA · Planetary Data System (PDS)", url: "https://pds.nasa.gov/" },
+    ],
+  },
+  magellan: {
+    experience: "venus-radar-archive",
+    model: {
+      url: "/magellan/models/magellan.glb",
+      direction: [1, 0.65, 1.3],
+      credit: {
+        author: "NASA · 3D Resources",
+        source: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Magellan",
+      },
+    },
+    accent: "#FBBF24",
+    hero: "/magellan/images/preview.jpg",
+    gallery: [
+      photo("magellan", "venus", "NASA / JPL-Caltech", nasaImage("PIA00108"), "1991"),
+      photo("magellan", "maat", "NASA / JPL-Caltech", nasaImage("PIA00106"), "1991"),
+      photo("magellan", "pancake", "NASA / JPL-Caltech", nasaImage("PIA00084"), "1991"),
+    ],
+    sources: [
+      { label: "NASA · Magellan", url: "https://science.nasa.gov/mission/magellan/" },
+      { label: "JPL · Magellan mission to Venus", url: "https://www.jpl.nasa.gov/missions/magellan/" },
+      { label: "NASA · Radar mapping results", url: "https://science.nasa.gov/venus/magellan-radar-mapping/" },
+      { label: "NASA · Aerobraking experiment", url: "https://www.nasa.gov/history/30-years-ago-magellan-completes-aerobraking-at-venus/" },
+      { label: "NASA · Planetary Data System (PDS)", url: "https://pds.nasa.gov/" },
+    ],
+  },
   galileo: {
     experience: "jupiter-system-archive",
     model: { url: "/galileo/models/galileo.glb", direction: [1, 0.6, 1.4], credit: { author: "NASA · 3D Resources", source: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Galileo" } },
@@ -67,6 +117,7 @@ export const MISSION_DETAILS = {
     ],
     sources: [
       { label: "NASA · Curiosity", url: "https://science.nasa.gov/mission/msl-curiosity/" },
+      { label: "NASA · 1 km of elevation gain", url: "https://science.nasa.gov/mars/curiosity-reaches-1-kilometer-elevation-gain/" },
       { label: "JPL · Mission overview & status", url: "https://www.jpl.nasa.gov/missions/mars-science-laboratory-curiosity-rover-msl/" },
       { label: "NASA · Science instruments", url: "https://science.nasa.gov/mission/msl-curiosity/science-instruments/" },
       { label: "NASA · Ancient habitable environment", url: "https://www.nasa.gov/news-release/nasas-mars-curiosity-rover-marks-first-martian-year-with-mission-successes/" },
@@ -117,14 +168,14 @@ export const MISSION_DETAILS = {
     gallery: [
       photo("spitzer", "helix", "NASA / JPL-Caltech / University of Arizona", nasaImage("PIA09178"), "2007"),
       photo("spitzer", "orion", "NASA / ESA / JPL-Caltech / IRAM", nasaImage("PIA13959"), "2012"),
-      photo("spitzer", "trappist", "NASA / JPL-Caltech", nasaImage("PIA21422"), "2017"),
+      { ...photo("spitzer", "trappist", "NASA / JPL-Caltech", nasaImage("PIA21422"), "2017"), fit: "contain" },
     ],
     sources: [
       { label: "JPL · Spitzer", url: "https://www.jpl.nasa.gov/missions/spitzer-space-telescope/" },
       { label: "JPL · Facts & instruments", url: "https://www.jpl.nasa.gov/news/press_kits/spitzer/quick-facts/" },
       { label: "NASA · End of mission", url: "https://www.nasa.gov/news-release/nasas-spitzer-space-telescope-ends-mission-of-astronomical-discovery/" },
       { label: "NASA · Exoplanet discoveries", url: "https://science.nasa.gov/missions/spitzer/10-things-spitzer-taught-us-about-exoplanets/" },
-      { label: "IRSA · Spitzer archive", url: "https://irsa.ipac.caltech.edu/Missions/spitzer.html" },
+      { label: "IRSA · Spitzer Telescope Handbook", url: "https://irsa.ipac.caltech.edu/data/SPITZER/docs/spitzermission/missionoverview/spitzertelescopehandbook/" },
     ],
   },
   kepler: {
@@ -293,6 +344,185 @@ export const MISSION_DETAILS = {
       { label: "Chandra · Specifications", url: "https://chandra.harvard.edu/about/specs.html" },
       { label: "Chandra · Instruments", url: "https://chandra.harvard.edu/about/science_instruments.html" },
       { label: "Chandra · 25 years", url: "https://chandra.harvard.edu/25th/" },
+    ],
+  },
+  bepicolombo: {
+    experience: "mercury-cruise-archive",
+    model: {
+      url: "/bepicolombo/models/bepicolombo.glb",
+      direction: [1, 0.7, 1.3],
+      credit: {
+        author: "NeoWatch · ESA/JAXA Composite Architecture",
+        source: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo",
+      },
+    },
+    accent: "#38BDF8",
+    hero: "/bepicolombo/images/preview.jpg",
+    gallery: [
+      photo("bepicolombo", "mercury", "ESA / BepiColombo / MCAM", "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo", "2021"),
+      photo("bepicolombo", "venus", "ESA / BepiColombo / MCAM", "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo", "2020"),
+      photo("bepicolombo", "stack", "ESA / ATG medialab", "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo", "2018"),
+    ],
+    sources: [
+      { label: "ESA · BepiColombo Overview", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo" },
+      { label: "ESA · Planetary Science Archive (PSA)", url: "https://psa.esa.int/" },
+      { label: "JAXA · Mio Spacecraft", url: "https://www.isas.jaxa.jp/en/missions/spacecraft/current/mmo.html" },
+      { label: "ESA · Flyby Trajectory Science", url: "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/BepiColombo_factsheet" },
+    ],
+  },
+  hayabusa2: {
+    experience: "asteroid-sample-return",
+    model: {
+      url: "/hayabusa2/models/hayabusa2.glb",
+      direction: [1, 0.65, 1.3],
+      credit: {
+        author: "NeoWatch · JAXA Asteroid Explorer",
+        source: "https://www.hayabusa2.jaxa.jp/",
+      },
+    },
+    accent: "#F59E0B",
+    hero: "/hayabusa2/images/preview.jpg",
+    gallery: [
+      photo("hayabusa2", "ryugu", "JAXA / University of Tokyo / Kochi University", "https://www.hayabusa2.jaxa.jp/", "2018"),
+      photo("hayabusa2", "touchdown", "JAXA / University of Tokyo", "https://www.hayabusa2.jaxa.jp/", "2019"),
+      photo("hayabusa2", "sample", "JAXA / NASA", "https://curation.isas.jaxa.jp/curation/hayabusa2/", "2020"),
+    ],
+    sources: [
+      { label: "JAXA · Hayabusa2 Project", url: "https://www.hayabusa2.jaxa.jp/" },
+      { label: "JAXA · DARTS Science Archive", url: "https://www.darts.isas.jaxa.jp/curation/hayabusa2/" },
+      { label: "NASA · Planetary Data System (PDS)", url: "https://pds.nasa.gov/" },
+      { label: "Nature · Ryugu Sample Mineralogy", url: "https://www.nature.com/articles/s41586-022-04787-3" },
+    ],
+  },
+  swift: {
+    experience: "grb-multiwavelength-archive",
+    model: {
+      url: "/swift/models/swift.glb",
+      direction: [1, 0.65, 1.3],
+      credit: {
+        author: "NASA · 3D Resources",
+        source: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Swift",
+      },
+    },
+    accent: "#F43F5E",
+    hero: "/swift/images/preview.jpg",
+    gallery: [
+      photo("swift", "orbit", "NASA / Sonoma State University / Aurore Simonnet", "https://swift.gsfc.nasa.gov/", "2004"),
+      photo("swift", "grb", "NASA / Swift / XRT", "https://swift.gsfc.nasa.gov/", "2022"),
+      photo("swift", "bat", "NASA / GSFC", "https://swift.gsfc.nasa.gov/", "2004"),
+      photo("swift", "afterglow", "NASA / Swift / XRT & UVOT", "https://swift.gsfc.nasa.gov/", "2008"),
+      photo("swift", "tde", "NASA / Goddard Space Flight Center", "https://swift.gsfc.nasa.gov/", "2011"),
+    ],
+    sources: [
+      { label: "NASA · Neil Gehrels Swift Observatory", url: "https://swift.gsfc.nasa.gov/" },
+      { label: "NASA HEASARC · Swift Data Archive", url: "https://heasarc.gsfc.nasa.gov/docs/swift/swiftsc.html" },
+      { label: "Penn State · Swift Mission Operations Center", url: "https://www.swift.psu.edu/" },
+      { label: "GCN · Circulars & Real-time Alerts", url: "https://gcn.nasa.gov/" },
+    ],
+  },
+  euclid: {
+    experience: "dark-universe-survey",
+    model: {
+      url: "/euclid/models/euclid.glb",
+      direction: [1, 0.7, 1.3],
+      credit: {
+        author: "NeoWatch · ESA Euclid Survey Telescope",
+        source: "https://www.esa.int/Science_Exploration/Space_Science/Euclid",
+      },
+    },
+    accent: "#818CF8",
+    hero: "/euclid/images/preview.jpg",
+    gallery: [
+      photo("euclid", "perseus", "ESA / Euclid / Euclid Consortium / NASA · J.-C. Cuillandre", "https://www.esa.int/Science_Exploration/Space_Science/Euclid", "2023"),
+      photo("euclid", "horsehead", "ESA / Euclid / Euclid Consortium / NASA · NISP & VIS", "https://www.esa.int/Science_Exploration/Space_Science/Euclid", "2023"),
+      photo("euclid", "cosmicweb", "ESA / Euclid Consortium / Millennium Project", "https://www.esa.int/Science_Exploration/Space_Science/Euclid", "2023"),
+      photo("euclid", "mosaic", "ESA / Euclid / Euclid Consortium / NASA · CEA Paris-Saclay", "https://www.esa.int/Science_Exploration/Space_Science/Euclid", "2024"),
+      photo("euclid", "preview", "ESA / ATG medialab / Thales Alenia Space", "https://www.esa.int/Science_Exploration/Space_Science/Euclid", "2023"),
+    ],
+    sources: [
+      { label: "ESA · Euclid Mission", url: "https://www.esa.int/Science_Exploration/Space_Science/Euclid" },
+      { label: "ESA · Euclid Archive System (EAS)", url: "https://eas.esac.esa.int/" },
+      { label: "NASA · Euclid Consortium Science", url: "https://science.nasa.gov/mission/euclid/" },
+      { label: "Euclid Consortium · Early Release Observations", url: "https://www.euclid-ec.org/" },
+      { label: "A&A (2022) · Euclid preparation: I. The Euclid wide survey (arXiv:2108.01201)", url: "https://arxiv.org/abs/2108.01201" },
+      { label: "SPIE (2012) · VIS: The visible imager for Euclid (arXiv:1208.3369)", url: "https://arxiv.org/abs/1208.3369" },
+    ],
+  },
+  soho: {
+    experience: "solar-coronagraph",
+    model: {
+      url: "/soho/models/soho.glb",
+      direction: [1, 0.7, 1.2],
+      credit: {
+        author: "NASA · 3D Resources / ESA SOHO Team",
+        source: "https://github.com/nasa/NASA-3D-Resources/tree/master/3D%20Models/Solar%20and%20Heliospheric%20Observatory",
+      },
+    },
+    accent: "#FCD34D",
+    hero: "/soho/images/preview.jpg",
+    gallery: [
+      photo("soho", "cme_halo", "NASA / ESA · SOHO / LASCO C2 & C3", "https://images.nasa.gov/details/PIA21836", "2000"),
+      photo("soho", "eit_flare", "NASA / ESA · SOHO / EIT 304 Å", "https://images.nasa.gov/details/PIA21949", "2003"),
+      photo("soho", "blasting_cme", "NASA / ESA · SOHO / LASCO", "https://images.nasa.gov/details/GSFC_20171208_Archive_e002109", "2002"),
+    ],
+    sources: [
+      { label: "NASA Goddard · SOHO Project Office", url: "https://soho.nascom.nasa.gov/" },
+      { label: "ESA Science · SOHO Operations", url: "https://www.cosmos.esa.int/web/soho" },
+      { label: "NASA SDAC · Solar Data Analysis Center", url: "https://umbra.nascom.nasa.gov/" },
+      { label: "Virtual Solar Observatory (VSO)", url: "https://virtualsolar.org/" },
+    ],
+  },
+  sdo: {
+    experience: "solar-dynamics-observatory",
+    model: {
+      url: "/sdo/models/sdo.glb",
+      direction: [1, 0.7, 1.2],
+      credit: {
+        author: "NeoWatch · NASA GSFC Spacecraft Architecture",
+        source: "https://sdo.gsfc.nasa.gov/",
+      },
+    },
+    accent: "#F59E0B",
+    hero: "/sdo/images/preview.jpg",
+    gallery: [
+      photo("sdo", "aia_coronal_loops", "NASA / SDO / AIA (171 Å)", "https://images.nasa.gov/details/PIA22461", "2018"),
+      photo("sdo", "sunspot_ar12192", "NASA / SDO / GSFC", "https://images.nasa.gov/details/GSFC_20171208_Archive_e000921", "2014"),
+      photo("sdo", "cme_eruption", "NASA / SDO / AIA", "https://images.nasa.gov/details/PIA22104", "2017"),
+      photo("sdo", "x_flare", "NASA / SDO / AIA (131 & 171 Å)", "https://images.nasa.gov/details/GSFC_20171208_Archive_e001136", "2014"),
+    ],
+    sources: [
+      { label: "NASA Goddard · SDO Project Portal", url: "https://sdo.gsfc.nasa.gov/" },
+      { label: "Stanford University · JSOC SDO Science Archive", url: "http://jsoc.stanford.edu/" },
+      { label: "NOAA Space Weather Prediction Center (SWPC)", url: "https://www.swpc.noaa.gov/" },
+      { label: "Pesnell et al. · The Solar Dynamics Observatory (Solar Physics, DOI: 10.1007/s11207-011-9841-3)", url: "https://link.springer.com/article/10.1007/s11207-011-9841-3" },
+    ],
+  },
+  fermi: {
+    experience: "gamma-ray-space-telescope",
+    model: {
+      url: "/fermi/models/fermi.glb",
+      direction: [1, 0.7, 1.2],
+      credit: {
+        author: "NASA · Goddard Space Flight Center / SLAC",
+        source: "https://fermi.gsfc.nasa.gov/",
+      },
+    },
+    accent: "#C084FC",
+    hero: "/fermi/images/preview.jpg",
+    gallery: [
+      photo("fermi", "fermi_bubbles", "NASA / GSFC · Fermi Bubbles in Milky Way", "https://images.nasa.gov/details/GSFC_20171208_Archive_e001981", "2010"),
+      photo("fermi", "all_sky_gamma", "NASA / DOE / Fermi LAT Collaboration · All-Sky Map", "https://images.nasa.gov/details/GSFC_20171208_Archive_e002215", "2015"),
+      photo("fermi", "crab_pulsar_flare", "NASA / Fermi LAT · Crab Pulsar High-Energy Flaring", "https://images.nasa.gov/details/7890338", "2011"),
+      photo("fermi", "gw170817_grb", "NASA / Fermi GBM · Neutron Star Merger GRB 170817A", "https://images.nasa.gov/details/PIA21910", "2017"),
+      photo("fermi", "spacecraft_render", "NASA / General Dynamics · Fermi Spacecraft in Low Earth Orbit", "https://images.nasa.gov/details/GSFC_20171208_Archive_e001547", "2008"),
+    ],
+    sources: [
+      { label: "NASA Goddard · Fermi Science Support Center (FSSC)", url: "https://fermi.gsfc.nasa.gov/ssc/" },
+      { label: "SLAC National Accelerator Laboratory · Fermi LAT Collaboration", url: "https://www-glast.stanford.edu/" },
+      { label: "NASA HEASARC · High Energy Astrophysics Archive", url: "https://heasarc.gsfc.nasa.gov/docs/fermi/" },
+      { label: "Atwood et al. · The Large Area Telescope on the Fermi Mission (ApJ, DOI: 10.1088/0004-637X/697/2/1071)", url: "https://iopscience.iop.org/article/10.1088/0004-637X/697/2/1071" },
+      { label: "Meegan et al. · The Fermi Gamma-ray Burst Monitor (ApJ, DOI: 10.1088/0004-637X/702/1/791)", url: "https://iopscience.iop.org/article/10.1088/0004-637X/702/1/791" },
+      { label: "Su, Slatyer & Finkbeiner · Giant Gamma-ray Bubbles from the Milky Way (ApJ, DOI: 10.1088/0004-637X/724/2/1044)", url: "https://iopscience.iop.org/article/10.1088/0004-637X/724/2/1044" },
     ],
   },
 };

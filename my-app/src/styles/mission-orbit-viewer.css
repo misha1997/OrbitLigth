@@ -1,0 +1,58 @@
+.mission-orbit-workbench { min-width: 0; color: #eaf2fb; }
+.mission-flight-context { max-width: 74ch; margin: 0 0 18px; color: var(--text-dim); line-height: 1.65; }
+.mission-orbit-viewer { border: 1px solid #294057; border-radius: 22px; overflow: hidden; background: #0c1522; }
+.mission-orbit-viewport { position: relative; isolation: isolate; height: clamp(360px, 53vw, 590px); overflow: hidden; background: radial-gradient(ellipse at 52% 52%, #132336, #060d17 78%); }
+.mission-orbit-viewport > .mission-diagram { border: 0; }
+/* OrbitControls sets touch-action on the scene wrapper. Keep vertical page scrolling. */
+.mission-orbit-scene { touch-action: pan-y !important; }
+.mission-orbit-plot { display: block; width: 100%; height: 100%; }
+.mission-orbit-overlay { position: absolute; z-index: 34; top: 18px; left: 20px; right: 20px; display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 10px; pointer-events: none; }
+.mission-orbit-identity { display: grid; grid-template-columns: 8px minmax(0, 1fr); gap: 3px 8px; align-items: center; padding: 7px 12px; border-radius: 12px; background: #091422e8; }
+.mission-orbit-identity > span { width: 7px; height: 7px; border-radius: 50%; background: var(--orbit-accent); }
+.mission-orbit-identity > strong { font: 700 16px var(--font-display); overflow-wrap: anywhere; }
+.mission-orbit-identity > small { grid-column: 2; font: 11px var(--font-mono); color: #a8bdd0; }
+.mission-orbit-modes, .mission-orbit-ranges { display: flex; gap: 4px; flex-wrap: wrap; }
+.mission-orbit-ranges { margin-bottom: 12px; }
+.mission-orbit-modes { pointer-events: auto; background: #091422ed; padding: 4px; border: 1px solid #354b60; border-radius: 9px; }
+.mission-orbit-workbench button { min-height: 38px; font: 600 12px var(--font-body); border: 1px solid #324a63; border-radius: 8px; color: #dce8f4; padding: 6px 12px; background: #101e2d; cursor: pointer; }
+.mission-orbit-modes button { border-color: transparent; }
+.mission-orbit-workbench button:hover { border-color: var(--orbit-accent); }
+.mission-orbit-workbench button[aria-pressed=true] { color: #05121c; background: var(--orbit-accent); border-color: var(--orbit-accent); }
+.mission-orbit-workbench button:focus-visible, .mission-orbit-workbench input:focus-visible { outline: 2px solid var(--orbit-accent); outline-offset: 3px; }
+.mission-orbit-camera { position: absolute; z-index: 35; right: 16px; bottom: 16px; display: grid; gap: 4px; }
+.mission-orbit-camera > button { width: 38px; height: 38px; padding: 0; font: 19px var(--font-body); }
+.mission-orbit-gesture { position: absolute; z-index: 34; bottom: 17px; left: 18px; max-width: calc(100% - 80px); padding: 5px 9px; border-radius: 6px; color: #bfd0df; background: #07131fe8; font-size: 12px; pointer-events: none; }
+.mission-orbit-empty { display: grid; min-height: 100%; place-content: center; padding: 20px; font-size: 14px; color: #bacada; }
+.orbit-label { color: #d7e7f6; white-space: nowrap; font: 600 12px var(--font-body); text-shadow: 0 2px 4px #030813, 0 0 6px #030813; pointer-events: none; }
+.orbit-label-guide { font-size: 11px; color: #a0b7c9; }
+.orbit-label-body { display: inline-block; transform: translateY(1.2em); }
+.orbit-probe-marker { display: block; width: 12px; height: 12px; border: 2px solid var(--orbit-accent); border-radius: 50%; background: #f3faff; box-shadow: 0 0 0 4px #06111aad, 0 0 10px 4px var(--orbit-accent); pointer-events: none; }
+.mission-orbit-controls { padding: 18px 23px; background: #101c2a; border-top: 1px solid #294057; min-width: 0; }
+.mission-orbit-transport { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 11px; }
+.mission-orbit-time { color: #afc3d4; font-size: 12px; }
+.mission-orbit-controls input { width: 100%; display: block; min-height: 25px; margin: 5px 0; accent-color: var(--orbit-accent); }
+.mission-orbit-controls .mission-orbit-range { display: flex; justify-content: space-between; gap: 12px; color: #9db2c6; font-size: 11px; line-height: 1.35; }
+.mission-orbit-controls .mission-orbit-range span:last-child { text-align: end; }
+.mission-orbit-milestones { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); gap: 7px; margin-top: 12px; }
+.mission-orbit-milestones button { display: flex; justify-content: space-between; align-items: start; flex-direction: column; text-align: start; gap: 4px; overflow-wrap: anywhere; }
+.mission-orbit-milestones small { font-size: 10px; }
+.mission-orbit-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #294057; }
+.mission-orbit-readout > div { display: grid; gap: 4px; padding: 14px 22px; min-width: 0; overflow-wrap: anywhere; }
+.mission-orbit-readout > div + div { border-left: 1px solid #294057; }
+.mission-orbit-readout span { color: #9eb3c6; font-size: 11px; }
+.mission-orbit-readout strong { font-size: 15px; }
+.mission-orbit-provenance { display: flex; gap: 5px 12px; flex-wrap: wrap; padding: 11px 2px 0; color: var(--text-dim); font-size: 12px; line-height: 1.55; }
+.mission-orbit-provenance a { color: var(--orbit-accent); }
+@media (max-width: 600px) {
+  .mission-orbit-viewport { height: 365px; }
+  .mission-orbit-overlay { left: 9px; right: 9px; top: 10px; }
+  .mission-orbit-identity { padding: 6px 7px; }
+  .mission-orbit-identity > strong { font-size: 13px; }
+  .mission-orbit-identity > small { font-size: 10px; }
+  .mission-orbit-workbench button { padding-inline: 8px; }
+  .mission-orbit-camera { right: 8px; bottom: 10px; }
+  .mission-orbit-gesture { bottom: 10px; left: 8px; font-size: 10px; }
+  .mission-orbit-controls { padding: 12px; }
+  .mission-orbit-readout > div { padding: 9px; }
+  .mission-orbit-readout strong { font-size: 12px; }
+}
