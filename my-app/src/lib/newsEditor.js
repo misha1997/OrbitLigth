@@ -15,6 +15,14 @@ function readBlocks(body) {
   return parseArticleBody(body).map(({ type, ...fields }) => newsBlock(type, fields));
 }
 
+function readGeminiBlocks(body) {
+  const normalized = (body || "").replace(
+    /(\[(?:IMG|VIDEO):\d+\])/gi,
+    "\n\n$1\n\n",
+  );
+  return readBlocks(normalized);
+}
+
 export function isMediaBlock(block) {
   return block.type === "img" || block.type === "video";
 }
@@ -102,7 +110,7 @@ export function withGeminiDraft(editor, draft) {
   const { title, title_uk, excerpt, excerpt_uk } = draft;
   const existing = (lang) => new Map(editor[lang].filter(isMediaBlock).map((block) =>
     [block.type + ":" + block.position, block]));
-  const rewrite = (body, lang) => readBlocks(body).flatMap((block) => {
+  const rewrite = (body, lang) => readGeminiBlocks(body).flatMap((block) => {
     if (!isMediaBlock(block)) return [block];
     const item = editor[block.type].find((asset) => String(asset.position) === block.position);
     if (!item) return [];

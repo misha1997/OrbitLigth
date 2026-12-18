@@ -104,6 +104,18 @@ test("Gemini removes unused media blocks but keeps the media library", () => {
   expect(result.img).toEqual(editor.img);
 });
 
+test("Gemini inline media markers become standalone media blocks", () => {
+  const editor = editorFromArticle(article);
+  const result = withGeminiDraft(editor, {
+    title: "Fresh headline", title_uk: "Новий заголовок", excerpt: "Deck", excerpt_uk: "Опис",
+    body: "The spacecraft confirmed the signal. [IMG:0]",
+    body_uk: "Український вступ.",
+  });
+  expect(writeBlocks(result.en)).toBe(
+    "The spacecraft confirmed the signal.\n\n[IMG:0]",
+  );
+});
+
 test("uploads and previews a cover before the article exists", async () => {
   const cover = "/news-cover-img/editorial/cover.webp";
   uploadNewsMedia.mockResolvedValue({ src: cover });

@@ -111,20 +111,22 @@ def _media_text(value, limit, allowed, seen):
     """Accept only standalone, known media markers in generated section text."""
     if not isinstance(value, str):
         raise ValueError("expected text")
-    lines = [line.strip() for line in value.splitlines()]
-    if not lines or len(value) > limit:
+    if not value.strip() or len(value) > limit:
         raise ValueError("invalid text")
     output = []
-    for line in lines:
-        if _MEDIA.fullmatch(line):
-            token = line.upper()
+    for part in re.split(r"(\[(?:IMG|VIDEO):\d+\])", value, flags=re.IGNORECASE):
+        part = part.strip()
+        if not part:
+            continue
+        if _MEDIA.fullmatch(part):
+            token = part.upper()
             if token not in allowed or token in seen:
                 raise ValueError("invalid media")
             seen.add(token)
             output.append(token)
         else:
-            output.append(_text(line, limit))
-    return "\n".join(output)
+            output.append(_text(part, limit))
+    return "\n\n".join(output)
 
 
 def _items(value, limit):

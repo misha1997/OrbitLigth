@@ -89,6 +89,22 @@ class NewsEditorialTests(unittest.TestCase):
         with self.assertRaisesRegex(EditorialError, 'invalid_gemini_draft'):
             make_news_draft(ARTICLE)
 
+    def test_inline_media_markers_are_split_into_standalone_blocks(self):
+        draft = {
+            'title': 'Lunar test', 'title_uk': 'Місячне випробування',
+            'en': dict(EN, sections=[{
+                'heading': 'The test',
+                'paragraphs': ['The spacecraft confirmed the signal. [IMG:1]'],
+            }]),
+            'uk': UK,
+        }
+        self.set_output(draft)
+        fields = generate_news_draft(
+            'Lunar test', STORY + '\n\n[IMG:1]',
+            rewrite_title=True, media=[{'kind': 'img', 'position': 1}],
+        )
+        self.assertIn('The spacecraft confirmed the signal.\n\n[IMG:1]', fields['body'])
+
     def test_missing_key_and_timeout_are_safe_to_report(self):
         with patch('services.news_editorial.GEMINI_API_KEY', ''), self.assertRaisesRegex(EditorialError, 'gemini_not_configured'):
             make_news_draft(ARTICLE)
