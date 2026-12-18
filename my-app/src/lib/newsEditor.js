@@ -38,12 +38,20 @@ export function writeBlocks(blocks) {
       const caption = (block.caption || "").replace(/\s+/g, " ").trim();
       return caption ? `${token}\n${caption}` : token;
     }
+
     if (block.type === "heading") {
       const heading = block.text.replace(/\s+/g, " ").trim();
       return heading ? `## ${heading}` : "";
     }
     return block.text.trim();
   }).filter(Boolean).join("\n\n");
+}
+
+export function geminiSource(editor, lang) {
+  const other = lang === "en" ? "uk" : "en";
+  const candidates = [editor[lang], editor[other]].filter((blocks) =>
+    blocks.some((block) => !isMediaBlock(block) && block.text?.trim()));
+  return candidates.map(writeBlocks).sort((a, b) => b.length - a.length)[0] || "";
 }
 
 export function editorFromArticle(article = {}) {

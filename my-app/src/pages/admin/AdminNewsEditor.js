@@ -6,7 +6,7 @@ import {
 } from "../../lib/adminApi";
 import {
   addMedia, blockMedia, editorFromArticle, editorPayload, isMediaBlock,
-  newsBlock, withGeminiDraft, withSourceDraft, writeBlocks,
+  geminiSource, newsBlock, withGeminiDraft, withSourceDraft, writeBlocks,
 } from "../../lib/newsEditor";
 import { pathFor } from "../../lib/seo";
 import {
@@ -327,9 +327,7 @@ export default function AdminNewsEditor() {
     setFeedback({ text: "Текст EN і медіа імпортовано в чернетку. Перевірте також версію UA." });
   });
 
-  const sourceBlocks = blocks.some((block) => !isMediaBlock(block) && block.text.trim())
-    ? blocks : editor[lang === "en" ? "uk" : "en"];
-  const prose = writeBlocks(sourceBlocks);
+  const prose = geminiSource(editor, lang);
 
   const geminiDraft = () => run("Gemini готує версії EN і UA…", async () => {
     const { draft } = await draftNewsArticle(

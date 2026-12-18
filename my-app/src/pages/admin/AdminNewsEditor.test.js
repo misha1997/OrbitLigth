@@ -5,7 +5,7 @@ import {
   createNewsArticle, draftNewsArticle, getNewsArticle, readNewsSource,
   updateNewsArticle, uploadNewsMedia, validateNewsMediaLink,
 } from "../../lib/adminApi";
-import { editorFromArticle, withGeminiDraft, writeBlocks } from "../../lib/newsEditor";
+import { editorFromArticle, geminiSource, withGeminiDraft, writeBlocks } from "../../lib/newsEditor";
 
 jest.mock("../../lib/adminApi", () => ({
   createNewsArticle: jest.fn(), draftNewsArticle: jest.fn(), getNewsArticle: jest.fn(), readNewsSource: jest.fn(),
@@ -111,9 +111,19 @@ test("Gemini inline media markers become standalone media blocks", () => {
     body: "The spacecraft confirmed the signal. [IMG:0]",
     body_uk: "Український вступ.",
   });
+
   expect(writeBlocks(result.en)).toBe(
     "The spacecraft confirmed the signal.\n\n[IMG:0]",
   );
+});
+
+test("Gemini uses the longest available language version", () => {
+  const editor = editorFromArticle({
+    ...article,
+    body: "Short source.",
+    body_uk: "A much longer Ukrainian source with additional reporting details.",
+  });
+  expect(geminiSource(editor, "en")).toBe(editor.uk.map((block) => block.text).join("\n\n"));
 });
 
 test("uploads and previews a cover before the article exists", async () => {
