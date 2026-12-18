@@ -100,10 +100,19 @@ export function withSourceDraft(editor, draft) {
 
 export function withGeminiDraft(editor, draft) {
   const { title, title_uk, excerpt, excerpt_uk } = draft;
+  const existing = (lang) => new Map(editor[lang].filter(isMediaBlock).map((block) =>
+    [block.type + ":" + block.position, block]));
+  const rewrite = (body, lang) => readBlocks(body).flatMap((block) => {
+    if (!isMediaBlock(block)) return [block];
+    const item = editor[block.type].find((asset) => String(asset.position) === block.position);
+    if (!item) return [];
+    const prior = existing(lang).get(block.type + ":" + block.position);
+    return [{ ...block, caption: prior?.caption || "" }];
+  });
   return {
     ...editor,
     form: { ...editor.form, title: title || editor.form.title, title_uk, excerpt, excerpt_uk },
-    en: [...readBlocks(draft.body), ...editor.en.filter(isMediaBlock)],
-    uk: [...readBlocks(draft.body_uk), ...editor.uk.filter(isMediaBlock)],
+    en: rewrite(draft.body, "en"),
+    uk: rewrite(draft.body_uk, "uk"),
   };
 }

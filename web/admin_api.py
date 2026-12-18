@@ -171,6 +171,8 @@ class EditorSourcePayload(BaseModel):
 class EditorGeminiPayload(BaseModel):
     title: str = Field(max_length=500)
     body: str = Field(max_length=160_000)
+    images: list[MediaItem] = Field(default_factory=list)
+    videos: list[MediaItem] = Field(default_factory=list)
 
 
 class EditorMediaLink(BaseModel):
@@ -222,7 +224,12 @@ async def admin_news_editor_gemini(payload: EditorGeminiPayload, request: Reques
     if not _require_admin(request):
         return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
     try:
-        draft = await asyncio.to_thread(generate_news_draft, payload.title, payload.body, rewrite_title=True)
+        media = ([{"kind": "img", "position": item.position} for item in payload.images] +
+                 [{"kind": "video", "position": item.position} for item in payload.videos])
+        draft = await asyncio.to_thread(
+            generate_news_draft, payload.title, payload.body,
+            rewrite_title=True, media=media,
+        )
     except EditorialError as exc:
         error = str(exc)
         status = 503 if error in {"gemini_not_configured", "gemini_unavailable"} else 422

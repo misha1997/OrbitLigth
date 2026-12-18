@@ -5,6 +5,7 @@ import {
   createNewsArticle, draftNewsArticle, getNewsArticle, readNewsSource,
   updateNewsArticle, uploadNewsMedia, validateNewsMediaLink,
 } from "../../lib/adminApi";
+import { editorFromArticle, withGeminiDraft, writeBlocks } from "../../lib/newsEditor";
 
 jest.mock("../../lib/adminApi", () => ({
   createNewsArticle: jest.fn(), draftNewsArticle: jest.fn(), getNewsArticle: jest.fn(), readNewsSource: jest.fn(),
@@ -68,7 +69,8 @@ test("previews a publisher refresh and a bilingual Gemini draft without publishi
   } });
   draftNewsArticle.mockResolvedValue({ draft: {
     title: "Fresh English headline", title_uk: "Новий заголовок", excerpt: "Deck", excerpt_uk: "Опис",
-    body: "English lead.\n\n## Next steps\n\nNew details.", body_uk: "Український вступ.\n\n## Далі\n\nНові деталі.",
+    body: "English lead.\n\n[IMG:0]\n\n## Next steps\n\nNew details.",
+    body_uk: "Український вступ.\n\n## Далі\n\nНові деталі.",
   } });
   openEditor();
   await screen.findByLabelText("Заголовок EN");
@@ -77,12 +79,29 @@ test("previews a publisher refresh and a bilingual Gemini draft without publishi
   expect(screen.getByLabelText("URL обкладинки")).toHaveValue(article.image);
   fireEvent.click(screen.getByRole("button", { name: "Чернетка з Gemini" }));
   expect(await screen.findByRole("heading", { name: "Fresh English headline" })).toBeInTheDocument();
-  expect(draftNewsArticle).toHaveBeenCalledWith(article.title, sourceBody);
+  expect(draftNewsArticle).toHaveBeenCalledWith(
+    article.title, sourceBody + "\n\n[IMG:1]",
+    [...article.body_images, { position: 1, src: "https://www.nasa.gov/new.jpg" }],
+    [],
+  );
+  expect(document.querySelector(".news-editor-preview .article-inline-img"))
+    .toHaveAttribute("src", "/news-img/lunar-test/0-full.jpg");
   fireEvent.click(screen.getByRole("button", { name: "UA", exact: true }));
   expect(screen.getByRole("heading", { name: "Далі" })).toBeInTheDocument();
+  expect(document.querySelector(".news-editor-preview .article-inline-img")).not.toBeInTheDocument();
   expect(updateNewsArticle).not.toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Повернути попередню чернетку" }));
   expect(screen.getByLabelText("Заголовок UA")).toHaveValue(article.title_uk);
+});
+
+test("Gemini removes unused media blocks but keeps the media library", () => {
+  const editor = editorFromArticle(article);
+  const result = withGeminiDraft(editor, {
+    title: "Fresh headline", title_uk: "Новий заголовок", excerpt: "Deck", excerpt_uk: "Опис",
+    body: "English lead.", body_uk: "Український вступ.",
+  });
+  expect(writeBlocks(result.en)).toBe("English lead.");
+  expect(result.img).toEqual(editor.img);
 });
 
 test("uploads and previews a cover before the article exists", async () => {

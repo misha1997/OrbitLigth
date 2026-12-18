@@ -41,8 +41,11 @@ export const deleteNewsArticle = (id) =>
 export const readNewsSource = (url) =>
   adminFetch("/news/editor/source", { method: "POST", body: JSON.stringify({ url }) });
 
-export const draftNewsArticle = (title, body) =>
-  adminFetch("/news/editor/gemini", { method: "POST", body: JSON.stringify({ title, body }) });
+export const draftNewsArticle = (title, body, images = [], videos = []) =>
+  adminFetch("/news/editor/gemini", {
+    method: "POST",
+    body: JSON.stringify({ title, body, images, videos }),
+  });
 
 export const validateNewsMediaLink = (kind, url) =>
   adminFetch("/news/editor/media-link", { method: "POST", body: JSON.stringify({ kind, url }) });

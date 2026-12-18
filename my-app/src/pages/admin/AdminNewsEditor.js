@@ -29,6 +29,7 @@ const ERRORS = {
   gemini_not_configured: "На сервері не налаштовано ключ Gemini.",
   gemini_unavailable: "Gemini зараз недоступний. Спробуйте пізніше.",
   invalid_gemini_draft: "Gemini повернув неповну чернетку. Спробуйте ще раз.",
+  invalid_media: "Gemini повернув медіа, якого немає в медіатеці.",
   file_too_large: "Файл завеликий. Максимум 8 МБ для фото і 24 МБ для відео.",
   invalid_image: "Файл не вдалося прочитати як зображення.",
   image_dimensions: "Зображення завелике за роздільною здатністю.",
@@ -326,16 +327,19 @@ export default function AdminNewsEditor() {
     setFeedback({ text: "Текст EN і медіа імпортовано в чернетку. Перевірте також версію UA." });
   });
 
-  const prose = writeBlocks((blocks.some((block) => !isMediaBlock(block) && block.text.trim()) ? blocks : editor[lang === "en" ? "uk" : "en"])
-    .filter((block) => !isMediaBlock(block)));
+  const sourceBlocks = blocks.some((block) => !isMediaBlock(block) && block.text.trim())
+    ? blocks : editor[lang === "en" ? "uk" : "en"];
+  const prose = writeBlocks(sourceBlocks);
 
   const geminiDraft = () => run("Gemini готує версії EN і UA…", async () => {
-    const { draft } = await draftNewsArticle(form.title || form.title_uk, prose);
+    const { draft } = await draftNewsArticle(
+      form.title || form.title_uk, prose, editor.img, editor.video,
+    );
     setUndo(editor);
     setEditor((current) => withGeminiDraft(current, draft));
     setSelected(null);
     setPreview(true);
-    setFeedback({ text: "Обидві мовні версії готові. Розміщені медіа перенесено в кінець відповідної версії." });
+    setFeedback({ text: "Обидві мовні версії готові. Gemini розмістив релевантні медіа та прибрав зайві з тексту." });
   });
 
   const handleMedia = (type, files, url, replacement = null, cover = false) => run("Додаю медіа…", async () => {
