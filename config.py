@@ -14,6 +14,8 @@ MARS_VISTA_API_KEY = os.getenv('MARS_VISTA_API_KEY', '')
 BOT_TOKEN = os.getenv('BOT_TOKEN')
 GEOAPIFY_KEY = os.getenv('GEOAPIFY_KEY', '')
 DEEPL_API_KEY = os.getenv('DEEPL_API_KEY')
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', '').strip()
+GEMINI_NEWS_MODEL = os.getenv('GEMINI_NEWS_MODEL', '').strip() or 'gemini-3.5-flash-lite'
 
 _chat_id_val = os.getenv('FEEDBACK_CHAT_ID', '')
 FEEDBACK_CHAT_ID = int(_chat_id_val) if (_chat_id_val.isdigit() or (_chat_id_val.startswith('-') and _chat_id_val[1:].isdigit())) else None

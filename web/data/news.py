@@ -6,6 +6,7 @@ import re
 from typing import Any
 
 from parsers import NewsParser
+from parsers.news_html import body_media_positions
 from utils.i18n import DEFAULT_LANG
 from utils.translator import Translator
 from web.cache import get_or_fetch
@@ -218,15 +219,16 @@ def _news_article_raw(slug: str, lang: str, *, enrich: bool = True) -> dict[str,
                 # leave body_uk blank so it's retried on a later view instead
                 # of permanently storing English text as the UK translation.
                 body_uk = translated if translated != body else ""
-            if body:
-                set_news_article_body(article_id, body, body_uk, image)
+            if body and set_news_article_body(article_id, body, body_uk, image, expected_body=""):
                 it["body"] = body
                 it["body_uk"] = body_uk
                 it["image"] = image
-            if content.get("body_images"):
-                set_news_article_images(article_id, it.get("slug") or slug, content["body_images"])
-            if content.get("body_videos"):
-                set_news_article_videos(article_id, content["body_videos"])
+                if content.get("body_images"):
+                    set_news_article_images(article_id, it.get("slug") or slug, content["body_images"])
+                if content.get("body_videos"):
+                    set_news_article_videos(article_id, content["body_videos"])
+            elif body:
+                it = get_news_article_by_slug(slug, strict=True) or it
         except Exception as e:
             logger.error("news article body fetch: %s", e)
     # Lazy UK translation of the stored EN body — persisted so it's only done
@@ -236,8 +238,10 @@ def _news_article_raw(slug: str, lang: str, *, enrich: bool = True) -> dict[str,
         try:
             body_uk = Translator.translate_body(it["body"])
             if body_uk and body_uk != it["body"]:
-                set_news_article_body(article_id, it["body"], body_uk, it.get("image"))
-                it["body_uk"] = body_uk
+                if set_news_article_body(article_id, it["body"], body_uk, None, expected_body=it["body"]):
+                    it["body_uk"] = body_uk
+                else:
+                    it = get_news_article_by_slug(slug, strict=True) or it
         except Exception as e:
             logger.error("news article body translate: %s", e)
     body = (it.get("body_uk") if lang == "uk" and it.get("body_uk") else it.get("body")) or (it.get("excerpt_uk") if lang == "uk" else "") or it.get("excerpt") or ""
@@ -246,17 +250,27 @@ def _news_article_raw(slug: str, lang: str, *, enrich: bool = True) -> dict[str,
         get_related_news_articles(it.get("category") or "missions", slug, 3), lang
     )
     body_images = []
-    if "[IMG:" in body:
+    image_positions = body_media_positions(body, 'IMG')
+    if image_positions:
+        cover = unescape(it.get("image") or "")
+        seen_images = {cover}
         for row in get_news_article_images(article_id):
+            source_url = unescape(row.get("source_url") or "")
             full_rel = row.get("full_path")
             thumb_rel = row.get("thumb_path")
-            src = f"/news-img/{full_rel}" if full_rel else unescape(row.get("source_url") or "")
+            src = f"/news-img/{full_rel}" if full_rel else source_url
+            image_key = source_url or src
+            if image_key in seen_images or src == cover or row.get("position") not in image_positions:
+                continue
+            seen_images.add(image_key)
             thumb = f"/news-img/{thumb_rel}" if thumb_rel else src
             body_images.append({"position": row.get("position"), "src": src, "thumb": thumb})
     body_videos = []
-    if "[VIDEO:" in body:
+    video_positions = body_media_positions(body, 'VIDEO')
+    if video_positions:
         for row in get_news_article_videos(article_id):
-            body_videos.append({"position": row.get("position"), "src": unescape(row.get("video_url") or "")})
+            if row.get("position") in video_positions:
+                body_videos.append({"position": row.get("position"), "src": unescape(row.get("video_url") or "")})
     return {
         "available": True,
         "needs_enrichment": not bool(it.get("body")) or (lang == "uk" and not bool(it.get("body_uk"))),

@@ -4,6 +4,15 @@ from html.parser import HTMLParser
 import re
 from urllib.parse import urljoin, urlsplit
 
+BODY_MEDIA_BLOCK = re.compile(r'\[(IMG|VIDEO):(\d+)\](?:\n([^\n]+))?')
+
+
+def body_media_positions(body: str, kind: str) -> set[int]:
+    return {
+        int(match[2]) for block in body.replace('\r\n', '\n').split('\n\n')
+        if (match := BODY_MEDIA_BLOCK.fullmatch(block.strip())) and match[1] == kind
+    }
+
 
 def media_url(src: str, base_url: str = '') -> str:
     """Decode HTML attributes, resolve relative URLs, reject non-web media."""
@@ -84,15 +93,8 @@ def prepare_news_html(source: str) -> str:
     return ''.join(parser.parts)
 
 
-def limit_body_media(body: str, images: list, videos: list, limit: int = 6000) -> tuple:
-    """Do not leave partial placeholders or media rows beyond a truncated body."""
-    if len(body) > limit:
-        cut = limit
-        for match in re.finditer(r'\[(?:IMG|VIDEO):\d+\]', body):
-            if match.start() < cut < match.end():
-                cut = match.start()
-                break
-        body = body[:cut].rstrip() + '...'
+def trim_body_media(body: str, images: list, videos: list) -> tuple:
+    """Drop media collected after the extracted prose ends."""
     kept_images = [int(pos) for pos in re.findall(r'\[IMG:(\d+)\]', body)]
     kept_videos = [int(pos) for pos in re.findall(r'\[VIDEO:(\d+)\]', body)]
     return (body, images[:max(kept_images) + 1] if kept_images else [],

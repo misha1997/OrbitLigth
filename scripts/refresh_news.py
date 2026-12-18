@@ -95,6 +95,8 @@ def invalid_cached_image(relative, media_root):
 def candidate_reasons(snapshot, *, media_root=None):
     article = snapshot['article']
     body = article.get('body') or ''
+    if any(block.startswith('## ') for block in body.split('\n\n')):
+        return []  # An edited article can intentionally omit the scraped media.
     reasons = []
     if not body.strip() or body == article.get('excerpt'):
         reasons.append('missing_full_body')
@@ -188,7 +190,8 @@ def apply_refresh(snapshot, content, image_rows, backup_path, *, connect=connect
         if current != snapshot:
             raise ValueError('concurrent_edit: original article kept; rerun selection')
         write_backup(backup_path, current)  # Any backup failure aborts before SQL writes.
-        cursor.execute('UPDATE news_articles SET body = %s, body_uk = %s, image = %s WHERE id = %s', (body, body_uk, image, article_id))
+        cursor.execute('''UPDATE news_articles SET body = %s, body_uk = %s, image = %s,
+            editorial_pending = FALSE, editor_revision = editor_revision + 1 WHERE id = %s''', (body, body_uk, image, article_id))
         cursor.execute('DELETE FROM news_article_images WHERE article_id = %s', (article_id,))
         cursor.execute('DELETE FROM news_article_videos WHERE article_id = %s', (article_id,))
         for row in image_rows:

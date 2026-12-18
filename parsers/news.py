@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import List, Dict, Optional
 from urllib.parse import urlparse
-from .news_html import media_url, prepare_news_html, limit_body_media
+from .news_html import media_url, prepare_news_html, trim_body_media
 
 logger = logging.getLogger(__name__)
 
@@ -242,6 +242,10 @@ class NewsParser:
                         encoded = find_text(item, 'encoded') or find_text(item, 'content')
                         if encoded:
                             body, body_images, body_videos = NewsParser._clean_body_html(encoded, link)
+                            prose = re.sub(r'\[(?:IMG|VIDEO):\d+\]', '', body)
+                            summary = NewsParser._clean_html_entities(re.sub(r'<[^>]+>', ' ', desc))
+                            if summary.strip() and prose.split() == summary.split():
+                                body, body_images, body_videos = '', [], []
                         else:
                             body, body_images, body_videos = '', [], []
 
@@ -444,7 +448,7 @@ class NewsParser:
                 # featured-image <figure> inside <article> (not wrapped in a
                 # <p>) otherwise get it twice — once as the hero, once again
                 # as the first inline photo.
-                if not candidate or candidate == img or _is_junk_image(candidate, m.group(0)) or len(body_images) >= _MAX_BODY_IMAGES:
+                if not candidate or candidate == img or candidate in body_images or _is_junk_image(candidate, m.group(0)) or len(body_images) >= _MAX_BODY_IMAGES:
                     return ''
                 body_images.append(candidate)
                 return f'</p><p>[IMG:{len(body_images) - 1}]</p><p>'
@@ -467,13 +471,14 @@ class NewsParser:
             # [VIDEO:n] placeholders land at their real position in the body.
             paragraphs = []
             if content_html:
-                for m in re.finditer(r'<p[^>]*>(.*?)</p>', content_html, re.DOTALL | re.IGNORECASE):
-                    p_text = re.sub(r'<[^>]+>', '', m.group(1))  # Strip nested tags
-                    p_text = NewsParser._clean_html_entities(p_text.strip())
+                for m in re.finditer(r'<(p|h[2-6]|figcaption)\b[^>]*>(.*?)</\1>', content_html, re.DOTALL | re.IGNORECASE):
+                    p_text = re.sub(r'<br\s*/?>', ' ', m.group(2), flags=re.IGNORECASE)
+                    p_text = re.sub(r'<[^>]+>', '', p_text)
+                    p_text = ' '.join(NewsParser._clean_html_entities(p_text).split())
                     if _ESA_LATEST_WIDGET_RE.search(p_text):
                         break  # rest of the page is the "Latest" carousel, not prose
                     if _IMG_PLACEHOLDER_RE.match(p_text) or _VIDEO_PLACEHOLDER_RE.match(p_text) or (
-                        len(p_text) > 30 and not any(
+                        p_text and not any(
                             k in p_text.lower() for k in
                             ("follow us on", "read more:", "copyright ©", "you have already liked this page")
                         )
@@ -481,7 +486,7 @@ class NewsParser:
                         paragraphs.append(p_text)
 
             body_text = "\n\n".join(paragraphs)
-            body_text, body_images, body_videos = limit_body_media(body_text, body_images, body_videos)
+            body_text, body_images, body_videos = trim_body_media(body_text, body_images, body_videos)
 
             return {"body": body_text, "image": img, "body_images": body_images, "body_videos": body_videos}
         except Exception as e:
@@ -579,8 +584,8 @@ class NewsParser:
         """Strip tag list, footer, convert blocks to breaks, extract inline
         ``<img>`` tags as ``[IMG:n]`` placeholders and embedded YouTube/Vimeo
         ``<iframe>`` players as ``[VIDEO:n]`` placeholders, both kept at
-        their original position in the text, strip remaining tags, cap at
-        6000 chars. Returns ``(body_text, image_urls, video_urls)`` where
+        their original position in the text, then strip remaining tags.
+        Returns ``(body_text, image_urls, video_urls)`` where
         ``image_urls[n]``/``video_urls[n]`` are the URLs behind placeholders
         ``[IMG:n]``/``[VIDEO:n]`` (images mirrored to local disk + inserted
         into ``news_article_images`` by ``database.ingest_news_articles``;
@@ -596,6 +601,7 @@ class NewsParser:
         html = re.sub(r'<div[^>]*class="[^"]*\bentry-tags\b[^"]*"[^>]*>.*?</div>', '', html, flags=re.DOTALL | re.IGNORECASE)
         html = re.sub(r'<footer[^>]*class="[^"]*\bentry-(?:meta|footer)\b[^"]*"[^>]*>.*?</footer>', '', html, flags=re.DOTALL | re.IGNORECASE)
         html = NewsParser._strip_nasa_promo_blocks(html)
+        html = re.sub(r'[\r\n]+', ' ', html)
 
         # Pull out <img> tags before the generic tag-strip below, replacing
         # each with a positional placeholder so the frontend can splice a
@@ -604,7 +610,7 @@ class NewsParser:
 
         def _capture_img(m):
             candidate = media_url(m.group(1), base_url)
-            if not candidate or _is_junk_image(candidate, m.group(0)) or len(image_urls) >= _MAX_BODY_IMAGES:
+            if not candidate or candidate in image_urls or _is_junk_image(candidate, m.group(0)) or len(image_urls) >= _MAX_BODY_IMAGES:
                 return ''
             image_urls.append(candidate)
             return f'\n[IMG:{len(image_urls) - 1}]\n'
@@ -625,21 +631,16 @@ class NewsParser:
         html = _VIDEO_TAG_RE.sub(_capture_video, html)
 
         # Convert tags to paragraph breaks
-        body = re.sub(r'<(p|br|/p|/div|/h[1-6])[^>]*>', '\n', html, flags=re.IGNORECASE)
+        body = re.sub(r'</?(?:p|br|div|h[1-6]|li|figcaption)\b[^>]*>', '\n', html, flags=re.IGNORECASE)
         body = re.sub(r'<[^>]+>', '', body)
 
         # Clean entities
         body = NewsParser._clean_html_entities(body)
 
-        # Normalize whitespace and limit length (always keep [IMG:n]/
-        # [VIDEO:n] lines, regardless of the >30-char prose filter).
-        paragraphs = [
-            p.strip() for p in body.split('\n')
-            if len(p.strip()) > 30 or _IMG_PLACEHOLDER_RE.match(p.strip()) or _VIDEO_PLACEHOLDER_RE.match(p.strip())
-        ]
+        paragraphs = [' '.join(p.split()) for p in body.splitlines() if p.strip()]
         body = "\n\n".join(paragraphs)
 
-        return limit_body_media(body, image_urls, video_urls)
+        return trim_body_media(body, image_urls, video_urls)
 
     @staticmethod
     def _clean_html_entities(text: str) -> str:

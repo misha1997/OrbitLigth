@@ -44,7 +44,7 @@ def get_or_fetch(
 
 def clear(prefix: str = "") -> int:
     """Drop entries whose key starts with ``prefix``. Returns count removed."""
-    keys = [k for k in _CACHE if k.startswith(prefix)]
+    keys = [k for k in list(_CACHE) if k.startswith(prefix)]
     for k in keys:
         _CACHE.pop(k, None)
     return len(keys)

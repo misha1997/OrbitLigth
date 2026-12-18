@@ -20,7 +20,7 @@ test("article embeds identify the site to YouTube while native clips still use a
     slug,
     title: "JWST Reveals a Lopsided Alien World with Blistering Evening Winds",
     category: "discoveries",
-    body: "Before the videos.\n\n[VIDEO:0]\n\n[VIDEO:1]\n\n[VIDEO:2]\n\n[VIDEO:3]\n\nAfter the videos.",
+    body: "Before the videos.\n\n## Observations\n\n[VIDEO:0]\nNASA video credit\n\n[VIDEO:1]\n\n[VIDEO:2]\n\n[VIDEO:3]\n\nAfter the videos.",
     body_videos: [
       ...sources.map((src, position) => ({ src, position })),
       { position: 3, src: "https://www.nasa.gov/clip.mp4" },
@@ -35,6 +35,8 @@ test("article embeds identify the site to YouTube while native clips still use a
 
   await screen.findByRole("heading", { name: /JWST Reveals/ });
   expect(screen.getByText("Before the videos.")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: "Observations" })).toBeInTheDocument();
+  expect(screen.getByText("NASA video credit").tagName).toBe("FIGCAPTION");
   expect(screen.getByText("After the videos.")).toBeInTheDocument();
   const players = screen.getAllByTitle("video");
   expect(players).toHaveLength(sources.length);

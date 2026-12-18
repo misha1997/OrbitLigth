@@ -152,6 +152,31 @@ class Translator:
         original position."""
         if not body:
             return body
+        from parsers.news_html import BODY_MEDIA_BLOCK
+
+        # Captions are part of a media block. Give each caption and prose
+        # paragraph its own translation input so line breaks stay structural.
+        blocks = re.split(r'(\r?\n\r?\n)', body)
+        media = {i: BODY_MEDIA_BLOCK.fullmatch(block.replace('\r\n', '\n'))
+                 for i, block in enumerate(blocks) if i % 2 == 0}
+        if any(match and match[3] for match in media.values()):
+            fields = []
+            for i, match in media.items():
+                block = blocks[i]
+                if match:
+                    if match[3]:
+                        token, newline, caption = block.partition('\n')
+                        fields.append((i, token + newline, caption))
+                elif block.startswith('## '):
+                    fields.append((i, '## ', block[3:]))
+                else:
+                    fields.append((i, '', block))
+            for start in range(0, len(fields), 50):
+                batch = fields[start:start + 50]
+                translated = _translate([text for _, _, text in batch], 'EN', 'UK')
+                for (i, prefix, _), text in zip(batch, translated):
+                    blocks[i] = prefix + text
+            return ''.join(blocks)
         parts = _IMG_PLACEHOLDER_RE.split(body)
         if len(parts) == 1:
             return Translator.translate(body, "en", "uk")

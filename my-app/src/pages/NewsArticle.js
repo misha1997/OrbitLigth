@@ -11,7 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useLang } from "../context/LanguageContext";
 import { useApi } from "../hooks/useApi";
 import { getNewsArticle } from "../lib/api";
-import { parseArticleBody, isVideoFile } from "../lib/articleBody";
+import { parseArticleBody } from "../lib/articleBody";
 import { SITE_URL, pathFor } from "../lib/seo";
 import LocalizedLink from "../components/primitives/LocalizedLink";
 import { TelegramShareIcon, LinkIcon, CheckIcon, XShareIcon } from "../lib/icons";
@@ -19,6 +19,7 @@ import "../styles/news.css";
 import { getNewsBootstrap } from "../lib/news";
 import NewsSkeleton from "../components/NewsSkeleton";
 import NewsImage from "../components/NewsImage";
+import ArticleMedia from "../components/ArticleMedia";
 import { useSeo } from "../hooks/useSeo";
 
 const STOP = new Set([
@@ -171,9 +172,7 @@ export default function NewsArticle({ slug }) {
                 />
                 <div className="article-hero-credit">{article.source}</div>
               </>
-            ) : (
-              <div className="article-hero article-hero-ph" />
-            )}
+            ) : null}
           </>
         )}
       </section>
@@ -183,49 +182,12 @@ export default function NewsArticle({ slug }) {
           <div className="article-main">
             <div className="article-body">
               {parseArticleBody(article.body || article.excerpt || "").map((block, i) => {
-                  if (block.type === "img") {
-                    const img = (article.body_images || [])
-                      .find((im) => String(im.position) === block.position);
-                    if (!img) return null;
-                    return (
-                      <img
-                        key={i}
-                        className="article-inline-img"
-                        src={img.src}
-                        alt=""
-                        loading="lazy"
-                        referrerPolicy="no-referrer"
-                      />
-                    );
+                  if (block.type === "img" || block.type === "video") {
+                    const item = (block.type === "img" ? article.body_images : article.body_videos)
+                      ?.find((asset) => String(asset.position) === block.position);
+                    return item ? <ArticleMedia key={i} type={block.type} src={item.src} caption={block.caption} /> : null;
                   }
-                  if (block.type === "video") {
-                    const vid = (article.body_videos || [])
-                      .find((v) => String(v.position) === block.position);
-                    if (!vid) return null;
-                    const isFile = isVideoFile(vid.src);
-                    return (
-                      <div className="article-inline-video" key={i}>
-                        {isFile ? (
-                          <video
-                            src={vid.src}
-                            controls
-                            preload="metadata"
-                            referrerPolicy="no-referrer"
-                          />
-                        ) : (
-                          <iframe
-                            src={vid.src}
-                            title="video"
-                            loading="lazy"
-                            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            allowFullScreen
-                            // YouTube requires a Referer to identify the embedding site (error 153).
-                            referrerPolicy="strict-origin-when-cross-origin"
-                          />
-                        )}
-                      </div>
-                    );
-                  }
+                  if (block.type === "heading") return <h2 key={i}>{block.text}</h2>;
                   return <p key={i}>{block.text}</p>;
                 })}
               {!article.body && article.excerpt ? (
@@ -241,14 +203,14 @@ export default function NewsArticle({ slug }) {
               </div>
             ) : null}
 
-            <a
+            {/^https?:\/\//i.test(article.url || "") && <a
               className="article-source-link"
               href={article.url}
               target="_blank"
               rel="noopener noreferrer"
             >
               {t("news.article.readSource")}
-            </a>
+            </a>}
           </div>
 
           <aside className="article-aside">

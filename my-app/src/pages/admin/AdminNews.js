@@ -9,8 +9,7 @@
 // call is gated again server-side (web.auth.get_current_admin) — the client
 // check is only ergonomics, never treat it as the real gate.
 //
-// Edits write directly to news_articles, the same table the public site
-// reads from — there is no draft/preview step, a save is live immediately.
+// Saving from the editor publishes the article to the site.
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { listNews, deleteNewsArticle } from "../../lib/adminApi";

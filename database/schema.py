@@ -113,6 +113,8 @@ def init_db():
                 category_raw VARCHAR(120),
                 source VARCHAR(120) NOT NULL DEFAULT 'SpaceflightNow',
                 published_date VARCHAR(60),
+                editorial_pending BOOLEAN NOT NULL DEFAULT FALSE,
+                editor_revision INT NOT NULL DEFAULT 0,
                 fetched_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 UNIQUE KEY idx_news_url (url),
                 UNIQUE KEY idx_news_slug (slug),
@@ -661,6 +663,18 @@ def init_db():
                 logger.info("Added source column to news_articles table")
         except Error as e:
             logger.warning(f"news_articles source column migration: {e}")
+
+        for column, definition in (
+            ('editorial_pending', 'BOOLEAN NOT NULL DEFAULT FALSE'),
+            ('editor_revision', 'INT NOT NULL DEFAULT 0'),
+        ):
+            cursor.execute('''
+                SELECT 1 FROM information_schema.COLUMNS
+                WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'news_articles'
+                  AND COLUMN_NAME = %s
+            ''', (column,))
+            if not cursor.fetchone():
+                cursor.execute(f'ALTER TABLE news_articles ADD COLUMN {column} {definition}')
 
         # Galaxy photo nasa_id can be long (Hubble/ESA press-release ids run
         # 65+ chars). Widens VARCHAR(60) → VARCHAR(180) for installs seeded

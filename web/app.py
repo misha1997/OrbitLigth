@@ -140,9 +140,14 @@ async def lifespan(app: FastAPI):
     ptb = None
     webhook_mode = False
     apod_task = None
+    news_editorial_task = None
     if db_ok:
+        from config import GEMINI_API_KEY
         from services.apod_jobs import run_apod_archive_sync
         apod_task = asyncio.create_task(run_apod_archive_sync())
+        if GEMINI_API_KEY:
+            from services.news_editorial import run_news_editorial
+            news_editorial_task = asyncio.create_task(run_news_editorial())
     if db_ok:
         ptb = _build_bot_application()
         if ptb is not None:
@@ -205,12 +210,10 @@ async def lifespan(app: FastAPI):
     try:
         yield
     finally:
-        if apod_task is not None:
-            apod_task.cancel()
-            try:
-                await apod_task
-            except asyncio.CancelledError:
-                pass
+        archive_tasks = [task for task in (apod_task, news_editorial_task) if task is not None]
+        for task in archive_tasks:
+            task.cancel()
+        await asyncio.gather(*archive_tasks, return_exceptions=True)
         # Cancel the scheduler loop first — it's an infinite `while True`, so
         # leaving it running would make ptb.stop() hang awaiting it.
         sched_task = getattr(app.state, "scheduler_task", None)
@@ -356,6 +359,9 @@ app.mount("/avatar-img", StaticFiles(directory=_AVATAR_IMG_DIR), name="avatar-im
 _NEWS_COVER_DIR = Path(__file__).resolve().parent.parent / "data" / "news_covers"
 _NEWS_COVER_DIR.mkdir(parents=True, exist_ok=True)
 app.mount("/news-cover-img", StaticFiles(directory=_NEWS_COVER_DIR), name="news-cover-img")
+_NEWS_VIDEO_DIR = Path(__file__).resolve().parent.parent / "data" / "news_videos"
+_NEWS_VIDEO_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/news-video", StaticFiles(directory=_NEWS_VIDEO_DIR), name="news-video")
 
 # Admin-set Missions hub card photos (data/missions/<mission_key>.jpg),
 # written by web/admin_api.py's POST /api/admin/missions/{key} (URL mirror)

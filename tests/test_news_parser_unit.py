@@ -2,7 +2,7 @@
 import unittest
 
 from parsers.news import NewsParser
-from parsers.news_html import limit_body_media, media_url, prepare_news_html
+from parsers.news_html import media_url, prepare_news_html, trim_body_media
 
 BASE = 'https://publisher.example/articles/story'
 PROSE = 'Researchers have released a detailed new observation of an unusual planet.'
@@ -58,21 +58,28 @@ class NewsParserTests(unittest.TestCase):
         self.assertEqual(images, [])
         self.assertEqual(media_url('//images.example/a.jpg', BASE), 'https://images.example/a.jpg')
 
-    def test_limit_does_not_split_any_part_of_a_placeholder(self):
-        for token in ('[IMG:0]', '[VIDEO:0]'):
-            for offset in range(1, len(token)):
-                with self.subTest(token=token, offset=offset):
-                    body, images, videos = limit_body_media('a' * 20 + token + ' trailing', ['image'], ['video'], 20 + offset)
-                    self.assertEqual(body, 'a' * 20 + '...')
-                    self.assertEqual(images, [])
-                    self.assertEqual(videos, [])
+    def test_media_past_the_article_end_is_not_stored(self):
+        body = PROSE + '\n\n[IMG:0]'
+        self.assertEqual(trim_body_media(body, ['figure', 'widget'], ['video']), (body, ['figure'], []))
 
-    def test_rss_truncation_removes_media_beyond_the_body(self):
+    def test_rss_soft_line_breaks_do_not_split_paragraphs(self):
+        body, _, _ = NewsParser._clean_body_html('<p>One line\nwrapped in HTML.</p><p>New paragraph.</p>', BASE)
+        self.assertEqual(body, 'One line wrapped in HTML.\n\nNew paragraph.')
+
+    def test_rss_keeps_the_end_of_long_articles_and_deduplicates_media(self):
         body, images, videos = NewsParser._clean_body_html(
-            '<p>' + 'a' * 6100 + '</p><img src="/photo.jpg"><iframe src="https://www.youtube.com/embed/178AiyS7QXo"></iframe>', BASE)
-        self.assertTrue(body.endswith('...'))
-        self.assertEqual(images, [])
-        self.assertEqual(videos, [])
+            '<p>' + 'a' * 6100 + '</p><img src="/photo.jpg"><img src="/photo.jpg">'
+            '<iframe src="https://www.youtube.com/embed/178AiyS7QXo"></iframe><p>Next steps.</p>', BASE)
+        self.assertTrue(body.endswith('Next steps.'))
+        self.assertEqual(body.count('[IMG:0]'), 1)
+        self.assertEqual(images, ['https://publisher.example/photo.jpg'])
+        self.assertEqual(videos, ['https://www.youtube.com/embed/178AiyS7QXo'])
+
+    def test_live_page_preserves_short_paragraphs_and_the_end_of_long_articles(self):
+        data = NewsParser._parse_article_html(
+            f'<article><p>{PROSE * 100}</p><h2>Next steps</h2><p>Testing starts Monday.</p></article>', BASE)
+        self.assertIn(PROSE * 100, data['body'])
+        self.assertTrue(data['body'].endswith('Next steps\n\nTesting starts Monday.'))
 
     def test_preparation_keeps_prose_after_self_closing_widgets(self):
         result = prepare_news_html(f'<aside/><div class="entry-content"><p>{PROSE}</p></div>')

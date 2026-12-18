@@ -13,6 +13,7 @@ class StoredNewsDataTests(unittest.TestCase):
         for name in ('get_news_articles','count_news_articles','get_news_article_by_slug','get_related_news_articles','set_news_article_body','ingest_news_articles','get_news_article_images','set_news_article_images','get_news_article_videos','set_news_article_videos'):
             setattr(self.database,name,Mock())
         parsers = types.ModuleType('parsers'); parsers.NewsParser = Mock()
+        parsers.__path__ = [str(Path(__file__).parents[1] / 'parsers')]
         translator = types.ModuleType('utils.translator'); translator.Translator = Mock()
         i18n = types.ModuleType('utils.i18n'); i18n.DEFAULT_LANG = 'uk'
         self.parser, self.translator = parsers.NewsParser, translator.Translator
@@ -45,13 +46,16 @@ class StoredNewsDataTests(unittest.TestCase):
 
     def test_stored_media_urls_are_decoded_without_rewriting_the_database(self):
         image = 'https://images.example/a&#039;s-photo.jpg?w=800&#038;h=450'
-        self.database.get_news_article_by_slug.return_value = {'id': 1, 'slug': 'moon', 'title': 'Moon', 'body': '[IMG:0]\n\n[VIDEO:0]', 'image': image}
-        self.database.get_news_article_images.return_value = [{'position': 0, 'source_url': image}]
+        self.database.get_news_article_by_slug.return_value = {'id': 1, 'slug': 'moon', 'title': 'Moon', 'body': '[IMG:0]\n\n[IMG:1]\n\n[VIDEO:0]', 'image': image}
+        self.database.get_news_article_images.return_value = [
+            {'position': 0, 'source_url': image},
+            {'position': 1, 'source_url': image.replace('photo', 'inline')},
+        ]
         self.database.get_news_article_videos.return_value = [{'position': 0, 'video_url': 'https://www.youtube.com/embed/178AiyS7QXo?rel=0&amp;start=1'}]
         result = self.news._news_article_raw('moon', 'en', enrich=False)
         expected = "https://images.example/a's-photo.jpg?w=800&h=450"
         self.assertEqual(result['image'], expected)
-        self.assertEqual(result['body_images'][0]['src'], expected)
+        self.assertEqual([item['src'] for item in result['body_images']], [expected.replace('photo', 'inline')])
         self.assertEqual(result['body_videos'][0]['src'], 'https://www.youtube.com/embed/178AiyS7QXo?rel=0&start=1')
         self.assertEqual(self.news._news_localize([{'image': image}], 'en')[0]['image'], expected)
         self.database.set_news_article_body.assert_not_called()

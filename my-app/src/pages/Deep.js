@@ -1,9 +1,13 @@
-// Deep space page (deep.html): orbital debris stats + GRB alerts, plus a
-// Voyager teaser grid. Port of app.js loadDebris / loadGRB.
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import LocalizedLink from "../components/primitives/LocalizedLink";
 import Eyebrow from "../components/primitives/Eyebrow";
+
+const topics = [
+  { page: "satellites", labels: ["deep.s1.title", "deep.reentries.title"] },
+  { page: "events", labels: ["deep.s2.title", "deep.gw.title"] },
+  { page: "asteroids", labels: ["deep.sentry.title"] },
+];
 
 export default function Deep() {
   const { t } = useTranslation();
@@ -17,6 +21,16 @@ export default function Deep() {
             <div className="eyebrow">{t("deep.hero.eyebrow")}</div>
             <h1 className="hero-title" dangerouslySetInnerHTML={{ __html: t("deep.hero.title") }} />
             <p className="hero-sub">{t("deep.hero.sub")}</p>
+          </div>
+          <div className="grid cols-3" style={{ marginTop: 24 }}>
+            {topics.map(({ page, labels }) => (
+              <div className="card" key={page}>
+                <h2 className="k">{labels.map((label) => t(label)).join(" · ")}</h2>
+                <LocalizedLink to={page} className="btn ghost" style={{ marginTop: 14 }}>
+                  {t(`nav.${page}`)} →
+                </LocalizedLink>
+              </div>
+            ))}
           </div>
         </div>
       </section>

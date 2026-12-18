@@ -38,25 +38,20 @@ export const updateNewsArticle = (id, fields) =>
 export const deleteNewsArticle = (id) =>
   adminFetch(`/news/${id}`, { method: "DELETE" });
 
-export const refreshNewsArticle = (id) =>
-  adminFetch(`/news/${id}/refresh`, { method: "POST" });
+export const readNewsSource = (url) =>
+  adminFetch("/news/editor/source", { method: "POST", body: JSON.stringify({ url }) });
 
-// Bypasses adminFetch: a FormData body needs the browser to set its own
-// multipart Content-Type (with boundary), not adminFetch's fixed
-// application/json — same reason lib/authApi.js's uploadAvatar does its own
-// fetch instead of going through authFetch.
-export async function uploadNewsCover(id, file) {
+export const draftNewsArticle = (title, body) =>
+  adminFetch("/news/editor/gemini", { method: "POST", body: JSON.stringify({ title, body }) });
+
+export const validateNewsMediaLink = (kind, url) =>
+  adminFetch("/news/editor/media-link", { method: "POST", body: JSON.stringify({ kind, url }) });
+
+export function uploadNewsMedia(kind, file) {
   const form = new FormData();
+  form.append("kind", kind);
   form.append("file", file);
-  const r = await fetch(`${API}/news/${id}/cover`, { method: "POST", credentials: "include", body: form });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) {
-    const err = new Error(data.error || "request_failed");
-    err.code = data.error;
-    err.status = r.status;
-    throw err;
-  }
-  return data;
+  return adminFetch("/news/editor/media", { method: "POST", headers: {}, body: form });
 }
 
 export const getStats = () => adminFetch("/stats");

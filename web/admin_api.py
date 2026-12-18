@@ -8,8 +8,8 @@ string column with one recognized value is enough — new roles are just new
 values, not a schema change. See config.py's ADMIN_EMAILS comment for the
 one-time bootstrap that seeds the first admin(s).
 
-Sections: news (editing writes directly to news_articles, live on the site
-immediately, no draft/review step), stats (visit/content counters), users
+Sections: news (source and Gemini previews, media uploads, and publishing),
+stats (visit/content counters), users
 (web_users listing + role management), apod (photo-archive editing/deletion
 — safe against the daily mirror job, see database.update_apod_entry's
 docstring), galaxies (curated catalog fields are read-only — see
@@ -22,13 +22,15 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
+import re
 import time
 from pathlib import Path
 
-from fastapi import APIRouter, File, Request, UploadFile
+from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.responses import JSONResponse
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel, Field
+from html import unescape
 
 from database import (
     add_galaxy_photo,
@@ -63,6 +65,13 @@ from database import (
 from web import cache as web_cache
 from web.auth import get_current_admin
 from web.online import get_daily_visit_counts, get_online_count, get_visit_counts
+from database.news import NewsEditConflict
+from parsers.news_html import body_media_positions
+from services.news_editorial import EditorialError, generate_news_draft, make_news_draft
+from services.news_editor_media import (
+    IMAGE_LIMIT, VIDEO_LIMIT, NewsMediaError, photo_link, read_editor_source,
+    store_editor_asset, video_link, web_link,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -121,14 +130,20 @@ def _news_media(article_id: int) -> dict:
     for row in get_news_article_images(article_id):
         full_rel = row.get("full_path")
         thumb_rel = row.get("thumb_path")
-        src = f"/news-img/{full_rel}" if full_rel else row.get("source_url") or ""
+        source = unescape(row.get("source_url") or "")
+        src = f"/news-img/{full_rel}" if full_rel else source
         thumb = f"/news-img/{thumb_rel}" if thumb_rel else src
-        images.append({"position": row.get("position"), "src": src, "thumb": thumb})
+        images.append({"position": row.get("position"), "src": src, "thumb": thumb, "source_url": source})
     videos = [
-        {"position": row.get("position"), "src": row.get("video_url") or ""}
+        {"position": row.get("position"), "src": unescape(row.get("video_url") or "")}
         for row in get_news_article_videos(article_id)
     ]
     return {"body_images": images, "body_videos": videos}
+
+
+class MediaItem(BaseModel):
+    position: int = Field(ge=0, le=100_000)
+    src: str = Field(min_length=1, max_length=500)
 
 
 class ArticlePayload(BaseModel):
@@ -143,6 +158,106 @@ class ArticlePayload(BaseModel):
     source: str | None = Field(None, max_length=120)
     published_date: str | None = Field(None, max_length=60)
     slug: str | None = Field(None, max_length=200)
+    url: str | None = Field(None, max_length=500)
+    images: list[MediaItem] | None = Field(None, max_length=60)
+    videos: list[MediaItem] | None = Field(None, max_length=60)
+    revision: int | None = Field(None, ge=0)
+
+
+class EditorSourcePayload(BaseModel):
+    url: str = Field(min_length=1, max_length=500)
+
+
+class EditorGeminiPayload(BaseModel):
+    title: str = Field(max_length=500)
+    body: str = Field(max_length=160_000)
+
+
+class EditorMediaLink(BaseModel):
+    kind: str
+    url: str = Field(min_length=1, max_length=500)
+
+
+def _editor_fields(payload: ArticlePayload):
+    fields = payload.model_dump(exclude_none=True, exclude={"images", "videos", "revision"})
+    if "slug" in fields and not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", fields["slug"].strip()):
+        raise NewsMediaError("invalid_slug")
+    if "slug" in fields:
+        fields["slug"] = fields["slug"].strip()
+    if fields.get("image"):
+        fields["image"] = photo_link(fields["image"])
+    if fields.get("url"):
+        fields["url"] = web_link(fields["url"])
+    results = []
+    for rows, normalize, kind in ((payload.images, photo_link, 'IMG'), (payload.videos, video_link, 'VIDEO')):
+        if rows is None:
+            results.append(None)
+            continue
+        media = [{"position": item.position, "src": normalize(item.src)} for item in rows]
+        positions = {item['position'] for item in media}
+        if len(positions) != len(media):
+            raise NewsMediaError("duplicate_media_position")
+        if payload.body is None or payload.body_uk is None:
+            raise NewsMediaError("media_requires_both_bodies")
+        for body in (payload.body, payload.body_uk):
+            if not body_media_positions(body, kind) <= positions:
+                raise NewsMediaError("missing_media")
+        results.append(media)
+    return fields, *results
+
+
+@router.post("/news/editor/source")
+async def admin_news_editor_source(payload: EditorSourcePayload, request: Request):
+    if not _require_admin(request):
+        return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
+    try:
+        draft = await asyncio.to_thread(read_editor_source, payload.url)
+    except NewsMediaError as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=422)
+    return {"ok": True, "draft": draft}
+
+
+@router.post("/news/editor/gemini")
+async def admin_news_editor_gemini(payload: EditorGeminiPayload, request: Request):
+    if not _require_admin(request):
+        return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
+    try:
+        draft = await asyncio.to_thread(generate_news_draft, payload.title, payload.body, rewrite_title=True)
+    except EditorialError as exc:
+        error = str(exc)
+        status = 503 if error in {"gemini_not_configured", "gemini_unavailable"} else 422
+        return JSONResponse({"ok": False, "error": error}, status_code=status)
+    return {"ok": True, "draft": draft}
+
+
+@router.post("/news/editor/media")
+async def admin_news_editor_media(request: Request, kind: str = Form(...), file: UploadFile = File(...)):
+    if not _require_admin(request):
+        return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
+    if kind not in ('image', 'video'):
+        return JSONResponse({"ok": False, "error": "invalid_media_kind"}, status_code=422)
+    limit = IMAGE_LIMIT if kind == 'image' else VIDEO_LIMIT
+    raw = await file.read(limit + 1)
+    if len(raw) > limit:
+        return JSONResponse({"ok": False, "error": "file_too_large"}, status_code=413)
+    try:
+        src = await asyncio.to_thread(store_editor_asset, raw, kind)
+    except NewsMediaError as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=422)
+    return {"ok": True, "src": src}
+
+
+@router.post("/news/editor/media-link")
+async def admin_news_editor_media_link(payload: EditorMediaLink, request: Request):
+    if not _require_admin(request):
+        return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
+    if payload.kind not in ('image', 'video'):
+        return JSONResponse({"ok": False, "error": "invalid_media_kind"}, status_code=422)
+    try:
+        src = (photo_link if payload.kind == 'image' else video_link)(payload.url)
+    except NewsMediaError as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=422)
+    return {"ok": True, "src": src}
 
 
 @router.get("/news")
@@ -235,9 +350,27 @@ async def admin_refresh_news(article_id: int, request: Request):
         status = 404 if result.get("error") == "not_found" else 400
         return JSONResponse(result, status_code=status)
     article = await asyncio.to_thread(get_news_article, article_id)
+    web_cache.clear(f'news_art:{article["slug"]}:')
+    web_cache.clear("news:")
     article["fetched_at"] = str(article["fetched_at"]) if article.get("fetched_at") else None
     article.update(await asyncio.to_thread(_news_media, article_id))
     return {"article": article, **result}
+
+
+@router.post("/news/{article_id}/gemini-draft")
+async def admin_news_gemini_draft(article_id: int, request: Request):
+    if not _require_admin(request):
+        return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
+    article = await asyncio.to_thread(get_news_article, article_id)
+    if not article:
+        return JSONResponse({"ok": False, "error": "not_found"}, status_code=404)
+    try:
+        draft = await asyncio.to_thread(make_news_draft, article, allow_stored_body=False)
+    except EditorialError as exc:
+        error = str(exc)
+        status = 503 if error in {"gemini_not_configured", "gemini_unavailable"} else 422
+        return JSONResponse({"ok": False, "error": error}, status_code=status)
+    return {"ok": True, "draft": draft}
 
 
 @router.post("/news")
@@ -248,11 +381,17 @@ async def admin_create_news(payload: ArticlePayload, request: Request):
         return JSONResponse({"ok": False, "error": "title_required"}, status_code=400)
     if payload.category and payload.category not in _CATEGORIES:
         return JSONResponse({"ok": False, "error": "invalid_category"}, status_code=400)
-    fields = payload.model_dump(exclude_none=True, exclude={"slug"})
-    article = await asyncio.to_thread(create_news_article_manual, fields)
+    try:
+        fields, images, videos = _editor_fields(payload)
+    except NewsMediaError as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=422)
+    fields.pop("slug", None)
+    article = await asyncio.to_thread(create_news_article_manual, fields, images=images, videos=videos)
     if not article:
         return JSONResponse({"ok": False, "error": "create_failed"}, status_code=500)
     article["fetched_at"] = str(article["fetched_at"]) if article.get("fetched_at") else None
+    article.update(await asyncio.to_thread(_news_media, article["id"]))
+    web_cache.clear("news:")
     return {"ok": True, "article": article}
 
 
@@ -262,13 +401,23 @@ async def admin_update_news(article_id: int, payload: ArticlePayload, request: R
         return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
     if payload.category and payload.category not in _CATEGORIES:
         return JSONResponse({"ok": False, "error": "invalid_category"}, status_code=400)
-    fields = payload.model_dump(exclude_none=True)
-    if not fields:
+    if payload.title is not None and not payload.title.strip():
+        return JSONResponse({"ok": False, "error": "title_required"}, status_code=400)
+    try:
+        fields, images, videos = _editor_fields(payload)
+    except NewsMediaError as exc:
+        return JSONResponse({"ok": False, "error": str(exc)}, status_code=422)
+    if not fields and images is None and videos is None:
         return JSONResponse({"ok": False, "error": "no_fields"}, status_code=400)
-    ok = await asyncio.to_thread(update_news_article, article_id, fields)
+    try:
+        ok = await asyncio.to_thread(update_news_article, article_id, fields, images=images, videos=videos, revision=payload.revision)
+    except NewsEditConflict:
+        return JSONResponse({"ok": False, "error": "edit_conflict"}, status_code=409)
     if not ok:
         return JSONResponse({"ok": False, "error": "update_failed"}, status_code=400)
     article = await asyncio.to_thread(get_news_article, article_id)
+    web_cache.clear("news_art:")  # the edit can change the slug
+    web_cache.clear("news:")
     article["fetched_at"] = str(article["fetched_at"]) if article.get("fetched_at") else None
     article.update(await asyncio.to_thread(_news_media, article_id))
     return {"ok": True, "article": article}

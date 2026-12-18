@@ -7,7 +7,7 @@ from unittest.mock import Mock, patch
 from web.news_pages import news_response, render_news_content, news_query
 
 TEMPLATE = '<html lang="en"><head><meta name="seo-head" content="start" /><meta name="seo-head" content="end" /></head><body><div id="root"></div></body></html>'
-ARTICLE = {"available": True, "id": 1, "slug": "moon", "title": "Moon mission", "body": "First paragraph.\n\n[IMG:0]\n\nSecond paragraph.", "excerpt": "Description", "date": "27.09.2026", "source": "NASA", "image": "/news-img/cover.jpg", "body_images": [{"position":0,"src":"/news-img/inline.jpg"}], "url": "https://example.com/moon"}
+ARTICLE = {"available": True, "id": 1, "slug": "moon", "title": "Moon mission", "body": "First paragraph.\n\n## What comes next\n\n[IMG:0]\nThe lander & its antenna\n\nSecond paragraph.", "excerpt": "Description", "date": "27.09.2026", "source": "NASA", "image": "/news-img/cover.jpg", "body_images": [{"position":0,"src":"/news-img/inline.jpg"}], "url": "https://example.com/moon"}
 
 
 class NewsPageTests(unittest.IsolatedAsyncioTestCase):
@@ -24,7 +24,9 @@ class NewsPageTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response.status_code, 200)
         html = response.body.decode()
         self.assertIn('<p>First paragraph.</p>', html)
+        self.assertIn('<h2>What comes next</h2>', html)
         self.assertIn('/news-img/inline.jpg', html)
+        self.assertIn('<figcaption>The lander &amp; its antenna</figcaption>', html)
         self.assertIn('<h1 class="page-title">Moon mission</h1>', html)
         payload = html.split('<script id="news-bootstrap" type="application/json">')[1].split('</script>')[0]
         self.assertEqual(json.loads(payload)['data']['body'], ARTICLE['body'])

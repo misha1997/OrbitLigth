@@ -7,6 +7,7 @@ import re
 from urllib.parse import urlencode, urlsplit
 
 from fastapi.responses import HTMLResponse
+from parsers.news_html import BODY_MEDIA_BLOCK
 from web.seo import SITE_URL, slug_for_name, prefix_for, render_html, _render_news_jsonld, _t
 
 CATEGORIES = {"launches", "missions", "discoveries", "tech"}
@@ -56,16 +57,23 @@ def render_news_content(data, lang, *, article=False, page=0, q="", category="",
             out.append('<div class="article-body">')
             images = {str(im["position"]): im for im in data.get("body_images", [])}
             videos = {str(v["position"]): v for v in data.get("body_videos", [])}
-            for paragraph in (data.get("body") or data.get("excerpt") or "").split("\n\n"):
+            for paragraph in (data.get("body") or data.get("excerpt") or "").replace("\r\n", "\n").split("\n\n"):
                 paragraph = paragraph.strip()
-                media = re.fullmatch(r"\[(IMG|VIDEO):(\d+)\]", paragraph)
+                media = BODY_MEDIA_BLOCK.fullmatch(paragraph)
                 if media:
                     item = (images if media[1] == "IMG" else videos).get(media[2], {})
                     src = safe_url(item.get("src"))
-                    if src and media[1] == "IMG":
-                        out.append(f'<img class="article-inline-img" src="{e(src, quote=True)}" alt="" loading="lazy">')
-                    elif src:
-                        out.append(f'<p><a href="{e(src, quote=True)}">{e(tr("news", "video"))}</a></p>')
+                    if src:
+                        out.append('<figure class="article-media">')
+                        if media[1] == "IMG":
+                            out.append(f'<img class="article-inline-img" src="{e(src, quote=True)}" alt="" loading="lazy">')
+                        else:
+                            out.append(f'<a href="{e(src, quote=True)}">{e(tr("news", "video"))}</a>')
+                        if media[3]:
+                            out.append(f'<figcaption>{e(media[3])}</figcaption>')
+                        out.append('</figure>')
+                elif paragraph.startswith("## ") and "\n" not in paragraph:
+                    out.append(f'<h2>{e(paragraph[3:].strip())}</h2>')
                 elif paragraph:
                     out.append(f'<p>{e(paragraph)}</p>')
             out.append('</div>')

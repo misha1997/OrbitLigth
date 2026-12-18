@@ -1,5 +1,6 @@
 """news_articles CRUD, slug generation, image/video mirroring."""
 import logging
+from html import unescape
 from typing import Optional
 
 from mysql.connector import Error
@@ -116,6 +117,7 @@ def ingest_news_articles(articles: list) -> int:
     failure: the scheduler / web layer wrap this in try/except."""
     if not articles:
         return 0
+    from config import GEMINI_API_KEY
     from utils.translator import Translator
 
     inserted = 0
@@ -163,11 +165,11 @@ def ingest_news_articles(articles: list) -> int:
             cursor.execute(
                 '''INSERT INTO news_articles
                    (url, slug, title, title_uk, excerpt, excerpt_uk, body,
-                    image, category, category_raw, published_date, source)
-                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)''',
+                    image, category, category_raw, published_date, source, editorial_pending)
+                   VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)''',
                 (url, slug, title, title_uk or None, excerpt or None, excerpt_uk or None,
                  body or None, image or None, a.get('category_bucket') or 'missions',
-                 (a.get('category') or '')[:120] or None, a.get('date') or None, source)
+                 (a.get('category') or '')[:120] or None, a.get('date') or None, source, bool(GEMINI_API_KEY))
             )
             inserted += 1
             # Mirroring inserts image rows using this same cursor and changes
@@ -261,23 +263,43 @@ def set_news_article_videos(article_id: int, video_urls: list) -> None:
 
 
 # Columns the /admin/news dashboard (web/admin_api.py) is allowed to touch.
-# Deliberately excludes url/fetched_at (identity/provenance, not editorial
-# content) — slug is included since it's the public /news/<slug> key an
-# editor may legitimately want to clean up.
 NEWS_ARTICLE_EDITABLE_FIELDS = (
     "title", "title_uk", "excerpt", "excerpt_uk", "body", "body_uk",
-    "image", "category", "source", "published_date", "slug",
+    "image", "category", "source", "published_date", "slug", "url",
 )
 
 
-def update_news_article(article_id: int, fields: dict) -> bool:
+class NewsEditConflict(ValueError):
+    pass
+
+
+def _replace_editor_media(cursor, article_id, images, videos):
+    if images is not None:
+        cursor.execute('SELECT source_url, full_path, thumb_path FROM news_article_images WHERE article_id = %s', (article_id,))
+        mirrored = {unescape(url): (full, thumb) for url, full, thumb in cursor.fetchall()}
+        cursor.execute('DELETE FROM news_article_images WHERE article_id = %s', (article_id,))
+        if images:
+            cursor.executemany('''INSERT INTO news_article_images
+                (article_id, position, source_url, full_path, thumb_path) VALUES (%s, %s, %s, %s, %s)''', [
+                (article_id, item['position'], item['src'], *mirrored.get(item['src'], (None, None))) for item in images
+            ])
+    if videos is not None:
+        cursor.execute('DELETE FROM news_article_videos WHERE article_id = %s', (article_id,))
+        if videos:
+            cursor.executemany('''INSERT INTO news_article_videos
+                (article_id, position, video_url) VALUES (%s, %s, %s)''', [
+                (article_id, item['position'], item['src']) for item in videos
+            ])
+
+
+def update_news_article(article_id: int, fields: dict, *, images=None, videos=None, revision=None) -> bool:
     """Admin dashboard edit: patch a subset of NEWS_ARTICLE_EDITABLE_FIELDS.
 
     `slug`, if present, is checked for uniqueness against other rows first
     (the column has a UNIQUE index) — returns False without writing anything
     if the requested slug is already taken by a different article."""
     cols = [c for c in fields if c in NEWS_ARTICLE_EDITABLE_FIELDS]
-    if not cols:
+    if not cols and images is None and videos is None:
         return False
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -291,11 +313,25 @@ def update_news_article(article_id: int, fields: dict) -> bool:
             )
             if cursor.fetchone():
                 return False
-        set_clause = ", ".join(f"{c} = %s" for c in cols)
+        set_clause = [f"{c} = %s" for c in cols] + ["editorial_pending = FALSE", "editor_revision = editor_revision + 1"]
+        if "url" in cols and not fields["url"]:
+            fields = {**fields, "url": f"manual:record:{article_id}"}
         params = [fields[c] for c in cols] + [article_id]
-        cursor.execute(f"UPDATE news_articles SET {set_clause} WHERE id = %s", params)
+        where = "id = %s"
+        if revision is not None:
+            where += " AND editor_revision = %s"
+            params.append(revision)
+        cursor.execute(f"UPDATE news_articles SET {', '.join(set_clause)} WHERE {where}", params)
+        if not cursor.rowcount:
+            if revision is not None:
+                raise NewsEditConflict
+            return False
+        _replace_editor_media(cursor, article_id, images, videos)
         conn.commit()
-        return cursor.rowcount > 0
+        return True
+    except NewsEditConflict:
+        conn.rollback()
+        raise
     except Error as e:
         logger.error(f"Error updating news article {article_id}: {e}")
         conn.rollback()
@@ -322,7 +358,7 @@ def delete_news_article(article_id: int) -> bool:
         conn.close()
 
 
-def create_news_article_manual(fields: dict) -> Optional[dict]:
+def create_news_article_manual(fields: dict, *, images=None, videos=None) -> Optional[dict]:
     """Admin dashboard "new article" (as opposed to the RSS ingest pipeline in
     ingest_news_articles). `fields['title']` is required; everything else in
     NEWS_ARTICLE_EDITABLE_FIELDS is optional. The slug is derived from the
@@ -334,7 +370,7 @@ def create_news_article_manual(fields: dict) -> Optional[dict]:
     if not title:
         return None
     conn = get_db_connection()
-    cursor = conn.cursor(dictionary=True)
+    cursor = conn.cursor()
     try:
         base = _re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:190] or "article"
         slug, n = base, 1
@@ -345,9 +381,9 @@ def create_news_article_manual(fields: dict) -> Optional[dict]:
             n += 1
             slug = f"{base}-{n}"
         cols = ["title", "slug", "url", "source"]
-        values = [title, slug, f"manual:{slug}", fields.get("source") or "OrbitLight"]
+        values = [title, slug, fields.get("url") or f"manual:{slug}", fields.get("source") or "OrbitLight"]
         for c in NEWS_ARTICLE_EDITABLE_FIELDS:
-            if c in ("title", "slug") or fields.get(c) is None:
+            if c in cols or fields.get(c) is None:
                 continue
             cols.append(c)
             values.append(fields[c])
@@ -355,9 +391,12 @@ def create_news_article_manual(fields: dict) -> Optional[dict]:
         cursor.execute(
             f"INSERT INTO news_articles ({', '.join(cols)}) VALUES ({placeholders})", values
         )
+        article_id = cursor.lastrowid
+        _replace_editor_media(cursor, article_id, images, videos)
+        cursor.execute('SELECT * FROM news_articles WHERE id = %s', (article_id,))
+        article = dict(zip(cursor.column_names, cursor.fetchone()))
         conn.commit()
-        cursor.execute("SELECT * FROM news_articles WHERE id = %s", (cursor.lastrowid,))
-        return cursor.fetchone()
+        return article
     except Error as e:
         logger.error(f"Error creating manual news article: {e}")
         conn.rollback()
@@ -650,20 +689,62 @@ def get_related_news_articles(category: str, exclude_slug: str, limit: int = 3) 
         conn.close()
 
 
-def set_news_article_body(article_id: int, body: str, body_uk: str, image: Optional[str]) -> None:
+def set_news_article_body(article_id: int, body: str, body_uk: str, image: Optional[str],
+                          *, expected_body: str | None = None) -> bool:
     """Persist the lazily-fetched article body + hero image. Best-effort."""
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
-        cursor.execute(
-            '''UPDATE news_articles SET body = %s, body_uk = %s, image = COALESCE(%s, image)
-               WHERE id = %s''',
-            (body or None, body_uk or None, image or None, article_id)
-        )
+        sql = '''UPDATE news_articles SET body = %s, body_uk = %s, image = COALESCE(%s, image),
+                   editor_revision = editor_revision + 1'''
+        params = (body or None, body_uk or None, image or None, article_id)
+        if expected_body is None:
+            sql += ', editorial_pending = FALSE WHERE id = %s'
+        else:
+            sql += " WHERE id = %s AND CAST(COALESCE(body, '') AS BINARY) = CAST(%s AS BINARY) AND COALESCE(body_uk, '') = ''"
+            params += (expected_body,)
+        cursor.execute(sql, params)
         conn.commit()
+        return cursor.rowcount > 0
     except Error as e:
         logger.error(f"Error saving news article body {article_id}: {e}")
         conn.rollback()
+        return False
+    finally:
+        cursor.close()
+        conn.close()
+
+
+def get_pending_news_editorials(limit: int = 6) -> list[dict]:
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute('''SELECT id, url, slug, title, body, image FROM news_articles
+                          WHERE editorial_pending = TRUE ORDER BY id LIMIT %s''', (limit,))
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+        conn.close()
+
+
+def finish_news_editorial(article_id: int, draft: dict | None) -> bool:
+    """Publish a complete edition in one write unless an editor took over."""
+    fields = ('title_uk', 'excerpt', 'excerpt_uk', 'body', 'body_uk', 'image')
+    assignments = ', '.join(f'{field} = %s' for field in fields) + ', ' if draft else ''
+    params = tuple(draft[field] for field in fields) if draft else ()
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            f'''UPDATE news_articles SET {assignments} editorial_pending = FALSE, editor_revision = editor_revision + 1
+                WHERE id = %s AND editorial_pending = TRUE''',
+            (*params, article_id),
+        )
+        conn.commit()
+        return cursor.rowcount > 0
+    except Error:
+        conn.rollback()
+        raise
     finally:
         cursor.close()
         conn.close()
