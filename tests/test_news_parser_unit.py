@@ -89,6 +89,29 @@ class NewsParserTests(unittest.TestCase):
         result = NewsParser._parse_article_html('<section class="error-404"><p>Go back to Earth to get your bearings.</p></section>', BASE)
         self.assertEqual(result, {'body': '', 'image': '', 'body_images': [], 'body_videos': []})
 
+    def test_esa_redesigned_articles_modules_ignores_related_cards_and_share(self):
+        esa_html = (
+            '<meta property="og:image" content="https://media.esa.int/cover.jpg">'
+            '<main id="main">'
+            '<section class="articles-modules articles-modules__text-only light-component">'
+            f'<p>{PROSE}</p></section>'
+            '<div class="interactive-media-modal"><p>Modal credit text</p></div>'
+            '<section class="articles-modules articles-modules__text-image light-component">'
+            '<img src="https://media.esa.int/inline.webp"><p>Second section paragraph.</p></section>'
+            '<section class="articles-modules articles-modules__share light-component"><p>Share this</p></section>'
+            '<article class="box box--clickable"><p>New brain for Galileo</p></article>'
+            '</main>'
+        )
+        result = NewsParser._parse_article_html(esa_html, 'https://www.esa.int/articles/space/hera')
+        self.assertIn(PROSE, result['body'])
+        self.assertIn('[IMG:0]', result['body'])
+        self.assertIn('Second section paragraph.', result['body'])
+        self.assertNotIn('New brain for Galileo', result['body'])
+        self.assertNotIn('Modal credit text', result['body'])
+        self.assertNotIn('Share this', result['body'])
+        self.assertEqual(result['image'], 'https://media.esa.int/cover.jpg')
+        self.assertEqual(result['body_images'], ['https://media.esa.int/inline.webp'])
+
 
 if __name__ == '__main__':
     unittest.main()

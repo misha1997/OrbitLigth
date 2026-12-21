@@ -389,6 +389,16 @@ class NewsParser:
                 open_match = re.search(r'<div[^>]*class="[^"]*\b(?:post-content|entry-content)\b[^"]*"[^>]*>', html, re.IGNORECASE)
                 if open_match:
                     content_html = NewsParser._extract_balanced_div(html[open_match.end():])
+            elif not content_html and "esa.int" in url:
+                # ESA's redesigned /articles/ layout places story blocks in
+                # <section class="articles-modules ..."> while <article class="box ...">
+                # is used only for related-story promo cards.
+                esa_sections = re.findall(
+                    r'<section\b[^>]*class="[^"]*\barticles-modules\b[^"]*"[^>]*>.*?</section>',
+                    html, re.DOTALL | re.IGNORECASE,
+                )
+                if esa_sections:
+                    content_html = "\n".join(esa_sections)
             
             # Fallback if no specific section is found
             if not content_html:

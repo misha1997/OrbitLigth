@@ -27,7 +27,11 @@ def media_url(src: str, base_url: str = '') -> str:
 class _NewsHTML(HTMLParser):
     _VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
     _DROP_TAGS = {'script', 'style', 'noscript', 'nav', 'header', 'footer', 'aside', 'form'}
-    _DROP_CLASSES = {'author-bio', 'author-info', 'author-box', 'author-card', 'entry-tags', 'entry-meta', 'entry-footer'}
+    _DROP_CLASSES = {
+        'author-bio', 'author-info', 'author-box', 'author-card',
+        'entry-tags', 'entry-meta', 'entry-footer',
+        'articles-modules__share', 'interactive-media-modal',
+    }
 
     def __init__(self):
         super().__init__(convert_charrefs=False)
