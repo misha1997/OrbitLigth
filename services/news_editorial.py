@@ -488,8 +488,13 @@ def edit_pending_news() -> bool:
     return True
 
 
+_NO_GEMINI_ERRORS = frozenset({"no_source_url", "insufficient_source_text", "source_too_long", "invalid_media"})
+
+
 def edit_legacy_news(daily_limit: int | None = None) -> int:
-    """Gradually backfill older/untranslated news within a daily Gemini budget."""
+    """Gradually backfill older/untranslated news within a daily Gemini budget.
+    Pre-Gemini skips (short/missing source) are marked checked without spending
+    the daily Gemini budget, capped per run so dead sources cannot stall a tick."""
     from database.news import (
         count_legacy_news_editorials_today,
         finish_legacy_news_editorial,
@@ -505,32 +510,47 @@ def edit_legacy_news(daily_limit: int | None = None) -> int:
     if remaining <= 0:
         return 0
 
-    articles = get_legacy_news_editorials(limit=remaining)
-    if not articles:
-        return 0
-
+    max_skips = max(25, limit * 5)
     updated = 0
-    checked = 0
-    for article in articles:
-        try:
-            draft = make_news_draft(article)
-        except EditorialError as exc:
-            logger.warning("Legacy news editorial %s: %s", article["id"], exc)
-            if str(exc) == "gemini_unavailable":
-                break  # keep unchecked so the remaining quota can retry later
-            draft = None
-        saved = finish_legacy_news_editorial(
-            article["id"], draft, expected_revision=article.get("editor_revision", 0)
-        )
-        checked += 1
-        if saved and draft:
-            updated += 1
-            clear(f'news_art:{article["slug"]}:')
-            clear("news:")
-    if checked:
+    gemini_used = 0
+    skipped = 0
+    unavailable = False
+
+    while gemini_used < remaining and skipped < max_skips and not unavailable:
+        articles = get_legacy_news_editorials(limit=remaining - gemini_used)
+        if not articles:
+            break
+        for article in articles:
+            try:
+                draft = make_news_draft(article)
+                called_gemini = True
+            except EditorialError as exc:
+                logger.warning("Legacy news editorial %s: %s", article["id"], exc)
+                if str(exc) == "gemini_unavailable":
+                    unavailable = True
+                    break  # keep unchecked so the remaining quota can retry later
+                draft = None
+                called_gemini = str(exc) not in _NO_GEMINI_ERRORS
+            saved = finish_legacy_news_editorial(
+                article["id"], draft,
+                expected_revision=article.get("editor_revision", 0),
+                used_gemini=called_gemini,
+            )
+            if called_gemini:
+                gemini_used += 1
+            else:
+                skipped += 1
+            if saved and draft:
+                updated += 1
+                clear(f'news_art:{article["slug"]}:')
+                clear("news:")
+            if skipped >= max_skips:
+                break
+
+    if gemini_used or skipped:
         logger.info(
-            "Legacy news editorial backfill: updated %s/%s article(s) (daily budget %s/%s)",
-            updated, checked, done_today + checked, limit,
+            "Legacy news editorial backfill: updated %s, skipped(no-gemini) %s, gemini budget %s/%s",
+            updated, skipped, done_today + gemini_used, limit,
         )
     return updated
 

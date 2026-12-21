@@ -800,18 +800,27 @@ def get_legacy_news_editorials(limit: int = 8) -> list[dict]:
         conn.close()
 
 
-def finish_legacy_news_editorial(article_id: int, draft: dict | None, *, expected_revision: int) -> bool:
+def finish_legacy_news_editorial(
+    article_id: int, draft: dict | None, *, expected_revision: int, used_gemini: bool = True,
+) -> bool:
     """Publish a backfilled AI edition or mark a legacy article checked without
-    clobbering concurrent admin edits."""
+    clobbering concurrent admin edits. Pre-Gemini skips (e.g. dead/short source)
+    set editorial_checked_at before CURDATE() so they are not retried and do not
+    consume the daily Gemini quota."""
     fields = ('title_uk', 'excerpt', 'excerpt_uk', 'body', 'body_uk', 'image')
     assignments = ', '.join(f'{field} = %s' for field in fields) + ', ' if draft else ''
     params = tuple(draft[field] for field in fields) if draft else ()
+    checked_expr = (
+        "NOW()"
+        if used_gemini
+        else "COALESCE(LEAST(fetched_at, DATE_SUB(CURDATE(), INTERVAL 1 SECOND)), '2000-01-01 00:00:00')"
+    )
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
         cursor.execute(
             f'''UPDATE news_articles
-                SET {assignments} editorial_checked_at = NOW(), editor_revision = editor_revision + 1
+                SET {assignments} editorial_checked_at = {checked_expr}, editor_revision = editor_revision + 1
                 WHERE id = %s AND editorial_pending = FALSE
                   AND editorial_checked_at IS NULL AND editor_revision = %s''',
             (*params, article_id, expected_revision),
