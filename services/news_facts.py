@@ -33,6 +33,26 @@ _NUMBER = re.compile(
 )
 _NON_FACT_TEXT = re.compile(r"\[(?:IMG|VIDEO):\d+\]|https?://\S+", re.IGNORECASE)
 _CYRILLIC = re.compile(r"[а-яіїєґ]", re.IGNORECASE)
+_WORD_NUMBER_GROUPS = (
+    (0, "zero нуль"),
+    (1, "one один одна одне одного одній одним"),
+    (2, "two два дві двох двом двома"),
+    (3, "three три трьох трьом трьома"),
+    (4, "four чотири чотирьох чотирьом чотирма"),
+    (5, "five п'ять п’ять п'яти п’яти п'ятьма п’ятьма"),
+    (6, "six шість шести шістьох"),
+    (7, "seven сім семи сімох"),
+    (8, "eight вісім восьми вісьмох"),
+    (9, "nine дев'ять дев’ять дев'яти дев’яти"),
+    (10, "ten десять десяти десятьох"),
+    (11, "eleven одинадцять одинадцяти"),
+    (12, "twelve дванадцять дванадцяти"),
+)
+_WORD_NUMBERS = {word: Decimal(value) for value, words in _WORD_NUMBER_GROUPS for word in words.split()}
+_WORD_NUMBER_RE = re.compile(
+    r"(?<!\w)(" + "|".join(sorted((re.escape(w) for w in _WORD_NUMBERS), key=len, reverse=True)) + r")(?!\w)",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -54,10 +74,19 @@ class NewsDate:
 class FactValues:
     numbers: frozenset[Decimal]
     dates: frozenset[NewsDate]
+    word_numbers: frozenset[Decimal] = frozenset()
+
+    def _covers_date(self, day: NewsDate) -> bool:
+        if any(date.covers(day) for date in self.dates):
+            return True
+        if day.year is not None and Decimal(day.year) in self.numbers:
+            return NewsDate(None, day.month, day.day) in self.dates
+        return False
 
     def missing_from(self, other: "FactValues") -> list[str]:
-        missing_numbers = [str(value) for value in sorted(self.numbers - other.numbers)]
-        missing_dates = sorted(day.label() for day in self.dates if not any(date.covers(day) for date in other.dates))
+        accepted_numbers = other.numbers | other.word_numbers
+        missing_numbers = [str(value) for value in sorted(self.numbers - accepted_numbers)]
+        missing_dates = sorted(day.label() for day in self.dates if not other._covers_date(day))
         return missing_numbers + missing_dates
 
 
@@ -93,4 +122,5 @@ def fact_values(text: str) -> FactValues:
     numbers = {_decimal(match[0], bool(_CYRILLIC.search(line)))
                for line in text.splitlines() for match in _NUMBER.finditer(line)}
     numbers.update(Decimal(value) for date in dates for value in (date.day, date.year) if value is not None)
-    return FactValues(frozenset(numbers), dates)
+    word_numbers = frozenset(_WORD_NUMBERS[match[1].casefold()] for match in _WORD_NUMBER_RE.finditer(text))
+    return FactValues(frozenset(numbers), dates, word_numbers)

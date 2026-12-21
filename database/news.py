@@ -550,40 +550,100 @@ def get_news_article_images(article_id: int) -> list:
         conn.close()
 
 
-def _news_filter_clause(search: Optional[str], category: Optional[str]) -> tuple:
+def _news_filter_clause(
+    search: Optional[str],
+    category: Optional[str],
+    *,
+    source: Optional[str] = None,
+    status: Optional[str] = None,
+    admin_search: bool = False,
+) -> tuple:
     """Build a shared WHERE clause + params for the news list/count queries.
 
-    `search` matches (case-insensitively, via LIKE) against title/excerpt in
-    either language. `category` is an exact match; falsy/'all' means no filter."""
+    Public `search` matches (case-insensitively, via LIKE) against title/excerpt
+    in either language. Admin search additionally splits multi-word queries into
+    tokens, matches slug/url/source/id, and supports source/status filters."""
+    import re as _re
+
     where = []
     params: list = []
     if category and category != 'all':
         where.append('category = %s')
         params.append(category)
+    if source and source != 'all':
+        where.append('source = %s')
+        params.append(source)
+    if status and status != 'all':
+        heading_pattern = '%\n\n## %'
+        if status == 'needs_translation':
+            where.append("(COALESCE(body_uk, '') = '' OR COALESCE(title_uk, '') = '')")
+        elif status == 'short_body':
+            where.append("(COALESCE(body, '') = '' OR CHAR_LENGTH(body) < 200)")
+        elif status == 'ai_pending':
+            where.append('editorial_pending = TRUE')
+        elif status == 'ai_done':
+            where.append("(COALESCE(body, '') LIKE %s AND COALESCE(body_uk, '') LIKE %s)")
+            params.extend([heading_pattern, heading_pattern])
     if search:
-        term = f'%{search.strip()[:100]}%'
-        where.append('(title LIKE %s OR title_uk LIKE %s OR excerpt LIKE %s OR excerpt_uk LIKE %s)')
-        params.extend([term, term, term, term])
+        raw = search.strip()[:200]
+        if admin_search:
+            # Support pasting a site URL like https://.../novyny/<slug> or /en/news/<slug>
+            url_slug = _re.search(r'/(?:news|novyny)/([a-z0-9-]+)', raw, _re.IGNORECASE)
+            if url_slug:
+                raw = url_slug.group(1)
+            # Support direct article ID lookup (#123 or 123)
+            id_match = _re.fullmatch(r'#?(\d+)', raw)
+            if id_match:
+                article_id = int(id_match.group(1))
+                term = f'%{raw}%'
+                where.append('(id = %s OR title LIKE %s OR title_uk LIKE %s OR slug LIKE %s)')
+                params.extend([article_id, term, term, term])
+            else:
+                tokens = [tok for tok in raw.split() if tok][:5]
+                for tok in tokens:
+                    term = f'%{tok}%'
+                    where.append(
+                        '(title LIKE %s OR title_uk LIKE %s OR excerpt LIKE %s OR excerpt_uk LIKE %s '
+                        'OR slug LIKE %s OR url LIKE %s OR source LIKE %s)'
+                    )
+                    params.extend([term, term, term, term, term, term, term])
+        else:
+            term = f'%{raw[:100]}%'
+            where.append('(title LIKE %s OR title_uk LIKE %s OR excerpt LIKE %s OR excerpt_uk LIKE %s)')
+            params.extend([term, term, term, term])
     clause = ('WHERE ' + ' AND '.join(where)) if where else ''
     return clause, params
 
 
 def get_news_articles(limit: int = 60, offset: int = 0, search: Optional[str] = None,
-                       category: Optional[str] = None, *, strict: bool = False) -> list:
+                       category: Optional[str] = None, *, strict: bool = False,
+                       source: Optional[str] = None, status: Optional[str] = None,
+                       admin_search: bool = False, include_admin_meta: bool = False) -> list:
     """Return archived news articles (newest first) as dicts, optionally
-    filtered by `category` and/or a `search` substring (title/excerpt, both
-    languages) and paged via `offset`. Returns [] on any DB error (never
-    raises unless strict=True). Strict callers distinguish outages from empty results."""
+    filtered by `category`, `source`, `status` and/or a `search` query and
+    paged via `offset`. Returns [] on any DB error (never raises unless
+    strict=True). Strict callers distinguish outages from empty results."""
     conn = get_db_connection()
     cursor = conn.cursor(dictionary=True)
     try:
-        clause, params = _news_filter_clause(search, category)
+        clause, params = _news_filter_clause(
+            search, category, source=source, status=status, admin_search=admin_search,
+        )
+        select_cols = '''id, url, slug, title, title_uk, excerpt, excerpt_uk, image,
+                         category, category_raw, published_date, source, fetched_at'''
+        select_params: list = []
+        if include_admin_meta:
+            heading_pattern = '%\n\n## %'
+            select_cols += ''', editorial_pending,
+                         (COALESCE(body, '') != '' AND CHAR_LENGTH(body) >= 200) AS has_full_body,
+                         (COALESCE(body_uk, '') != '' AND COALESCE(title_uk, '') != '') AS has_uk,
+                         (COALESCE(body, '') LIKE %s AND COALESCE(body_uk, '') LIKE %s) AS has_ai'''
+            select_params.extend([heading_pattern, heading_pattern])
         cursor.execute(
-            f'''SELECT id, url, slug, title, title_uk, excerpt, excerpt_uk, image,
-                      category, category_raw, published_date, source, fetched_at
+            f'''SELECT {select_cols}
                FROM news_articles {clause}
                ORDER BY fetched_at DESC, id DESC LIMIT %s OFFSET %s''',
-            params + [limit, offset]
+            select_params + params + [limit, offset]
         )
         return list(cursor.fetchall())
     except Error as e:
@@ -596,13 +656,17 @@ def get_news_articles(limit: int = 60, offset: int = 0, search: Optional[str] = 
         conn.close()
 
 
-def count_news_articles(search: Optional[str] = None, category: Optional[str] = None, *, strict: bool = False) -> int:
+def count_news_articles(search: Optional[str] = None, category: Optional[str] = None, *,
+                         strict: bool = False, source: Optional[str] = None,
+                         status: Optional[str] = None, admin_search: bool = False) -> int:
     """Total archived articles matching the same filter as get_news_articles
     (for pagination). Returns 0 on DB error unless strict=True."""
     conn = get_db_connection()
     cursor = conn.cursor()
     try:
-        clause, params = _news_filter_clause(search, category)
+        clause, params = _news_filter_clause(
+            search, category, source=source, status=status, admin_search=admin_search,
+        )
         cursor.execute(f'SELECT COUNT(*) FROM news_articles {clause}', params)
         row = cursor.fetchone()
         return int(row[0]) if row else 0

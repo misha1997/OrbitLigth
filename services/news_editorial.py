@@ -278,8 +278,8 @@ def _validated_plan(response, allowed_media, source_values):
         if not heading or not facts:
             raise ValueError("plan section has no heading or facts")
         outline.append({"heading": heading, "key_facts": facts})
-    if _plan_values(outline).missing_from(source_values):
-        raise ValueError("plan contains dates or numbers absent from the source")
+    if missing := _plan_values(outline).missing_from(source_values):
+        raise ValueError(f"plan contains dates or numbers absent from the source: {', '.join(missing)}")
     return {"outline": outline, "media_tokens": selected}
 
 
@@ -421,7 +421,9 @@ def _validated_draft(response, plan, allowed_media, rewrite_title):
             raise ValueError("plan media mismatch")
         if media_tokens != media_en or media_tokens != media_uk or media_tokens - allowed_media:
             raise ValueError("inconsistent media")
-    except (KeyError, IndexError, TypeError, AttributeError, ValueError):
+    except (KeyError, IndexError, TypeError, AttributeError, ValueError) as exc:
+        reason = str(exc) if type(exc) is ValueError else type(exc).__name__
+        logger.warning("Gemini news draft rejected: %s", reason)
         raise EditorialError("invalid_gemini_draft") from None
 
     return {

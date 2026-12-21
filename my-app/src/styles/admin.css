@@ -260,6 +260,12 @@
   gap: 16px;
 }
 
+.adm-head-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
 .adm-head h1,
 .adm-gate h1 {
   font-size: 19px;
@@ -364,6 +370,23 @@
   gap: 10px;
 }
 
+.adm-toolbar-news {
+  flex-wrap: wrap;
+}
+
+.adm-toolbar-news .adm-search-wrap {
+  flex: 2 1 260px;
+}
+
+.adm-toolbar-news select {
+  flex: 1 1 150px;
+  width: auto;
+}
+
+.adm-filter-reset {
+  flex-shrink: 0;
+}
+
 .adm-search-wrap {
   position: relative;
   flex: 1;
@@ -380,6 +403,31 @@
 
 .adm-search-wrap input {
   padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+
+.adm-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--a-text-dim);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.adm-search-clear:hover {
+  background: var(--a-border);
+  color: var(--a-text);
 }
 
 .adm-toolbar input,
@@ -463,6 +511,36 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.adm-row-title-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+.adm-row-title-btn:hover {
+  color: var(--a-accent-hover);
+}
+
+.adm-status-ai {
+  background: rgba(62, 207, 142, 0.14);
+  color: var(--a-success);
+}
+
+.adm-status-pending {
+  background: var(--a-accent-soft);
+  color: var(--a-accent-hover);
+}
+
+.adm-status-warn {
+  background: rgba(245, 166, 35, 0.14);
+  color: var(--a-warning);
 }
 
 .adm-row-meta {

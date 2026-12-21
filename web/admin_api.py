@@ -274,18 +274,31 @@ async def admin_list_news(
     page_size: int = 30,
     q: str | None = None,
     category: str | None = None,
+    source: str | None = None,
+    status: str | None = None,
 ):
     if not _require_admin(request):
         return JSONResponse({"ok": False, "error": "forbidden"}, status_code=403)
     page = max(1, page)
     page_size = max(1, min(page_size, 100))
     offset = (page - 1) * page_size
+    status_val = status if status in ("needs_translation", "short_body", "ai_pending", "ai_done") else None
+    source_val = (source or "").strip()[:120] or None
     rows, total = await asyncio.gather(
-        asyncio.to_thread(get_news_articles, page_size, offset, q or None, category or None),
-        asyncio.to_thread(count_news_articles, q or None, category or None),
+        asyncio.to_thread(
+            get_news_articles, page_size, offset, q or None, category or None,
+            source=source_val, status=status_val, admin_search=True, include_admin_meta=True,
+        ),
+        asyncio.to_thread(
+            count_news_articles, q or None, category or None,
+            source=source_val, status=status_val, admin_search=True,
+        ),
     )
     for r in rows:
         r["fetched_at"] = str(r["fetched_at"]) if r.get("fetched_at") else None
+        for flag in ("editorial_pending", "has_full_body", "has_uk", "has_ai"):
+            if flag in r:
+                r[flag] = bool(r[flag])
     return {"ok": True, "articles": rows, "total": total, "page": page, "page_size": page_size}
 
 

@@ -3189,6 +3189,7 @@
     },
     "article": {
       "back": "All news",
+      "edit": "Edit",
       "readSource": "Read at source ↗",
       "bodyNa": "The full text is available at the source.",
       "unavailable": "Article not found",

@@ -7,14 +7,17 @@
 // from the DB) render as a full-width grid below. Body is fetched lazily
 // from the source on first request, translated, and cached server-side.
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useLang } from "../context/LanguageContext";
+import { useAuth } from "../context/AuthContext";
 import { useApi } from "../hooks/useApi";
 import { getNewsArticle } from "../lib/api";
 import { parseArticleBody } from "../lib/articleBody";
 import { SITE_URL, pathFor } from "../lib/seo";
 import LocalizedLink from "../components/primitives/LocalizedLink";
 import { TelegramShareIcon, LinkIcon, CheckIcon, XShareIcon } from "../lib/icons";
+import { PencilIcon } from "../lib/adminIcons";
 import "../styles/news.css";
 import { getNewsBootstrap } from "../lib/news";
 import NewsSkeleton from "../components/NewsSkeleton";
@@ -31,6 +34,8 @@ const STOP = new Set([
 export default function NewsArticle({ slug }) {
   const { t } = useTranslation();
   const { lang } = useLang();
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   const { data, loading, error, refetch } = useApi(() => getNewsArticle(slug, lang), {
     deps: [slug, lang], initialData: getNewsBootstrap()?.data || null,
     revalidate: Boolean(getNewsBootstrap()?.data?.needs_enrichment),
@@ -147,9 +152,17 @@ export default function NewsArticle({ slug }) {
         ) : (
           <>
             <div className="article-head">
+              <div className="article-head-top">
               <span className={"cat-pill " + (article.category || "missions")}>
                 {catLabel(article.category)}
               </span>
+                {isAdmin && article.id ? (
+                  <Link className="article-edit-btn" to={`/admin/news/${article.id}`}>
+                    <PencilIcon size={14} />
+                    <span>{t("news.article.edit", "Редагувати")}</span>
+                  </Link>
+                ) : null}
+              </div>
               <h1 className="page-title" style={{ marginTop: 14 }}>{article.title}</h1>
               <div className="article-meta-row">
                 <span>{article.source}</span>

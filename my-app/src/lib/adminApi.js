@@ -20,10 +20,12 @@ async function adminFetch(path, options = {}) {
   return data;
 }
 
-export const listNews = ({ page = 1, pageSize = 30, q = "", category = "" } = {}) => {
+export const listNews = ({ page = 1, pageSize = 30, q = "", category = "", source = "", status = "" } = {}) => {
   const p = new URLSearchParams({ page, page_size: pageSize });
   if (q) p.set("q", q);
   if (category) p.set("category", category);
+  if (source) p.set("source", source);
+  if (status) p.set("status", status);
   return adminFetch("/news?" + p.toString());
 };
 

@@ -453,3 +453,12 @@ class FactValueTests(unittest.TestCase):
         swapped = fact_values('Перший тест 18 березня 2026 року, другий 15 квітня 2026 року.')
         self.assertEqual(source.numbers, swapped.numbers)
         self.assertEqual(source.missing_from(swapped), ['2026-03-15', '2026-04-18'])
+
+    def test_word_numbers_and_context_year_dates_are_accepted(self):
+        source = fact_values('These three images were taken on Oct. 24 before safe mode on Nov. 6, 2026.')
+        plan = fact_values('3 images were captured on Oct. 24, 2026 before safe mode on Nov. 6, 2026.')
+        uk_draft = fact_values('Три знімки зроблено 24 жовтня 2026 року перед переходом у безпечний режим 6 листопада 2026 року.')
+        self.assertEqual(plan.missing_from(source), [])
+        self.assertEqual(plan.missing_from(uk_draft), [])
+        invented_year = fact_values('Captured on Oct. 24, 1999.')
+        self.assertEqual(invented_year.missing_from(source), ['1999', '1999-10-24'])

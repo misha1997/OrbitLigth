@@ -2,10 +2,16 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import NewsArticle from "./NewsArticle";
 import { getNewsArticle } from "../lib/api";
+import { useAuth } from "../context/AuthContext";
 import i18next from "../i18n";
 
 jest.mock("../lib/api", () => ({ getNewsArticle: jest.fn() }));
 jest.mock("../context/LanguageContext", () => ({ useLang: () => ({ lang: "en" }) }));
+jest.mock("../context/AuthContext", () => ({ useAuth: jest.fn(() => ({ user: null })) }));
+
+beforeEach(() => {
+  useAuth.mockReturnValue({ user: null });
+});
 
 test("article embeds identify the site to YouTube while native clips still use a video player", async () => {
   i18next.changeLanguage("en");
@@ -17,6 +23,7 @@ test("article embeds identify the site to YouTube while native clips still use a
   ];
   getNewsArticle.mockResolvedValue({
     available: true,
+    id: 42,
     slug,
     title: "JWST Reveals a Lopsided Alien World with Blistering Evening Winds",
     category: "discoveries",
@@ -34,6 +41,7 @@ test("article embeds identify the site to YouTube while native clips still use a
   );
 
   await screen.findByRole("heading", { name: /JWST Reveals/ });
+  expect(screen.queryByRole("link", { name: /Edit/i })).not.toBeInTheDocument();
   expect(screen.getByText("Before the videos.")).toBeInTheDocument();
   expect(screen.getByRole("heading", { level: 2, name: "Observations" })).toBeInTheDocument();
   expect(screen.getByText("NASA video credit").tagName).toBe("FIGCAPTION");
@@ -49,4 +57,26 @@ test("article embeds identify the site to YouTube while native clips still use a
   });
   expect(container.querySelector("video")).toHaveAttribute("src", "https://www.nasa.gov/clip.mp4");
   expect(container.querySelector("video")).toHaveAttribute("controls");
+});
+
+test("authenticated admin sees an Edit button linking to the admin news editor", async () => {
+  i18next.changeLanguage("uk");
+  useAuth.mockReturnValue({ user: { id: 1, role: "admin" } });
+  getNewsArticle.mockResolvedValue({
+    available: true,
+    id: 123,
+    slug: "test-article",
+    title: "Test Article",
+    category: "missions",
+    body: "Body text.",
+  });
+
+  render(
+    <MemoryRouter initialEntries={["/ua/novyny/test-article"]}>
+      <NewsArticle slug="test-article" />
+    </MemoryRouter>
+  );
+
+  const editLink = await screen.findByRole("link", { name: "Редагувати" });
+  expect(editLink).toHaveAttribute("href", "/admin/news/123");
 });
