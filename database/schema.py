@@ -114,6 +114,7 @@ def init_db():
                 source VARCHAR(120) NOT NULL DEFAULT 'SpaceflightNow',
                 published_date VARCHAR(60),
                 editorial_pending BOOLEAN NOT NULL DEFAULT FALSE,
+                editorial_checked_at DATETIME NULL,
                 editor_revision INT NOT NULL DEFAULT 0,
                 fetched_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 UNIQUE KEY idx_news_url (url),
@@ -666,6 +667,7 @@ def init_db():
 
         for column, definition in (
             ('editorial_pending', 'BOOLEAN NOT NULL DEFAULT FALSE'),
+            ('editorial_checked_at', 'DATETIME NULL'),
             ('editor_revision', 'INT NOT NULL DEFAULT 0'),
         ):
             cursor.execute('''

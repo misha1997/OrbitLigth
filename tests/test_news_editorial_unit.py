@@ -8,7 +8,9 @@ from unittest.mock import Mock, patch
 
 import httpx
 
-from services.news_editorial import EditorialError, _review_facts, edit_pending_news, generate_news_draft, make_news_draft
+from services.news_editorial import (
+    EditorialError, _review_facts, edit_legacy_news, edit_pending_news, generate_news_draft, make_news_draft,
+)
 from services.news_facts import fact_values
 
 
@@ -364,8 +366,54 @@ class NewsEditorialTests(unittest.TestCase):
              patch('database.news.finish_news_editorial') as finish, \
              patch('services.news_editorial.make_news_draft', side_effect=EditorialError('gemini_unavailable')), \
              self.assertLogs('services.news_editorial', level='WARNING'):
-            edit_pending_news()
+            self.assertFalse(edit_pending_news())
         finish.assert_not_called()
+
+    def test_legacy_backfill_respects_daily_budget_and_clears_cache(self):
+        rows = [
+            dict(ARTICLE, id=10, slug='old-one', editor_revision=2),
+            dict(ARTICLE, id=11, slug='old-two', editor_revision=0),
+        ]
+        draft = {'title_uk': 'T', 'excerpt': 'E', 'excerpt_uk': 'EU', 'body': 'B', 'body_uk': 'BU', 'image': ''}
+        with patch('database.news.count_legacy_news_editorials_today', return_value=6), \
+             patch('database.news.get_legacy_news_editorials', return_value=rows) as get_legacy, \
+             patch('database.news.finish_legacy_news_editorial', return_value=True) as finish, \
+             patch('services.news_editorial.make_news_draft', return_value=draft), \
+             patch('web.cache.clear') as clear_cache, \
+             self.assertLogs('services.news_editorial', level='INFO'):
+            updated = edit_legacy_news(daily_limit=8)
+        self.assertEqual(updated, 2)
+        get_legacy.assert_called_once_with(limit=2)
+        self.assertEqual(finish.call_args_list[0].kwargs, {'expected_revision': 2})
+        self.assertEqual(finish.call_args_list[1].kwargs, {'expected_revision': 0})
+        self.assertIn(('news_art:old-one:',), [c.args for c in clear_cache.call_args_list])
+        self.assertIn(('news_art:old-two:',), [c.args for c in clear_cache.call_args_list])
+
+    def test_legacy_backfill_skips_when_daily_budget_exhausted_or_disabled(self):
+        with patch('database.news.count_legacy_news_editorials_today', return_value=8) as count_today, \
+             patch('database.news.get_legacy_news_editorials') as get_legacy:
+            self.assertEqual(edit_legacy_news(daily_limit=8), 0)
+            self.assertEqual(edit_legacy_news(daily_limit=0), 0)
+        count_today.assert_called_once()
+        get_legacy.assert_not_called()
+
+    def test_legacy_backfill_stops_on_gemini_unavailable_but_marks_permanent_errors(self):
+        rows = [
+            dict(ARTICLE, id=20, slug='bad-source', editor_revision=1),
+            dict(ARTICLE, id=21, slug='rate-limited', editor_revision=3),
+            dict(ARTICLE, id=22, slug='not-reached', editor_revision=0),
+        ]
+        with patch('database.news.count_legacy_news_editorials_today', return_value=0), \
+             patch('database.news.get_legacy_news_editorials', return_value=rows), \
+             patch('database.news.finish_legacy_news_editorial', return_value=True) as finish, \
+             patch('services.news_editorial.make_news_draft', side_effect=[
+                 EditorialError('insufficient_source_text'),
+                 EditorialError('gemini_unavailable'),
+             ]), \
+             self.assertLogs('services.news_editorial', level='WARNING'):
+            updated = edit_legacy_news(daily_limit=5)
+        self.assertEqual(updated, 0)
+        finish.assert_called_once_with(20, None, expected_revision=1)
 
 
 class FactValueTests(unittest.TestCase):

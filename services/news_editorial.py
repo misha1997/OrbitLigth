@@ -9,7 +9,7 @@ from time import monotonic
 
 import httpx
 
-from config import GEMINI_API_KEY, GEMINI_NEWS_MODEL
+from config import GEMINI_API_KEY, GEMINI_NEWS_BACKFILL_DAILY_LIMIT, GEMINI_NEWS_MODEL
 from parsers.news import NewsParser
 from services.news_facts import fact_values
 
@@ -470,7 +470,7 @@ async def _review_facts(client, source, plan, draft, deadline):
         raise EditorialError("invalid_gemini_draft") from None
 
 
-def edit_pending_news():
+def edit_pending_news() -> bool:
     from database.news import finish_news_editorial, get_pending_news_editorials
     from web.cache import clear
 
@@ -480,17 +480,67 @@ def edit_pending_news():
         except EditorialError as exc:
             logger.warning("News editorial %s: %s", article["id"], exc)
             if str(exc) == "gemini_unavailable":
-                break  # leave the article pending for the next cycle
+                return False  # leave the article pending for the next cycle
             draft = None
         if finish_news_editorial(article["id"], draft) and draft:
             clear(f'news_art:{article["slug"]}:')
             clear("news:")
+    return True
+
+
+def edit_legacy_news(daily_limit: int | None = None) -> int:
+    """Gradually backfill older/untranslated news within a daily Gemini budget."""
+    from database.news import (
+        count_legacy_news_editorials_today,
+        finish_legacy_news_editorial,
+        get_legacy_news_editorials,
+    )
+    from web.cache import clear
+
+    limit = GEMINI_NEWS_BACKFILL_DAILY_LIMIT if daily_limit is None else daily_limit
+    if limit <= 0 or not GEMINI_API_KEY:
+        return 0
+    done_today = count_legacy_news_editorials_today()
+    remaining = limit - done_today
+    if remaining <= 0:
+        return 0
+
+    articles = get_legacy_news_editorials(limit=remaining)
+    if not articles:
+        return 0
+
+    updated = 0
+    checked = 0
+    for article in articles:
+        try:
+            draft = make_news_draft(article)
+        except EditorialError as exc:
+            logger.warning("Legacy news editorial %s: %s", article["id"], exc)
+            if str(exc) == "gemini_unavailable":
+                break  # keep unchecked so the remaining quota can retry later
+            draft = None
+        saved = finish_legacy_news_editorial(
+            article["id"], draft, expected_revision=article.get("editor_revision", 0)
+        )
+        checked += 1
+        if saved and draft:
+            updated += 1
+            clear(f'news_art:{article["slug"]}:')
+            clear("news:")
+    if checked:
+        logger.info(
+            "Legacy news editorial backfill: updated %s/%s article(s) (daily budget %s/%s)",
+            updated, checked, done_today + checked, limit,
+        )
+    return updated
 
 
 async def run_news_editorial():
     while True:
         try:
-            await asyncio.to_thread(edit_pending_news)
+            available = await asyncio.to_thread(edit_pending_news)
+            if available:
+                await asyncio.to_thread(edit_legacy_news)
         except Exception:
             logger.exception("News editorial batch failed")
         await asyncio.sleep(15 * 60)

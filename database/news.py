@@ -313,7 +313,11 @@ def update_news_article(article_id: int, fields: dict, *, images=None, videos=No
             )
             if cursor.fetchone():
                 return False
-        set_clause = [f"{c} = %s" for c in cols] + ["editorial_pending = FALSE", "editor_revision = editor_revision + 1"]
+        set_clause = [f"{c} = %s" for c in cols] + [
+            "editorial_pending = FALSE",
+            "editorial_checked_at = COALESCE(editorial_checked_at, fetched_at)",
+            "editor_revision = editor_revision + 1",
+        ]
         if "url" in cols and not fields["url"]:
             fields = {**fields, "url": f"manual:record:{article_id}"}
         params = [fields[c] for c in cols] + [article_id]
@@ -736,9 +740,81 @@ def finish_news_editorial(article_id: int, draft: dict | None) -> bool:
     cursor = conn.cursor()
     try:
         cursor.execute(
-            f'''UPDATE news_articles SET {assignments} editorial_pending = FALSE, editor_revision = editor_revision + 1
+            f'''UPDATE news_articles
+                SET {assignments} editorial_pending = FALSE, editorial_checked_at = NOW(),
+                    editor_revision = editor_revision + 1
                 WHERE id = %s AND editorial_pending = TRUE''',
             (*params, article_id),
+        )
+        conn.commit()
+        return cursor.rowcount > 0
+    except Error:
+        conn.rollback()
+        raise
+    finally:
+        cursor.close()
+        conn.close()
+
+
+def count_legacy_news_editorials_today() -> int:
+    """Count legacy articles already checked by the daily AI backfill today."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute('''SELECT COUNT(*) FROM news_articles
+                          WHERE editorial_checked_at >= CURDATE()
+                            AND fetched_at < CURDATE()''')
+        row = cursor.fetchone()
+        return int(row[0]) if row else 0
+    finally:
+        cursor.close()
+        conn.close()
+
+
+def get_legacy_news_editorials(limit: int = 8) -> list[dict]:
+    """Select older articles not yet processed by AI editorial, prioritizing
+    poorly parsed or untranslated articles (newest first within each tier)."""
+    if limit <= 0:
+        return []
+    heading_pattern = '%\n\n## %'
+    conn = get_db_connection()
+    cursor = conn.cursor(dictionary=True)
+    try:
+        cursor.execute('''SELECT id, url, slug, title, body, image, editor_revision
+                          FROM news_articles
+                          WHERE editorial_pending = FALSE
+                            AND editorial_checked_at IS NULL
+                            AND (url LIKE %s OR url LIKE %s)
+                            AND NOT (COALESCE(body, '') LIKE %s AND COALESCE(body_uk, '') LIKE %s)
+                          ORDER BY
+                            CASE
+                              WHEN COALESCE(body, '') = '' OR CHAR_LENGTH(body) < 200 THEN 0
+                              WHEN COALESCE(body_uk, '') = '' OR COALESCE(title_uk, '') = '' THEN 1
+                              ELSE 2
+                            END ASC,
+                            id DESC
+                          LIMIT %s''', ('https://%', 'http://%', heading_pattern, heading_pattern, limit))
+        return cursor.fetchall()
+    finally:
+        cursor.close()
+        conn.close()
+
+
+def finish_legacy_news_editorial(article_id: int, draft: dict | None, *, expected_revision: int) -> bool:
+    """Publish a backfilled AI edition or mark a legacy article checked without
+    clobbering concurrent admin edits."""
+    fields = ('title_uk', 'excerpt', 'excerpt_uk', 'body', 'body_uk', 'image')
+    assignments = ', '.join(f'{field} = %s' for field in fields) + ', ' if draft else ''
+    params = tuple(draft[field] for field in fields) if draft else ()
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    try:
+        cursor.execute(
+            f'''UPDATE news_articles
+                SET {assignments} editorial_checked_at = NOW(), editor_revision = editor_revision + 1
+                WHERE id = %s AND editorial_pending = FALSE
+                  AND editorial_checked_at IS NULL AND editor_revision = %s''',
+            (*params, article_id, expected_revision),
         )
         conn.commit()
         return cursor.rowcount > 0
