@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import SectionHead from "../primitives/SectionHead";
 
 const VOYAGER_SUBSYSTEMS = [
   {
@@ -262,21 +263,19 @@ export default function VoyagerAnatomy() {
     setSelectedIndex((prev) => (prev + delta + VOYAGER_SUBSYSTEMS.length) % VOYAGER_SUBSYSTEMS.length);
 
   return (
-    <section className="section mission-section voyager-anatomy-section" id="instruments">
-      <div className="psp-wrap">
+    <section className="section voyager-anatomy-section" id="instruments">
+      <div className="wrap">
         <div className="voyager-anatomy-header">
           <div className="voyager-anatomy-intro">
-            <div className="mission-section-badge">
-              {uk ? "БУДОВА АПАРАТА · 8 КЛЮЧОВИХ ВУЗЛІВ" : "SPACECRAFT ANATOMY · 8 KEY SUBSYSTEMS"}
-            </div>
-            <h2 className="mission-section-title">
-              {uk ? "Будова космічного апарата Voyager" : "Inside the Voyager spacecraft"}
-            </h2>
-            <p className="mission-section-description">
-              {uk
-                ? "Voyager 1 і Voyager 2 побудовані за однаковою інженерною схемою 1970-х років для польоту до зовнішніх планет. Оберіть вузол на схемі апарата або у списку, щоб переглянути його призначення, параметри та поточний статус на обох зондах."
-                : "Voyager 1 and Voyager 2 share the same 1970s deep-space bus built for the Grand Tour of the outer planets. Select any marker on the spacecraft or a subsystem tab to inspect its engineering specs and current operational status."}
-            </p>
+            <SectionHead
+              eyebrow={uk ? "Конструкція · 8 ключових вузлів" : "Spacecraft · 8 key subsystems"}
+              title={uk ? "Будова апарата Voyager" : "Inside the Voyager spacecraft"}
+              sub={
+                uk
+                  ? "Voyager 1 і Voyager 2 побудовані за спільною інженерною схемою для польоту до зовнішніх планет. Натисніть на маркер на схемі апарата або виберіть вузол нижче."
+                  : "Voyager 1 and Voyager 2 share the same 1970s deep-space bus built for the Grand Tour of the outer planets. Select any marker on the spacecraft or a subsystem below."
+              }
+            />
           </div>
 
           <dl className="voyager-overview-specs" aria-label={uk ? "Загальні характеристики" : "Spacecraft specifications"}>

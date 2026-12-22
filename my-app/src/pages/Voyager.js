@@ -1,8 +1,10 @@
+// Voyager page: original OrbitLight hero with floating trajectory diagram,
+// live distance cards, DSN status, timeline, comparison table, RTG power,
+// Golden Record, interactive spacecraft anatomy, and flight explorer.
 import { useTranslation } from "react-i18next";
 import { useSeo } from "../hooks/useSeo";
 import { useApi } from "../hooks/useApi";
 import { getMissionEphemeris } from "../lib/api";
-import MissionTimeline from "../components/missions/MissionTimeline";
 import MissionPageNav from "../components/missions/MissionPageNav";
 import MissionFlight from "../components/missions/MissionFlight";
 import { MissionGuide, MissionGuideGallery, MissionGuideSources, MissionDataLinks } from "../components/missions/MissionFieldGuide";
@@ -16,63 +18,54 @@ import "../styles/mission-design.css";
 import "../styles/voyager.css";
 
 const AU_KM = 149597870.7;
+const SEC_PER_YEAR = 365.25 * 86400;
 
 function VoyagerCards({ t, uk, ephemerides }) {
   const locale = uk ? "uk-UA" : "en-GB";
-  const format = (value, maxDigits = 2) => value.toLocaleString(locale, { maximumFractionDigits: maxDigits });
-  const probes = [
-    { key: "voyager1", name: "Voyager 1", cls: "is-v1", dir: t("voyager.row.north"), ephem: ephemerides.voyager1 },
-    { key: "voyager2", name: "Voyager 2", cls: "is-v2", dir: t("voyager.row.south"), ephem: ephemerides.voyager2 },
+  const fmt = (value, digits = 1) => value.toLocaleString(locale, { maximumFractionDigits: digits });
+  const v1 = ephemerides.voyager1?.data;
+  const v2 = ephemerides.voyager2?.data;
+  const loading = Boolean(ephemerides.voyager1?.loading || ephemerides.voyager2?.loading);
+  const error = Boolean(ephemerides.voyager1?.error || ephemerides.voyager2?.error);
+  const available = Boolean(v1?.available && v2?.available);
+
+  if (!available) {
+    return (
+      <div id="voyager-cards">
+        <p role="status">{t(loading ? "voyager.dataLoading" : "voyager.dataUnavailable")}</p>
+      </div>
+    );
+  }
+
+  const au1 = v1.distance_center_km / AU_KM;
+  const au2 = v2.distance_center_km / AU_KM;
+  const lh1 = Number.isFinite(v1.light_time_seconds) ? fmt(v1.light_time_seconds / 3600, 1) : null;
+  const lh2 = Number.isFinite(v2.light_time_seconds) ? fmt(v2.light_time_seconds / 3600, 1) : null;
+  const auYr1 = Number.isFinite(v1.speed_center_kms) ? fmt((v1.speed_center_kms * SEC_PER_YEAR) / AU_KM, 1) : null;
+  const auYr2 = Number.isFinite(v2.speed_center_kms) ? fmt((v2.speed_center_kms * SEC_PER_YEAR) / AU_KM, 1) : null;
+
+  const cards = [
+    { k: t("voyager.cards.v1"), val: fmt(au1, 1), unit: t("common.units.ao"), foot: lh1 != null ? t("voyager.cards.lightHours", { n: lh1 }) : "—" },
+    { k: t("voyager.cards.v2"), val: fmt(au2, 1), unit: t("common.units.ao"), foot: lh2 != null ? t("voyager.cards.lightHours", { n: lh2 }) : "—" },
+    { k: t("voyager.cards.speedV1"), val: Number.isFinite(v1.speed_center_kms) ? fmt(v1.speed_center_kms, 1) : "—", unit: t("common.units.km_s"), foot: auYr1 != null ? t("voyager.cards.auPerYear", { n: auYr1 }) : "—" },
+    { k: t("voyager.cards.speedV2"), val: Number.isFinite(v2.speed_center_kms) ? fmt(v2.speed_center_kms, 1) : "—", unit: t("common.units.km_s"), foot: auYr2 != null ? t("voyager.cards.auPerYear", { n: auYr2 }) : "—" },
   ];
 
   return (
-    <div className="voyager-live-grid" id="voyager-cards">
-      {probes.map(({ key, name, cls, dir, ephem: { data, error, loading } }) => (
-        <article className={`card voyager-probe-card ${cls}`} key={key}>
-          <div className="voyager-probe-head">
-            <h3>{name}</h3>
-            <span className="voyager-probe-dir">{dir}</span>
+    <>
+      <div className="grid cols-4" id="voyager-cards">
+        {cards.map((c, i) => (
+          <div className="card" key={i}>
+            <div className="k">{c.k}</div>
+            <div className="v">{c.val}{c.unit && <span className="unit">{c.unit}</span>}</div>
+            <div className="foot">{c.foot}</div>
           </div>
-          {data?.available ? (
-            <>
-              <div className="v">
-                {format(data.distance_center_km / AU_KM)} <span className="unit">{t("common.units.ao")}</span>
-              </div>
-              <div className="voyager-probe-metrics">
-                <div>
-                  <span>{uk ? "Відстань від Сонця" : "Distance from Sun"}</span>
-                  <strong>{format(data.distance_center_km / 1e9, 2)} {uk ? "млрд км" : "B km"}</strong>
-                </div>
-                <div>
-                  <span>{uk ? "Швидкість" : "Heliocentric speed"}</span>
-                  <strong>{format(data.speed_center_kms, 2)} {t("common.units.km_s")}</strong>
-                </div>
-                {Number.isFinite(data.light_time_seconds) && (
-                  <div>
-                    <span>{uk ? "Сигнал в один бік" : "One-way light time"}</span>
-                    <strong>{format(data.light_time_seconds / 3600, 2)} {uk ? "год" : "h"}</strong>
-                  </div>
-                )}
-                {Number.isFinite(data.light_time_seconds) && (
-                  <div>
-                    <span>{uk ? "Команда + відповідь" : "Round-trip signal"}</span>
-                    <strong>{format((data.light_time_seconds * 2) / 3600, 1)} {uk ? "год" : "h"}</strong>
-                  </div>
-                )}
-              </div>
-              <p className="mission-orbit-note">
-                <time dateTime={new Date(data.as_of * 1000).toISOString()}>
-                  {new Date(data.as_of * 1000).toLocaleString(locale, { timeZone: "UTC", dateStyle: "medium", timeStyle: "short" })} UTC
-                </time>
-                {(data.stale || error) && ` · ${t("missionDetail.ui.live.stale")}`}
-              </p>
-            </>
-          ) : (
-            <p role="status">{t(loading ? "voyager.dataLoading" : "voyager.dataUnavailable")}</p>
-          )}
-        </article>
-      ))}
-    </div>
+        ))}
+      </div>
+      {(v1.stale || v2.stale || error) && (
+        <p className="mission-editorial-note">{t("missionDetail.ui.live.stale")}</p>
+      )}
+    </>
   );
 }
 
@@ -114,37 +107,28 @@ export default function Voyager() {
   const ephemerides = { voyager1, voyager2 };
 
   return (
-    <div className="active-mission mission-page voyager-page" style={{ "--active-mission-accent": "#4FD1C5", "--psp-accent": "#4FD1C5" }}>
-      <section className="hero mission-hero voyager-hero" id="hero">
-        <div className="psp-wrap">
-          <div className="voyager-hero-grid">
-            <div>
-              <div className="mission-section-badge">{t("voyager.hero.eyebrow")}</div>
-              <h1 className="mission-hero-title voyager-hero-title" dangerouslySetInnerHTML={{ __html: t("voyager.hero.title") }} />
-              <p className="mission-hero-description">{t("voyager.hero.sub")}</p>
-              <div className="mission-hero-actions">
-                <a href="#instruments" className="mission-btn-primary">
-                  {uk ? "Будова апарата ↓" : "Spacecraft anatomy ↓"}
-                </a>
-                <a href="#timeline" className="mission-btn-secondary">{t("voyager.hero.timeline")}</a>
-                <a href="#compare" className="mission-btn-secondary">{t("voyager.hero.compare")}</a>
-              </div>
-            </div>
-            <div className="voyager-hero-orbit">
-              <OrbitMap ephemerides={ephemerides} />
+    <div className="active-mission mission-page voyager-page" style={{ "--active-mission-accent": "#e8b94d", "--psp-accent": "#e8b94d" }}>
+      <section className="hero" id="hero">
+        <div className="wrap hero-grid" style={{ marginBottom: 20 }}>
+          <div>
+            <div className="eyebrow">{t("voyager.hero.eyebrow")}</div>
+            <h1 className="hero-title" dangerouslySetInnerHTML={{ __html: t("voyager.hero.title") }} />
+            <p className="hero-sub">{t("voyager.hero.sub")}</p>
+            <div className="hero-actions">
+              <a href="#timeline" className="btn primary">{t("voyager.hero.timeline")}</a>
+              <a href="#compare" className="btn ghost">{t("voyager.hero.compare")}</a>
+              <a href="#instruments" className="btn ghost">{uk ? "Будова апарата" : "Spacecraft"}</a>
             </div>
           </div>
-
+          <div className="orbit-wrap">
+            <OrbitMap ephemerides={ephemerides} />
+          </div>
+        </div>
+        <div className="wrap" style={{ marginTop: 8 }}>
           <div className="voyager-hero-legend">
-            <div className="legend-row">
-              <span className="legend-swatch" style={{ background: "var(--gold)" }} /> {t("voyager.legend.v1")}
-            </div>
-            <div className="legend-row">
-              <span className="legend-swatch" style={{ background: "var(--teal)" }} /> {t("voyager.legend.v2")}
-            </div>
-            <div className="legend-row">
-              <span className="legend-swatch" style={{ background: "var(--coral)", opacity: 0.7 }} /> {t("voyager.legend.helio")}
-            </div>
+            <div className="legend-row"><span className="legend-swatch" style={{ background: "var(--gold)" }} /> {t("voyager.legend.v1")}</div>
+            <div className="legend-row"><span className="legend-swatch" style={{ background: "var(--teal)" }} /> {t("voyager.legend.v2")}</div>
+            <div className="legend-row"><span className="legend-swatch" style={{ background: "var(--coral)", opacity: 0.6 }} /> {t("voyager.legend.helio")}</div>
           </div>
         </div>
       </section>
@@ -153,7 +137,7 @@ export default function Voyager() {
 
       <section className="section">
         <div className="wrap">
-          <SectionHead eyebrow="NASA JPL Horizons" title={uk ? "Де зараз апарати" : "Where the probes are now"} />
+          <SectionHead eyebrow={t("voyager.s1.eyebrow")} title={t("voyager.s1.title")} />
           <VoyagerCards t={t} uk={uk} ephemerides={ephemerides} />
         </div>
       </section>
@@ -162,28 +146,24 @@ export default function Voyager() {
 
       <VoyagerAnatomy />
 
-      <MissionFlight mission="voyager" ephemerides={ephemerides} />
-
-      <MissionTimeline
-        eyebrow={t("voyager.s2.eyebrow")}
-        title={t("voyager.s2.title")}
-        events={[
-          ...["t1", "t2", "t3", "t4", "t5", "t6"].map((key) => ({
-            id: key,
-            displayDate: t(`voyager.tl.${key}_tag`),
-            title: t(`voyager.tl.${key}_title`),
-            description: t(`voyager.tl.${key}_body`),
-            year: t(`voyager.tl.${key}_num`),
-          })),
-          {
-            id: "light-day",
-            date: "2026-11-18",
-            displayDate: "18.11.2026",
-            title: uk ? "Voyager 1 за одну світлову добу від Землі" : "Voyager 1 reaches one light-day from Earth",
-            description: uk ? "Радіосигнал долає цю відстань за 24 години в один бік." : "A radio signal takes 24 hours to travel that distance one way.",
-          },
-        ]}
-      />
+      <section className="section" id="timeline">
+        <div className="wrap">
+          <SectionHead eyebrow={t("voyager.s2.eyebrow")} title={t("voyager.s2.title")} />
+          <FeatureRow tag={t("voyager.tl.t1_tag")} title={t("voyager.tl.t1_title")} num={t("voyager.tl.t1_num")}>{t("voyager.tl.t1_body")}</FeatureRow>
+          <FeatureRow tag={t("voyager.tl.t2_tag")} title={t("voyager.tl.t2_title")} num={t("voyager.tl.t2_num")}>{t("voyager.tl.t2_body")}</FeatureRow>
+          <FeatureRow tag={t("voyager.tl.t3_tag")} title={t("voyager.tl.t3_title")} num={t("voyager.tl.t3_num")}>{t("voyager.tl.t3_body")}</FeatureRow>
+          <FeatureRow tag={t("voyager.tl.t4_tag")} title={t("voyager.tl.t4_title")} num={t("voyager.tl.t4_num")}>{t("voyager.tl.t4_body")}</FeatureRow>
+          <FeatureRow tag={t("voyager.tl.t5_tag")} title={t("voyager.tl.t5_title")} num={t("voyager.tl.t5_num")}>{t("voyager.tl.t5_body")}</FeatureRow>
+          <FeatureRow tag={t("voyager.tl.t6_tag")} title={t("voyager.tl.t6_title")} num={t("voyager.tl.t6_num")}>{t("voyager.tl.t6_body")}</FeatureRow>
+          <FeatureRow
+            tag="18.11.2026"
+            title={uk ? "Voyager 1 за одну світлову добу від Землі" : "Voyager 1 reaches one light-day from Earth"}
+            num={uk ? "24 год сигналу" : "24 h light time"}
+          >
+            {uk ? "Радіосигнал долає цю відстань за 24 години в один бік." : "A radio signal takes 24 hours to travel that distance one way."}
+          </FeatureRow>
+        </div>
+      </section>
 
       <section className="section" id="compare">
         <div className="wrap">
@@ -228,6 +208,7 @@ export default function Voyager() {
         </div>
       </section>
 
+      <MissionFlight mission="voyager" ephemerides={ephemerides} />
       <MissionGuide mission="voyager" />
       <MissionGuideGallery mission="voyager" />
       <MissionDataLinks mission="voyager" />
