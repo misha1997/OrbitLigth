@@ -25,7 +25,7 @@ export const MISSION_FIELD_GUIDE = {
       ["NASA · DSN Now", "https://eyes.nasa.gov/dsn/", ["See what ground antennas are tracking at the moment.", "Перевірте, з якими апаратами зараз працюють наземні антени."]],
     ],
     gallery: [
-      { image: "/voyager/images/preview.jpg", title: ["Voyager spacecraft", "Апарат Voyager"], credit: "NASA / JPL-Caltech", source: `${nasa}/voyager/` },
+      { image: "/voyager/images/preview.jpg", title: ["Voyager assembly at JPL", "Складання Voyager у JPL"], credit: "NASA / JPL-Caltech", source: `${nasa}/voyager/`, desc: ["Engineers prepare a Voyager spacecraft in the cleanroom at Jet Propulsion Laboratory before its 1977 launch.", "Інженери готують апарат Voyager у чистій кімнаті Лабораторії реактивного руху (JPL) перед запуском 1977 року."] },
       { image: "/voyager/images/pale-blue-dot.webp", title: ["Pale Blue Dot · Voyager 1", "Бліда блакитна цятка · Voyager 1"], credit: "NASA / JPL-Caltech", source: "https://science.nasa.gov/photojournal/pale-blue-dot-revisited/", desc: ["Earth is the tiny bright speck inside the band of scattered sunlight.", "Земля — крихітна світла цятка в смузі розсіяного сонячного світла."] },
       { image: "/voyager/images/neptune.webp", title: ["Neptune · Voyager 2", "Нептун · Voyager 2"], credit: "NASA / JPL-Caltech", source: "https://science.nasa.gov/photojournal/neptune-full-disk-view/", desc: ["Voyager 2 captured the Great Dark Spot and bright companion clouds during its 1989 encounter.", "Під час прольоту 1989 року Voyager 2 зафіксував Велику темну пляму та яскраві хмари поблизу неї."] },
     ],
