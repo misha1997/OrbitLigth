@@ -62,18 +62,28 @@ export const MISSION_FIELD_GUIDE = {
   },
   roman: {
     events: [
-      ["2026-08-30", ["Launch aboard Falcon Heavy", "Запуск на Falcon Heavy"], ["Roman departed Kennedy Space Center toward Sun–Earth L2.", "Roman вирушив із Космічного центру Кеннеді до точки L2 системи Сонце—Земля."]],
-      ["2026-08-31", ["First course correction", "Перша корекція курсу"], ["The spacecraft fired its thrusters to refine the transfer to L2.", "Апарат увімкнув двигуни, щоб уточнити траєкторію перельоту до L2."]],
-      ["2026-12-07", ["First images scheduled", "Запланована презентація перших знімків"], ["NASA announced a public release of the commissioning images at AGU26.", "NASA оголосила, що представить зображення, отримані під час налаштування телескопа, на AGU26."]],
-      ["2027-01-01", ["Planned start of science operations", "Запланований початок наукових спостережень"], ["Formal operations follow testing and calibration of the observatory.", "Регулярні спостереження почнуться після перевірки й калібрування обсерваторії."]],
+      ["2026-08-30", ["Launch aboard Falcon Heavy", "Запуск на Falcon Heavy"], ["Roman departed Kennedy Space Center LC-39A toward Sun–Earth L2, roughly eight months ahead of its baseline schedule.", "Roman вирушив із майданчика LC-39A Космічного центру Кеннеді до точки L2 приблизно на 8 місяців раніше початкового графіка."]],
+      ["2026-10-22", ["Final commissioning phase begins", "Початок фінальної фази калібрування"], ["After WFI detector verification and optical alignment, teams began science commissioning exposures.", "Після перевірки детекторів WFI та вирівнювання оптики команда перейшла до тестових наукових експозицій."]],
+      ["2026-12-07", ["First seven images unveiled at AGU26", "Представлено перші сім знімків на AGU26"], ["NASA released Roman’s debut panoramas: a 10-gigapixel Milky Way core mosaic, Carina Nebula, Orion Nebula, Fornax A, Abell 3128, LMC core, and a Beta Carinae coronagraph demonstration.", "NASA оприлюднила дебютні панорами Roman: 10-гігапіксельний центр Чумацького Шляху, туманності Кіля та Оріона, Піч A, Abell 3128, ВМХ і тест коронографа на Бета Кіля."]],
+      ["2026-12-08", ["Arrival in Sun–Earth L2 halo orbit", "Вихід на робочу орбіту навколо L2"], ["A precise 6-second insertion burn using under 1 kg of propellant settled Roman into its operational quasi-halo orbit around L2.", "Точний 6-секундний маневр (<1 кг пального) вивів Roman на робочу квазігало-орбіту навколо точки L2."]],
+      ["2026-12-22", ["Coronagraph exceeds 10-million× starlight-suppression goal", "Коронограф перевищив мету пригнічення світла (>10 млн×)"], ["The Coronagraph Instrument blocked light from Beta Carinae and 11 Ursae Minoris by a factor of over 10 million, surpassing its key technology-demonstration threshold.", "Коронограф CGI послабив світло Бета Кіля й 11 Малої Ведмедиці більш ніж у 10 мільйонів разів, перевершивши ключовий технологічний поріг."]],
+      ["2027-01-01", ["Planned start of formal science operations", "Запланований старт регулярних наукових оглядів"], ["Core Community Surveys and general-observer science programmes formally begin at the start of 2027.", "На початку 2027 року стартують основні наукові огляди WFI та програми відкритих спостережень."]],
     ],
     questions: [
       [["How does Roman map dark matter?", "Як Roman картографує темну матерію?"], ["The masses between us and distant galaxies bend light slightly. Coherent distortions in many galaxy shapes show how matter is distributed along the lines of sight.", "Маса між нами й далекими галактиками трохи викривляє шлях світла. Узгоджені спотворення форми багатьох галактик показують розподіл речовини вздовж променів зору."]],
       [["How does microlensing reveal planets?", "Як мікролінзування виявляє планети?"], ["A foreground star temporarily magnifies light from a background star. A planet around the foreground star can add a short feature to the brightness curve.", "Ближча зоря тимчасово підсилює світло фонової зорі. Планета біля ближчої зорі може додати коротку особливість до кривої блиску."]],
-      [["Why fly both WFI and a coronagraph?", "Навіщо Roman ширококутний прилад і коронограф?"], ["WFI records large areas for statistical surveys. The coronagraph observes individual systems to demonstrate high-contrast imaging and test techniques for future missions.", "WFI знімає великі ділянки неба для статистичних оглядів. Коронограф спостерігає окремі системи, демонструючи висококонтрастне знімання і випробовуючи методи для майбутніх місій."]],
+      [["Why fly both WFI and a coronagraph?", "Навіщо Roman ширококутний прилад і коронограф?"], ["WFI records large areas for statistical surveys. The coronagraph observes individual systems to demonstrate high-contrast imaging — having already exceeded a 10-million× starlight suppression factor in December 2026.", "WFI знімає великі ділянки неба для статистичних оглядів. Коронограф спостерігає окремі системи для відпрацювання висококонтрастного знімання — у грудні 2026 року він уже перевершив поріг пригнічення світла зорі в понад 10 мільйонів разів."]],
     ],
-    sources: [["NASA · Roman launch", `${nasa}/roman-space-telescope/roman-launch/`], ["NASA · Commissioning", "https://science.nasa.gov/missions/roman-space-telescope/roman-commissioning/"], ["NASA · First images announcement", "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/romans-first-images-to-be-revealed/"]],
-    data: [["STScI · Roman", "https://www.stsci.edu/roman", ["Find documentation, data-access guidance and tools for working with survey products.", "Перегляньте документацію, інструкції з доступу до даних та інструменти для роботи з матеріалами оглядів."]]],
+    sources: [
+      ["NASA · Roman First Images", `${nasa}/roman-space-telescope/first-images/`],
+      ["NASA · Coronagraph achieves key goal", "https://science.nasa.gov/blogs/roman/2026/12/22/nasas-roman-coronagraph-achieves-key-goal/"],
+      ["NASA · Arrival at L2", "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/"],
+      ["NASA · Commissioning", "https://science.nasa.gov/blogs/roman/2026/10/22/nasas-roman-space-telescope-enters-final-commissioning-phase/"],
+    ],
+    data: [
+      ["NASA · Roman First Images Archive", `${nasa}/roman-space-telescope/first-images/`, ["Browse full-resolution mosaics and zoomable panoramas from Roman’s December 2026 unveiling.", "Перегляньте повнорозмірні мозаїки та панорами з грудневої презентації перших знімків Roman."]],
+      ["STScI · Roman Science Operations Center", "https://www.stsci.edu/roman", ["Find documentation, data-access guidance and tools for working with survey products.", "Перегляньте документацію, інструкції з доступу до даних та інструменти для роботи з матеріалами оглядів."]],
+    ],
   },
   newhorizons: {
     events: [

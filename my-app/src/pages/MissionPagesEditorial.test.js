@@ -58,12 +58,13 @@ test.each(["en", "uk"])("Voyager does not invent current metrics or battery perc
   expect(container.querySelectorAll("#voyager-cards .v")).toHaveLength(0);
 });
 
-test("Roman presents dated commissioning evidence, three planned surveys and an opt-in launch video", async () => {
+test("Roman presents dated December 2026 milestones, three surveys and an opt-in launch video", async () => {
   const { container } = mount("roman");
   await screen.findByText("Roman preview");
-  expect(screen.getByRole("heading", { name: "Final commissioning phase" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "At L2: first images unveiled and coronagraph goal met" })).toBeInTheDocument();
   expect(container.querySelectorAll("#science article")).toHaveLength(3);
-  expect(container.querySelector('#status time[datetime="2026-10-22"]')).toBeInTheDocument();
+  expect(container.querySelector('#status time[datetime="2026-12-22"]')).toBeInTheDocument();
+  expect(container.querySelector('#status time[datetime="2026-12-07"]')).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "NASA · Commissioning ↗" })).toHaveAttribute("href", expect.stringContaining("/2026/10/22/"));
   expect(screen.getByRole("heading", { name: "Flight trajectory" })).toBeInTheDocument();
   expect(container.querySelectorAll(".mission-orbit-workbench")).toHaveLength(1);

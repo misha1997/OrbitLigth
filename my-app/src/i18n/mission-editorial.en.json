@@ -1,27 +1,37 @@
 {
   "roman": {
     "hero": {
-      "eyebrow": "In space · Science commissioning",
-      "sub": "Launched on 30 August 2026, Roman is testing image quality and calibrating its instruments before wide-field science surveys begin."
+      "eyebrow": "At Sun–Earth L2 · First images unveiled",
+      "sub": "Launched on 30 August 2026, Roman has arrived in its operational orbit around Sun–Earth L2, unveiled its first seven images and passed its key coronagraph threshold ahead of formal science operations on 1 January 2027."
     },
     "status": {
-      "title": "Final commissioning phase",
-      "sub": "NASA reports successful observatory and primary-instrument checkout. The current work characterises performance through test observations before routine science.",
-      "updated": "NASA update · 1 December 2026",
+      "title": "At L2: first images unveiled and coronagraph goal met",
+      "sub": "In December 2026 the observatory entered its quasi-halo orbit around Sun–Earth L2, unveiled seven debut images at AGU26, and suppressed starlight by a factor of more than 10 million with its Coronagraph Instrument.",
+      "updated": "NASA update · 22 December 2026",
+      "coronagraph": {
+        "date": "22 December 2026",
+        "title": "Coronagraph achieves key goal (>10 million×)",
+        "body": "The Coronagraph Instrument exceeded its technology-demonstration threshold, blocking starlight from Beta Carinae and 11 Ursae Minoris by a factor of more than 10 million."
+      },
+      "l2Arrival": {
+        "date": "8–11 December 2026",
+        "title": "Orbital insertion burn completed — Roman arrives at L2",
+        "body": "A 6-second maneuver on 8 December (<1 kg of fuel) placed Roman into its operational quasi-halo orbit around Sun–Earth L2 (~1.5 million km from Earth), preserving fuel for over two decades of potential operations."
+      },
       "firstImages": {
-        "date": "1 December 2026",
-        "title": "NASA announces the first images",
-        "body": "NASA scheduled the release for 7 December 2026, during AGU26. Commissioning continues through December, with formal science operations planned for 1 January 2027."
+        "date": "7 December 2026",
+        "title": "NASA unveils Roman’s first seven images",
+        "body": "Revealed at AGU26, the debut set includes a 10-gigapixel Milky Way core mosaic (~300 million stars), Carina Nebula Complex (9 hours), Orion Nebula, Fornax A, Abell 3128, Large Magellanic Cloud and a coronagraph demonstration."
       },
       "commissioning": {
         "date": "22 October 2026",
-        "title": "Science commissioning begins",
-        "body": "The observatory can point, take exposures and transmit data. Teams are now refining image quality and measuring instrument response through planned test observations."
+        "title": "Science commissioning began",
+        "body": "After optical alignment and pointing verification, teams moved into test observations that culminated in December’s first images ahead of routine science on 1 January 2027."
       },
       "focus": {
         "date": "14 October 2026",
         "title": "WFI checkout and optical alignment",
-        "body": "Engineers tested the detectors, filters, internal calibration lights and thermal controls, then refined the telescope’s optical alignment. These checks prepare WFI for consistent survey measurements."
+        "body": "Engineers verified the 18 detectors, filters, calibration lamps and thermal controls, sharpening telescope focus for consistent wide-field survey measurements."
       }
     },
     "s1": {
@@ -29,12 +39,14 @@
     },
     "card": {
       "fovFoot": "About 100 times the image area of Hubble’s ACS/WFC; not 100 times its resolution",
-      "lifespanFoot": "Five-year primary mission. A fuel-lifetime estimate does not guarantee an equally long operating mission."
+      "distance": "Operational L2 orbit",
+      "distanceFoot": "In a quasi-halo orbit around Sun–Earth L2 since 8 December 2026",
+      "lifespanFoot": "Five-year primary mission (surveys begin 1 January 2027); remaining fuel after L2 insertion could support 20+ years."
     },
     "surveys": {
       "cta": "Science programme",
       "title": "Three surveys, three ways to study the Universe",
-      "intro": "WFI’s core surveys connect wide sky coverage with repeated measurements.",
+      "intro": "WFI’s core community surveys begin on 1 January 2027, connecting wide sky coverage with repeated measurements.",
       "items": [
         {
           "title": "High-Latitude Wide-Area Survey",
@@ -52,18 +64,18 @@
           "body": "Monitoring dense star fields will reveal temporary magnifications caused by intervening objects, including planetary systems."
         }
       ],
-      "note": "These are planned observing programmes. Their goals are not already completed discoveries."
+      "note": "Routine science surveys formally begin on 1 January 2027 following December commissioning."
     },
     "instruments": {
-      "wfi_body": "WFI combines 18 infrared detectors into an approximately 300-megapixel focal plane for imaging and spectroscopy. October checkout covered the instrument and optical alignment; calibration continues during science commissioning.",
-      "cgi_body": "The Coronagraph Instrument suppresses starlight to test direct imaging of giant planets and dust disks. It is a technology demonstration for future observatories, not an Earth-like-planet imaging survey."
+      "wfi_body": "WFI combines 18 infrared detectors into an approximately 300-megapixel focal plane for imaging and slitless spectroscopy. On 7 December 2026 it demonstrated its survey speed with a 10-gigapixel Milky Way core mosaic and a 9-hour Carina Nebula panorama.",
+      "cgi_body": "The Coronagraph Instrument suppresses starlight to demonstrate direct imaging of giant planets and dust disks. On 22 December 2026 it surpassed its threshold goal by blocking starlight by a factor of more than 10 million."
     },
     "l2": {
-      "description": "Illustration of the Sun, Earth and Roman’s target halo orbit around Sun–Earth L2",
+      "description": "Illustration of the Sun, Earth and Roman’s quasi-halo orbit around Sun–Earth L2",
       "diagram_dist": "about 1.5 million km",
-      "diagram_halo": "Target halo orbit",
-      "note": "Model of the planned halo orbit, not live tracking. The moving Roman marker, sizes, distances and animation speed are illustrative. The real halo orbit requires periodic corrections.",
-      "modelLabel": "Target orbit model",
+      "diagram_halo": "Quasi-halo orbit around L2",
+      "note": "Model of Roman’s operational halo orbit, not live telemetry. The moving marker, sizes, distances and speed are illustrative. The real orbit requires periodic station-keeping corrections.",
+      "modelLabel": "L2 orbit model",
       "legend": "Diagram legend",
       "marker": "Roman · illustrative marker",
       "sunDirection": "Direction to the Sun",
@@ -80,8 +92,8 @@
       "source": "https://science.nasa.gov/mission/roman-space-telescope/",
       "items": [
         {
-          "question": "Are test images already the science survey?",
-          "answer": "No. Test exposures establish instrument performance. NASA’s 25 September update anticipated science operations by early 2027; that is a published expectation, not a guaranteed image-release date."
+          "question": "Are the December first images already the main science survey?",
+          "answer": "No. The seven images released on 7 December 2026 are commissioning demonstrations showcasing WFI and Coronagraph performance. Formal science surveys begin on 1 January 2027."
         },
         {
           "question": "Does 100 times the view mean 100 times sharper?",
@@ -89,15 +101,17 @@
         },
         {
           "question": "Will Roman photograph another Earth?",
-          "answer": "Its microlensing survey detects planets through changes in background starlight. The separate coronagraph demonstrates direct-imaging technology for giant planets and disks. Neither goal promises an image of an Earth twin."
+          "answer": "Its microlensing survey detects planets through changes in background starlight. The separate coronagraph — which achieved >10 million× starlight suppression in December 2026 — demonstrates direct-imaging technology for giant planets and disks for future observatories."
         }
       ]
     },
     "iconic": {
-      "note": "These are ground preparation photographs, not Roman’s astronomical observations."
+      "title": "First images & road to launch",
+      "note": "Features Roman’s debut astronomical observations from December 2026 alongside pre-launch build and launch-pad milestones.",
+      "credit": "NASA / STScI / Caltech-IPAC / JPL"
     },
     "orbit": {
-      "sub": "Roman completed the transfer to the Sun–Earth L2 region, about 1.5 million km from Earth. This model shows the planned shape of its orbital path."
+      "sub": "On 8 December 2026 Roman completed a 6-second orbital insertion burn to enter its operational quasi-halo orbit around Sun–Earth L2, about 1.5 million km from Earth."
     },
     "news": {
       "error": "Mission news is temporarily unavailable. The dated NASA status reports above remain available."
